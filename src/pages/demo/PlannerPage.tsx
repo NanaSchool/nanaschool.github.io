@@ -152,7 +152,7 @@ export function PlannerPage() {
         </ul>
       </section>
 
-      <article className="print-week">
+      <article className="print-week" aria-hidden="true">
         <p>NanaSchool · Demo, sample data</p>
         <h1>Week plan for Student</h1>
         <p>Monday to Friday. Lines are for handwriting.</p>

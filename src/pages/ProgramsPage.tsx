@@ -44,14 +44,14 @@ export function ProgramsPage() {
                   Sample
                 </Badge>
                 <CardTitle>
-                  <h3 className="font-heading text-2xl">
+                  <h2 className="font-heading text-2xl">
                     <a
                       href={`#${program.slug}`}
                       className="rounded-sm outline-none hover:text-warm focus-visible:ring-3 focus-visible:ring-ring/50"
                     >
                       {program.title}
                     </a>
-                  </h3>
+                  </h2>
                 </CardTitle>
                 <CardDescription className="text-base leading-relaxed">
                   {program.summary}

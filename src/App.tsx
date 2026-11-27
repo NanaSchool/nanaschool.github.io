@@ -1,27 +1,82 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
-import { AboutPage } from "@/pages/AboutPage";
-import { ContactPage } from "@/pages/ContactPage";
 import { HomePage } from "@/pages/HomePage";
-import { JournalEntryPage } from "@/pages/JournalEntryPage";
-import { JournalPage } from "@/pages/JournalPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
-import { ProgramsPage } from "@/pages/ProgramsPage";
-import { AdminPage } from "@/pages/demo/AdminPage";
-import { DemoHomePage } from "@/pages/demo/DemoHomePage";
-import { DemoLayout } from "@/pages/demo/DemoLayout";
-import { CalendarPage } from "@/pages/demo/CalendarPage";
-import { PlannerPage } from "@/pages/demo/PlannerPage";
-import { ReviewPage } from "@/pages/demo/ReviewPage";
-import { SignInPage } from "@/pages/demo/SignInPage";
-import { TinkerPage } from "@/pages/demo/TinkerPage";
-import { TodayPage } from "@/pages/demo/TodayPage";
 
-export default function App() {
+const AboutPage = lazy(() =>
+  import("@/pages/AboutPage").then((module) => ({ default: module.AboutPage })),
+);
+const ContactPage = lazy(() =>
+  import("@/pages/ContactPage").then((module) => ({
+    default: module.ContactPage,
+  })),
+);
+const JournalEntryPage = lazy(() =>
+  import("@/pages/JournalEntryPage").then((module) => ({
+    default: module.JournalEntryPage,
+  })),
+);
+const JournalPage = lazy(() =>
+  import("@/pages/JournalPage").then((module) => ({
+    default: module.JournalPage,
+  })),
+);
+const ProgramsPage = lazy(() =>
+  import("@/pages/ProgramsPage").then((module) => ({
+    default: module.ProgramsPage,
+  })),
+);
+const AdminPage = lazy(() =>
+  import("@/pages/demo/AdminPage").then((module) => ({
+    default: module.AdminPage,
+  })),
+);
+const DemoHomePage = lazy(() =>
+  import("@/pages/demo/DemoHomePage").then((module) => ({
+    default: module.DemoHomePage,
+  })),
+);
+const CalendarPage = lazy(() =>
+  import("@/pages/demo/CalendarPage").then((module) => ({
+    default: module.CalendarPage,
+  })),
+);
+const PlannerPage = lazy(() =>
+  import("@/pages/demo/PlannerPage").then((module) => ({
+    default: module.PlannerPage,
+  })),
+);
+const ReviewPage = lazy(() =>
+  import("@/pages/demo/ReviewPage").then((module) => ({
+    default: module.ReviewPage,
+  })),
+);
+const SignInPage = lazy(() =>
+  import("@/pages/demo/SignInPage").then((module) => ({
+    default: module.SignInPage,
+  })),
+);
+const TinkerPage = lazy(() =>
+  import("@/pages/demo/TinkerPage").then((module) => ({
+    default: module.TinkerPage,
+  })),
+);
+const TodayPage = lazy(() =>
+  import("@/pages/demo/TodayPage").then((module) => ({
+    default: module.TodayPage,
+  })),
+);
+const DemoLayout = lazy(() =>
+  import("@/pages/demo/DemoLayout").then((module) => ({
+    default: module.DemoLayout,
+  })),
+);
+
+export function AppRoutes() {
   return (
-    <ThemeProvider>
-      <BrowserRouter>
+    <Suspense fallback={<p className="text-muted-foreground">Loading…</p>}>
         <Routes>
           <Route element={<SiteLayout />}>
             <Route index element={<HomePage />} />
@@ -43,6 +98,15 @@ export default function App() {
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
+    </Suspense>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <BrowserRouter>
+        <AppRoutes />
       </BrowserRouter>
     </ThemeProvider>
   );

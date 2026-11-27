@@ -28,9 +28,16 @@ Other commands:
 
 ```bash
 npm run lint
+npm test
 npm run build
+npm run check:links
 npm run preview
 ```
+
+`npm test` renders every route once. `npm run check:links` fails if a
+source link points at an unknown path, and, after a build, if that path
+is missing its HTML file. GitHub Actions runs lint, tests, the build,
+and the link check before it deploys.
 
 `npm run build` typechecks, builds `dist/`, writes `dist/<route>/index.html`
 for every known path (so those URLs return 200), and writes `dist/404.html`
