@@ -4,6 +4,27 @@ import { dirname, join } from "node:path";
 const origin = "https://nanaschool.github.io";
 const shell = readFileSync("dist/index.html", "utf8");
 
+function journalRoutes() {
+  const source = readFileSync(
+    new URL("../src/content/journal.ts", import.meta.url),
+    "utf8",
+  );
+  const pages = [];
+  const pattern =
+    /slug:\s*"([^"]+)"[\s\S]*?title:\s*"([^"]+)"[\s\S]*?summary:\s*"([^"]+)"/g;
+  for (const match of source.matchAll(pattern)) {
+    pages.push({
+      path: `/journal/${match[1]}`,
+      title: `${match[2]} — NanaSchool`,
+      description: match[3],
+    });
+  }
+  if (pages.length === 0) {
+    throw new Error("No journal entries found to prerender.");
+  }
+  return pages;
+}
+
 const routes = [
   {
     path: "/",
@@ -111,12 +132,19 @@ export function pageHtml(route) {
 
 for (const route of routes) {
   const html = pageHtml(route);
-  const file =
-    route.path === "/"
-      ? "dist/index.html"
-      : join("dist", route.path.slice(1), "index.html");
-  mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, html);
+  if (route.path === "/") {
+    writeFileSync("dist/index.html", html);
+    continue;
+  }
+  // Directory index keeps /route/ at 200. The sibling .html file makes
+  // /route itself 200 on GitHub Pages instead of a 301 to the slash URL.
+  const relative = route.path.slice(1);
+  const directoryFile = join("dist", relative, "index.html");
+  mkdirSync(dirname(directoryFile), { recursive: true });
+  writeFileSync(directoryFile, html);
+  const extensionFile = join("dist", `${relative}.html`);
+  mkdirSync(dirname(extensionFile), { recursive: true });
+  writeFileSync(extensionFile, html);
 }
 
 writeFileSync(
