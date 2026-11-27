@@ -3,8 +3,9 @@ import {
   planStatuses,
   type PlanStatus,
 } from "@/content/demo/planner";
+import { demoStorageKeys } from "@/lib/demo-storage";
 
-const STORAGE_KEY = "nanaschool-demo-planner";
+const STORAGE_KEY = demoStorageKeys.planner;
 
 export type PlanRecord = {
   status: PlanStatus;

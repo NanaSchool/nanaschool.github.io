@@ -2,8 +2,9 @@ import { useState } from "react";
 import { Seo } from "@/components/Seo";
 import { demoMeta } from "@/content/demo/meta";
 import { tinkerProject } from "@/content/demo/tinker";
+import { demoStorageKeys } from "@/lib/demo-storage";
 
-const STORAGE_KEY = "nanaschool-demo-tinker";
+const STORAGE_KEY = demoStorageKeys.tinker;
 
 function loadChecks(): Record<string, boolean> {
   try {

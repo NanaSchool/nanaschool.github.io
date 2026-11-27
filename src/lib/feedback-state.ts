@@ -1,7 +1,8 @@
 import { useCallback, useState } from "react";
 import { feedback as sampleFeedback } from "@/content/demo/today";
+import { demoStorageKeys } from "@/lib/demo-storage";
 
-const STORAGE_KEY = "nanaschool-demo-feedback";
+const STORAGE_KEY = demoStorageKeys.feedback;
 
 export type FeedbackRating = 1 | 2 | 3;
 export type FeedbackFrom = "Parent" | "Tutor";

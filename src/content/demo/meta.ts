@@ -1,6 +1,3 @@
-export const demoBanner =
-  "Demo, sample data. These pages are prototypes. Nothing is uploaded or saved on a server.";
-
 export const demoLinks = [
   { to: "/demo", label: "Overview", end: true },
   { to: "/demo/planner", label: "Planner", end: false },
