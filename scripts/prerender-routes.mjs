@@ -92,6 +92,7 @@ const routes = [
     description:
       "A placeholder Sign in with Google button. It does not contact Google.",
   },
+  ...journalRoutes(),
 ];
 
 function escapeAttr(value) {

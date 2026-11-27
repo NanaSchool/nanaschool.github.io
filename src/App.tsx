@@ -4,6 +4,7 @@ import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { AboutPage } from "@/pages/AboutPage";
 import { ContactPage } from "@/pages/ContactPage";
 import { HomePage } from "@/pages/HomePage";
+import { JournalEntryPage } from "@/pages/JournalEntryPage";
 import { JournalPage } from "@/pages/JournalPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { ProgramsPage } from "@/pages/ProgramsPage";
@@ -25,6 +26,7 @@ export default function App() {
             <Route path="about" element={<AboutPage />} />
             <Route path="programs" element={<ProgramsPage />} />
             <Route path="journal" element={<JournalPage />} />
+            <Route path="journal/:slug" element={<JournalEntryPage />} />
             <Route path="contact" element={<ContactPage />} />
             <Route path="demo" element={<DemoLayout />}>
               <Route index element={<DemoHomePage />} />

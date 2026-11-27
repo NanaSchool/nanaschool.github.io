@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { PageHeader } from "@/components/PageHeader";
 import { SampleNote } from "@/components/SampleNote";
 import { Seo } from "@/components/Seo";
@@ -38,7 +39,14 @@ export function JournalPage() {
                   <Badge variant="outline">{entry.area}</Badge>
                 </div>
                 <CardTitle>
-                  <h3 className="font-heading text-xl">{entry.title}</h3>
+                  <h3 className="font-heading text-xl">
+                    <Link
+                      to={`/journal/${entry.slug}`}
+                      className="rounded-sm outline-none hover:text-warm focus-visible:ring-3 focus-visible:ring-ring/50"
+                    >
+                      {entry.title}
+                    </Link>
+                  </h3>
                 </CardTitle>
                 <CardDescription>{entry.when}</CardDescription>
               </CardHeader>
