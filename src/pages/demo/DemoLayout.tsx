@@ -7,11 +7,11 @@ const linkClass =
 export function DemoLayout() {
   return (
     <div>
-      <p className="rounded-xl bg-accent px-4 py-3 text-sm text-accent-foreground">
+      <p className="no-print rounded-xl bg-accent px-4 py-3 text-sm text-accent-foreground">
         <strong className="font-semibold">Demo, sample data.</strong>{" "}
         {demoBanner.replace("Demo, sample data. ", "")}
       </p>
-      <nav aria-label="Demo" className="mt-4">
+      <nav aria-label="Demo" className="no-print mt-4">
         <ul className="flex gap-2 overflow-x-auto pb-1">
           {demoLinks.map((link) => (
             <li key={link.to} className="shrink-0">

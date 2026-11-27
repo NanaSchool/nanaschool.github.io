@@ -38,7 +38,7 @@ export function PlannerPage() {
         title={demoMeta.planner.title}
         description={demoMeta.planner.description}
       />
-      <header className="max-w-3xl">
+      <header className="no-print max-w-3xl">
         <p className="text-sm font-semibold tracking-[0.16em] text-warm uppercase">
           Parent view
         </p>
@@ -49,13 +49,16 @@ export function PlannerPage() {
         </p>
       </header>
 
-      <div className="no-print mt-6">
+      <div className="no-print mt-6 flex flex-wrap gap-3">
+        <Button type="button" onClick={() => window.print()}>
+          Print this week
+        </Button>
         <Button type="button" variant="outline" onClick={reset}>
           Clear saved demo choices
         </Button>
       </div>
 
-      <div className="mt-8 space-y-10">
+      <div className="no-print mt-8 space-y-10">
         {weekdays.map((day) => (
           <section key={day.id} aria-labelledby={`plan-${day.id}`}>
             <div className="flex flex-wrap items-center gap-2">
@@ -124,7 +127,7 @@ export function PlannerPage() {
       <section
         id="materials"
         aria-labelledby="materials-heading"
-        className="mt-16"
+        className="no-print mt-16"
       >
         <h2 id="materials-heading">Printable materials</h2>
         <p className="mt-3 max-w-2xl text-muted-foreground">
@@ -147,14 +150,35 @@ export function PlannerPage() {
             </li>
           ))}
         </ul>
-        <Button
-          type="button"
-          className="no-print mt-6"
-          onClick={() => window.print()}
-        >
-          Print materials
-        </Button>
       </section>
+
+      <article className="print-week">
+        <p>NanaSchool · Demo, sample data</p>
+        <h1>Week plan for Student</h1>
+        <p>Monday to Friday. Lines are for handwriting.</p>
+        {weekdays.map((day) => {
+          const items = planItems.filter((item) => item.day === day.id);
+          return (
+            <section key={day.id} className="print-day">
+              <h2>{day.label}</h2>
+              <ul>
+                {items.map((item) => {
+                  const record = records[item.id];
+                  const status = statusLabel[record?.status ?? "planned"];
+                  const note = record?.note ? ` Note: ${record.note}` : "";
+                  return (
+                    <li key={item.id}>
+                      {item.area}: {item.title} ({status}). {item.materials.join(", ")}.
+                      {note}
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className="rule-lines" />
+            </section>
+          );
+        })}
+      </article>
     </>
   );
 }
