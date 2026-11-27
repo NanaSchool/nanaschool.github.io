@@ -1,10 +1,13 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { Seo } from "@/components/Seo";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { demoMeta } from "@/content/demo/meta";
+import { planItems, weekdays } from "@/content/demo/planner";
+import { usePlanState } from "@/lib/plan-state";
 import {
   ratingLabel,
   useFeedback,
@@ -14,6 +17,14 @@ import {
 
 export function ReviewPage() {
   const { add } = useFeedback();
+  const { records } = usePlanState();
+  const submittedDays = weekdays.filter((day) =>
+    planItems.some(
+      (item) =>
+        (records[item.id]?.day ?? item.day) === day.id &&
+        records[item.id]?.submitted,
+    ),
+  );
   const [from, setFrom] = useState<FeedbackFrom>("Parent");
   const [rating, setRating] = useState<FeedbackRating>(2);
   const [text, setText] = useState("");
@@ -44,6 +55,27 @@ export function ReviewPage() {
           Nothing is uploaded.
         </p>
       </header>
+
+      <section aria-labelledby="submitted-heading" className="mt-8 max-w-xl">
+        <h2 id="submitted-heading" className="text-2xl">
+          Submitted pages
+        </h2>
+        {submittedDays.length === 0 ? (
+          <p className="mt-3 text-muted-foreground">
+            No page has been submitted yet. Student can submit one from Today.
+            The photo itself is not stored.
+          </p>
+        ) : (
+          <ul className="mt-3 space-y-2">
+            {submittedDays.map((day) => (
+              <li key={day.id} className="flex items-center gap-2">
+                <Badge>Submitted</Badge>
+                <span>{day.label} page from Student</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
       <figure className="mt-8 max-w-xl rounded-2xl bg-card p-4 ring-1 ring-foreground/10">
         <WorksheetArt />
