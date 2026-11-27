@@ -16,7 +16,7 @@ import {
   weekdays,
   type WeekdayId,
 } from "@/content/demo/planner";
-import { feedback } from "@/content/demo/today";
+import { ratingLabel, useFeedback } from "@/lib/feedback-state";
 import { usePlanState } from "@/lib/plan-state";
 
 export function TodayPage() {
@@ -27,6 +27,7 @@ export function TodayPage() {
   const [preview, setPreview] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const { records, update } = usePlanState();
+  const { notes } = useFeedback();
   const day = weekdays.find((entry) => entry.id === dayId) ?? weekdays[0];
   const tasks = planItems.filter((item) => item.day === day.id);
 
@@ -162,14 +163,16 @@ export function TodayPage() {
           Past feedback
         </h2>
         <ul className="mt-4 grid gap-4 md:grid-cols-3">
-          {feedback.map((note) => (
+          {notes.map((note) => (
             <li key={note.id}>
               <Card className="h-full">
                 <CardHeader>
                   <CardTitle>
                     <h3 className="text-lg">From {note.from}</h3>
                   </CardTitle>
-                  <p className="text-sm text-muted-foreground">{note.when}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {note.when} · {ratingLabel[note.rating]} ({note.rating} of 3)
+                  </p>
                 </CardHeader>
                 <CardContent>
                   <p>{note.text}</p>

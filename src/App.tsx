@@ -11,7 +11,9 @@ import { ProgramsPage } from "@/pages/ProgramsPage";
 import { AdminPage } from "@/pages/demo/AdminPage";
 import { DemoHomePage } from "@/pages/demo/DemoHomePage";
 import { DemoLayout } from "@/pages/demo/DemoLayout";
+import { CalendarPage } from "@/pages/demo/CalendarPage";
 import { PlannerPage } from "@/pages/demo/PlannerPage";
+import { ReviewPage } from "@/pages/demo/ReviewPage";
 import { SignInPage } from "@/pages/demo/SignInPage";
 import { TinkerPage } from "@/pages/demo/TinkerPage";
 import { TodayPage } from "@/pages/demo/TodayPage";
@@ -33,6 +35,8 @@ export default function App() {
               <Route path="planner" element={<PlannerPage />} />
               <Route path="today" element={<TodayPage />} />
               <Route path="tinker" element={<TinkerPage />} />
+              <Route path="review" element={<ReviewPage />} />
+              <Route path="calendar" element={<CalendarPage />} />
               <Route path="admin" element={<AdminPage />} />
               <Route path="sign-in" element={<SignInPage />} />
             </Route>

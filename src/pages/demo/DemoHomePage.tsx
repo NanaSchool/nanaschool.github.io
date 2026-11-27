@@ -25,6 +25,16 @@ const surfaces = [
     text: "One sample project, broken into steps you can check off.",
   },
   {
+    to: "/demo/review",
+    title: "Review",
+    text: "Look at a sample handwritten page, then leave a comment and a rating for Student.",
+  },
+  {
+    to: "/demo/calendar",
+    title: "Calendar",
+    text: "A month of sample sessions: piano lesson, math tutor, and Tinker Lab.",
+  },
+  {
     to: "/demo/admin",
     title: "Admin",
     text: "A role list for Parent, Student, and Admin, plus a library of plans and printables.",

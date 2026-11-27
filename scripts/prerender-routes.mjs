@@ -81,6 +81,18 @@ const routes = [
       "A sample project checklist for a cardboard marble run. Checks stay in this browser.",
   },
   {
+    path: "/demo/review",
+    title: "Review demo — NanaSchool",
+    description:
+      "A sample page review: a placeholder worksheet, a short comment, and a 1 to 3 rating saved in this browser.",
+  },
+  {
+    path: "/demo/calendar",
+    title: "Calendar demo — NanaSchool",
+    description:
+      "A sample month of sessions: piano lesson, math tutor, and Tinker Lab. No real names.",
+  },
+  {
     path: "/demo/admin",
     title: "Admin demo — NanaSchool",
     description:
