@@ -1,127 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Mauro</title>
-    <meta name="description" content="Engineer. Builder. Mentor." />
-    <style>
-      :root {
-        --bg: #0f1110;
-        --fg: #ece7dc;
-        --muted: #b7b1a3;
-        --line: #2a2d2b;
-        --accent: #c4a574;
-      }
-
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      html,
-      body {
-        min-height: 100%;
-      }
-
-      body {
-        background: var(--bg);
-        color: var(--fg);
-        font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino,
-          "Times New Roman", serif;
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      .wrap {
-        width: min(38rem, calc(100% - 3rem));
-        margin: 0 auto;
-        padding: 20vh 0 4rem;
-      }
-
-      header h1 {
-        font-size: clamp(2.4rem, 6vw, 3.4rem);
-        font-weight: 400;
-        letter-spacing: -0.03em;
-        line-height: 1.1;
-      }
-
-      .tagline {
-        margin-top: 0.85rem;
-        color: var(--muted);
-        font-size: 1.05rem;
-        letter-spacing: 0.02em;
-      }
-
-      .rule {
-        width: 3rem;
-        height: 1px;
-        margin: 2.4rem 0;
-        background: var(--accent);
-        border: 0;
-      }
-
-      h2 {
-        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-          "Helvetica Neue", Arial, sans-serif;
-        font-size: 0.72rem;
-        font-weight: 600;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 0.7rem;
-      }
-
-      p {
-        color: var(--fg);
-        font-size: 1.05rem;
-      }
-
-      footer {
-        margin-top: 3.2rem;
-        padding-top: 1.4rem;
-        border-top: 1px solid var(--line);
-        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-          "Helvetica Neue", Arial, sans-serif;
-        font-size: 0.9rem;
-      }
-
-      a {
-        color: var(--fg);
-        text-underline-offset: 0.18em;
-      }
-
-      a:hover,
-      a:focus-visible {
-        color: var(--accent);
-      }
-
-      @media (max-width: 40rem) {
-        .wrap {
-          width: min(38rem, calc(100% - 2rem));
-          padding-top: 16vh;
-        }
-      }
-    </style>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="NanaSchool is a family homeschool for making, music, and careful study."
+    />
+    <title>NanaSchool</title>
   </head>
   <body>
-    <main class="wrap">
-      <header>
-        <h1>Mauro</h1>
-        <p class="tagline">Engineer. Builder. Mentor.</p>
-      </header>
-      <hr class="rule" />
-      <section aria-labelledby="about-heading">
-        <h2 id="about-heading">About</h2>
-        <p>
-          This page is a starting point. More about the work, writing, and
-          projects will live here soon.
-        </p>
-      </section>
-      <footer>
-        <a href="https://github.com/mauriciodavid70">GitHub</a>
-      </footer>
-    </main>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
