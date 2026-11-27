@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from "react";
+import { useRef, useState, type ChangeEvent } from "react";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import {
@@ -25,6 +25,7 @@ export function TodayPage() {
     () => weekdayIdForDate(new Date()) ?? "mon",
   );
   const [preview, setPreview] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const { records, update } = usePlanState();
   const day = weekdays.find((entry) => entry.id === dayId) ?? weekdays[0];
   const tasks = planItems.filter((item) => item.day === day.id);
@@ -124,6 +125,7 @@ export function TodayPage() {
         <div className="mt-4 space-y-2">
           <Label htmlFor="handwriting-photo">Photo of a handwritten page</Label>
           <Input
+            ref={fileRef}
             id="handwriting-photo"
             type="file"
             accept="image/*"
@@ -144,7 +146,10 @@ export function TodayPage() {
               type="button"
               variant="outline"
               className="mt-3"
-              onClick={() => setPreview(null)}
+              onClick={() => {
+                setPreview(null);
+                if (fileRef.current) fileRef.current.value = "";
+              }}
             >
               Clear preview
             </Button>

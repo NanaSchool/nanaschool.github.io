@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router";
 import { PageHeader } from "@/components/PageHeader";
 import { SampleNote } from "@/components/SampleNote";
 import { Seo } from "@/components/Seo";
@@ -13,6 +15,13 @@ import { pageMeta } from "@/content/site";
 import { programs, programsIntro } from "@/content/programs";
 
 export function ProgramsPage() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
+
   return (
     <>
       <Seo
