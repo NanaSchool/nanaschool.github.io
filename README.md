@@ -47,9 +47,11 @@ opens the not-found page.
 ## Deploy
 
 Pushing to `main` runs `.github/workflows/pages.yml`. The workflow uses
-Node 20, runs `npm ci` and `npm run build`, uploads `dist/` with
-`actions/upload-pages-artifact`, and publishes it with
-`actions/deploy-pages`. Pages is configured to deploy from GitHub Actions.
+Node 20, runs `npm ci`, lint, tests, `npm run build`, and the link check,
+then uploads `dist/` with `actions/upload-pages-artifact` and publishes it
+with `actions/deploy-pages`. Pages is configured to deploy from GitHub
+Actions. Demo pages are loaded with `React.lazy`, so the home page does
+not download them up front.
 
 ## Edit the site
 
@@ -75,10 +77,24 @@ The shared header, mobile menu, and footer are in
 
 ## Demo prototypes
 
-`/demo` is labeled **Demo, sample data**. It sketches a parent planner
-(with a printable week), a student today page, a tinker-lab checklist, a
-page review, a session calendar, an admin list, and a Sign in with Google
-button that does not contact Google. Mock data is in `src/content/demo/`.
-A few choices are kept in `localStorage` on this browser. Nothing is uploaded.
+Every demo page shows a **Sample data** banner and a **Reset demo data**
+button. Nothing is uploaded.
+
+- `/demo/planner` moves items between days by drag, arrow keys, or the Day
+  menu. It has subject filters, a progress bar, and **Print this week**.
+- `/demo/today` can open the camera (`accept="image/*"` and
+  `capture="environment"`), rotate and crop a preview, and mark the day
+  submitted. The photo stays on the device.
+- `/demo/review` lists submitted days and can add a comment and a 1–3
+  rating that shows on Today.
+- `/demo/tinker` has three sample projects, materials, a step view, photo
+  placeholders, and a printable "What I learned" box.
+- `/demo/calendar` is a month of sample sessions: Piano lesson, Math tutor,
+  and Tinker Lab. Phones get a list. Wider screens get the grid.
+- `/demo/admin` can add, edit, and remove sample people, edit a week
+  template, and filter printables by tag.
+
+Mock data is in `src/content/demo/`. Saved choices use `localStorage`
+under the keys in `src/lib/demo-storage.ts`.
 
 Do not put secrets or personal family data in this repository.

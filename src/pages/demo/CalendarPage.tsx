@@ -53,6 +53,7 @@ export function CalendarPage() {
           <Button
             type="button"
             variant="outline"
+            className="min-h-11"
             onClick={() => setCursor((current) => shiftMonth(current, -1))}
           >
             Previous month
@@ -60,6 +61,7 @@ export function CalendarPage() {
           <Button
             type="button"
             variant="outline"
+            className="min-h-11"
             onClick={() => setCursor((current) => shiftMonth(current, 1))}
           >
             Next month
@@ -67,8 +69,29 @@ export function CalendarPage() {
         </div>
       </div>
 
-      <div className="mt-4 overflow-x-auto">
-        <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
+      <ul className="mt-4 space-y-3 md:hidden">
+        {Array.from({ length: dayCount }, (_, index) => {
+          const date = index + 1;
+          const weekday = new Date(cursor.year, cursor.month, date).getDay();
+          const sessions = sampleSessions.filter((session) => session.weekday === weekday);
+          if (sessions.length === 0) return null;
+          return (
+            <li key={date} className="rounded-xl bg-card p-4 ring-1 ring-foreground/10">
+              <p className="font-medium">
+                {weekdays[weekday]} {date}
+              </p>
+              <ul className="mt-2 space-y-1 text-sm text-warm">
+                {sessions.map((session) => (
+                  <li key={session.label}>{session.label}</li>
+                ))}
+              </ul>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="mt-4 hidden overflow-x-auto md:block">
+        <table className="w-full border-collapse text-left text-sm">
           <caption className="sr-only">
             {label}, with sample sessions on Tuesday, Wednesday, and Thursday
           </caption>

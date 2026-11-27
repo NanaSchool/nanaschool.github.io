@@ -24,6 +24,20 @@ const cases: Array<[string, string]> = [
 ];
 
 describe("routes", () => {
+  it("shows the sample data banner on demo pages", async () => {
+    render(
+      <ThemeProvider>
+        <MemoryRouter initialEntries={["/demo"]}>
+          <AppRoutes />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+    expect(await screen.findByText(/Sample data/)).toBeTruthy();
+    expect(
+      screen.getByRole("button", { name: "Reset demo data" }),
+    ).toBeTruthy();
+  });
+
   it.each(cases)("renders %s", async (path, heading) => {
     render(
       <ThemeProvider>
