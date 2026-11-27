@@ -93,9 +93,26 @@ export function SiteLayout() {
         </div>
       </main>
       <footer className="border-t">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>{site.name} — a family homeschool.</p>
-          <p>{site.placeholderNote}</p>
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-muted-foreground sm:px-6">
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap gap-x-4 gap-y-2">
+              {primaryNav.map((link) => (
+                <li key={link.to}>
+                  <NavLink
+                    to={link.to}
+                    end={link.end}
+                    className="rounded-sm underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+                  >
+                    {link.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <p>{site.name} — a family homeschool.</p>
+            <p>{site.placeholderNote}</p>
+          </div>
         </div>
       </footer>
     </div>
