@@ -32,9 +32,10 @@ npm run build
 npm run preview
 ```
 
-`npm run build` typechecks, builds `dist/`, and copies `dist/index.html` to
-`dist/404.html`. GitHub Pages serves that 404 file for unknown paths and
-keeps the requested URL, so a deep link still opens the app.
+`npm run build` typechecks, builds `dist/`, writes `dist/<route>/index.html`
+for every known path (so those URLs return 200), and writes `dist/404.html`
+for unknown paths. The 404 file is still the app, so an unknown address
+opens the not-found page.
 
 ## Deploy
 

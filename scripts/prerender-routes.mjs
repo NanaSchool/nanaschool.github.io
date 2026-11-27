@@ -1,0 +1,129 @@
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+
+const origin = "https://nanaschool.github.io";
+const shell = readFileSync("dist/index.html", "utf8");
+
+const routes = [
+  {
+    path: "/",
+    title: "NanaSchool",
+    description:
+      "NanaSchool is a family homeschool for making, music, and careful study. The words on this site are sample copy.",
+  },
+  {
+    path: "/about",
+    title: "About — NanaSchool",
+    description:
+      "Sample notes on a family homeschool: hands-on learning, handwriting first, and a bilingual home.",
+  },
+  {
+    path: "/programs",
+    title: "Programs — NanaSchool",
+    description:
+      "Sample programs for music, a tinker lab, and core studies, each with an age range, a format, and a sample project.",
+  },
+  {
+    path: "/journal",
+    title: "Journal — NanaSchool",
+    description:
+      "A sample grid of future NanaSchool project notes. These entries are placeholders, not real student work.",
+  },
+  {
+    path: "/contact",
+    title: "Contact — NanaSchool",
+    description:
+      "A sample contact form that does not send, plus common questions about this family homeschool site.",
+  },
+  {
+    path: "/demo",
+    title: "Demo — NanaSchool",
+    description:
+      "Sample prototypes for a homeschool planner, a student today page, a tinker lab, and an admin list. Demo data only.",
+  },
+  {
+    path: "/demo/planner",
+    title: "Planner demo — NanaSchool",
+    description:
+      "A sample parent week view with statuses, notes, and a printable materials list. Stored in this browser only.",
+  },
+  {
+    path: "/demo/today",
+    title: "Today demo — NanaSchool",
+    description:
+      "A sample student page for today's tasks, a photo preview that is not uploaded, and past feedback.",
+  },
+  {
+    path: "/demo/tinker",
+    title: "Tinker Lab demo — NanaSchool",
+    description:
+      "A sample project checklist for a cardboard marble run. Checks stay in this browser.",
+  },
+  {
+    path: "/demo/admin",
+    title: "Admin demo — NanaSchool",
+    description:
+      "A sample role allowlist and a library of plans and printables. No real accounts.",
+  },
+  {
+    path: "/demo/sign-in",
+    title: "Sign in demo — NanaSchool",
+    description:
+      "A placeholder Sign in with Google button. It does not contact Google.",
+  },
+];
+
+function escapeAttr(value) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;");
+}
+
+function replaceMeta(html, attribute, name, value) {
+  const pattern = new RegExp(
+    `<meta\\b[^>]*\\b${attribute}\\s*=\\s*"${name}"[^>]*>`,
+    "i",
+  );
+  const tag = html.match(pattern);
+  if (!tag) {
+    throw new Error(`Built index.html is missing meta ${attribute}="${name}".`);
+  }
+  const next = tag[0].replace(
+    /content\s*=\s*"[^"]*"/,
+    `content="${escapeAttr(value)}"`,
+  );
+  return html.replace(tag[0], next);
+}
+
+export function pageHtml(route) {
+  const url = `${origin}${route.path === "/" ? "/" : route.path}`;
+  let html = shell;
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeAttr(route.title)}</title>`);
+  html = replaceMeta(html, "name", "description", route.description);
+  html = replaceMeta(html, "property", "og:title", route.title);
+  html = replaceMeta(html, "property", "og:description", route.description);
+  html = replaceMeta(html, "property", "og:url", url);
+  html = replaceMeta(html, "name", "twitter:title", route.title);
+  html = replaceMeta(html, "name", "twitter:description", route.description);
+  return html;
+}
+
+for (const route of routes) {
+  const html = pageHtml(route);
+  const file =
+    route.path === "/"
+      ? "dist/index.html"
+      : join("dist", route.path.slice(1), "index.html");
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, html);
+}
+
+writeFileSync(
+  "dist/404.html",
+  pageHtml({
+    path: "/404",
+    title: "Page not found — NanaSchool",
+    description: "That address does not exist on the NanaSchool site.",
+  }),
+);
