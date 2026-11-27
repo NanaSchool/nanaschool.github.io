@@ -1,10 +1,55 @@
+import { PageHeader } from "@/components/PageHeader";
+import { SampleNote } from "@/components/SampleNote";
+import { Seo } from "@/components/Seo";
+import { Badge } from "@/components/ui/badge";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { journal, journalIntro } from "@/content/journal";
+import { pageMeta } from "@/content/site";
+
 export function JournalPage() {
   return (
-    <div className="max-w-3xl">
-      <h1>Journal</h1>
-      <p className="mt-4 text-lg text-muted-foreground">
-        Project notes will be collected on this page.
-      </p>
-    </div>
+    <>
+      <Seo
+        title={pageMeta.journal.title}
+        description={pageMeta.journal.description}
+      />
+      <PageHeader
+        eyebrow={journalIntro.eyebrow}
+        title={journalIntro.title}
+        lede={journalIntro.lede}
+        headingId="journal-heading"
+      />
+      <ul
+        aria-labelledby="journal-heading"
+        className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {journal.map((entry) => (
+          <li key={entry.slug}>
+            <Card className="h-full">
+              <CardHeader>
+                <div className="mb-2 flex flex-wrap gap-2">
+                  <Badge variant="secondary">Sample</Badge>
+                  <Badge variant="outline">{entry.area}</Badge>
+                </div>
+                <CardTitle>
+                  <h3 className="font-heading text-xl">{entry.title}</h3>
+                </CardTitle>
+                <CardDescription>{entry.when}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">{entry.summary}</p>
+              </CardContent>
+            </Card>
+          </li>
+        ))}
+      </ul>
+      <SampleNote />
+    </>
   );
 }

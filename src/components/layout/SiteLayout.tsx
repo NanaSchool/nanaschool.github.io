@@ -1,5 +1,7 @@
 import { MenuIcon } from "lucide-react";
 import { NavLink, Outlet } from "react-router";
+import { primaryNav } from "@/content/nav";
+import { site } from "@/content/site";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,14 +13,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-
-const links = [
-  { to: "/", label: "Home", end: true },
-  { to: "/about", label: "About", end: false },
-  { to: "/programs", label: "Programs", end: false },
-  { to: "/journal", label: "Journal", end: false },
-  { to: "/contact", label: "Contact", end: false },
-] as const;
 
 const navLinkClass =
   "rounded-md px-3 py-2 text-sm font-medium text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground";
@@ -43,7 +37,7 @@ export function SiteLayout() {
           </NavLink>
           <nav aria-label="Primary" className="hidden md:block">
             <ul className="flex items-center gap-1">
-              {links.map((link) => (
+              {primaryNav.map((link) => (
                 <li key={link.to}>
                   <NavLink to={link.to} end={link.end} className={navLinkClass}>
                     {link.label}
@@ -73,7 +67,7 @@ export function SiteLayout() {
                 </SheetHeader>
                 <nav aria-label="Mobile" className="px-4">
                   <ul className="flex flex-col gap-1">
-                    {links.map((link) => (
+                    {primaryNav.map((link) => (
                       <li key={link.to}>
                         <SheetClose asChild>
                           <NavLink
@@ -100,8 +94,8 @@ export function SiteLayout() {
       </main>
       <footer className="border-t">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>NanaSchool — a family homeschool.</p>
-          <p>Sample copy. This site lists no personal contact details.</p>
+          <p>{site.name} — a family homeschool.</p>
+          <p>{site.placeholderNote}</p>
         </div>
       </footer>
     </div>
