@@ -1,7 +1,9 @@
 import { useCallback, useState } from "react";
 import {
   planStatuses,
+  weekdays,
   type PlanStatus,
+  type WeekdayId,
 } from "@/content/demo/planner";
 import { demoStorageKeys } from "@/lib/demo-storage";
 
@@ -10,12 +12,20 @@ const STORAGE_KEY = demoStorageKeys.planner;
 export type PlanRecord = {
   status: PlanStatus;
   note: string;
+  day?: WeekdayId;
+  submitted?: boolean;
 };
 
 function isStatus(value: unknown): value is PlanStatus {
   return (
     typeof value === "string" &&
     planStatuses.some((status) => status === value)
+  );
+}
+
+function isDay(value: unknown): value is WeekdayId {
+  return (
+    typeof value === "string" && weekdays.some((day) => day.id === value)
   );
 }
 
@@ -28,10 +38,17 @@ function loadRecords(): Record<string, PlanRecord> {
     const records: Record<string, PlanRecord> = {};
     for (const [id, value] of Object.entries(parsed)) {
       if (!value || typeof value !== "object") continue;
-      const candidate = value as { status?: unknown; note?: unknown };
+      const candidate = value as {
+        status?: unknown;
+        note?: unknown;
+        day?: unknown;
+        submitted?: unknown;
+      };
       records[id] = {
         status: isStatus(candidate.status) ? candidate.status : "planned",
         note: typeof candidate.note === "string" ? candidate.note : "",
+        ...(isDay(candidate.day) ? { day: candidate.day } : {}),
+        ...(candidate.submitted === true ? { submitted: true } : {}),
       };
     }
     return records;
@@ -60,6 +77,10 @@ export function usePlanState() {
     });
   }, []);
 
+  const move = useCallback((id: string, day: WeekdayId) => {
+    update(id, { day });
+  }, [update]);
+
   const reset = useCallback(() => {
     try {
       localStorage.removeItem(STORAGE_KEY);
@@ -69,5 +90,5 @@ export function usePlanState() {
     setRecords({});
   }, []);
 
-  return { records, update, reset };
+  return { records, update, move, reset };
 }
