@@ -65,4 +65,12 @@ body text uses Inter (`--font-sans`).
 The shared header, mobile menu, and footer are in
 `src/components/layout/SiteLayout.tsx`. Pages are in `src/pages/`.
 
+## Demo prototypes
+
+`/demo` is labeled **Demo, sample data**. It sketches a parent planner, a
+student today page, a tinker-lab checklist, an admin list, and a Sign in
+with Google button that does not contact Google. Mock data is in
+`src/content/demo/`. A few choices are kept in `localStorage` on this
+browser. Nothing is uploaded.
+
 Do not put secrets or personal family data in this repository.

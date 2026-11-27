@@ -4,4 +4,5 @@ export const primaryNav = [
   { to: "/programs", label: "Programs", end: false },
   { to: "/journal", label: "Journal", end: false },
   { to: "/contact", label: "Contact", end: false },
+  { to: "/demo", label: "Demo", end: false },
 ] as const;

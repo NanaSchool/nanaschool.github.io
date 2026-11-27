@@ -7,6 +7,13 @@ import { HomePage } from "@/pages/HomePage";
 import { JournalPage } from "@/pages/JournalPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { ProgramsPage } from "@/pages/ProgramsPage";
+import { AdminPage } from "@/pages/demo/AdminPage";
+import { DemoHomePage } from "@/pages/demo/DemoHomePage";
+import { DemoLayout } from "@/pages/demo/DemoLayout";
+import { PlannerPage } from "@/pages/demo/PlannerPage";
+import { SignInPage } from "@/pages/demo/SignInPage";
+import { TinkerPage } from "@/pages/demo/TinkerPage";
+import { TodayPage } from "@/pages/demo/TodayPage";
 
 export default function App() {
   return (
@@ -19,6 +26,14 @@ export default function App() {
             <Route path="programs" element={<ProgramsPage />} />
             <Route path="journal" element={<JournalPage />} />
             <Route path="contact" element={<ContactPage />} />
+            <Route path="demo" element={<DemoLayout />}>
+              <Route index element={<DemoHomePage />} />
+              <Route path="planner" element={<PlannerPage />} />
+              <Route path="today" element={<TodayPage />} />
+              <Route path="tinker" element={<TinkerPage />} />
+              <Route path="admin" element={<AdminPage />} />
+              <Route path="sign-in" element={<SignInPage />} />
+            </Route>
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
