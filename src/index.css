@@ -211,6 +211,21 @@
   display: none;
 }
 
+.learned-lines,
+.rule-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(0.9rem - 1px),
+    #b7aa96 0,
+    #b7aa96 0.9rem
+  );
+}
+
+.learned-lines {
+  height: 7.2rem;
+}
+
 @media print {
   @page {
     size: letter portrait;
@@ -267,13 +282,6 @@
   .rule-lines {
     height: 2.7rem;
     margin-top: 0.2rem;
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent calc(0.9rem - 1px),
-      #b7aa96 0,
-      #b7aa96 0.9rem
-    );
   }
 }
 

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Seo } from "@/components/Seo";
+import { Button } from "@/components/ui/button";
 import { demoMeta } from "@/content/demo/meta";
-import { tinkerProject } from "@/content/demo/tinker";
+import { tinkerProjects } from "@/content/demo/tinker";
 import { demoStorageKeys } from "@/lib/demo-storage";
 
 const STORAGE_KEY = demoStorageKeys.tinker;
@@ -23,9 +24,19 @@ function loadChecks(): Record<string, boolean> {
 }
 
 export function TinkerPage() {
+  const [projectId, setProjectId] = useState(tinkerProjects[0].id);
+  const [stepIndex, setStepIndex] = useState(0);
   const [checks, setChecks] = useState<Record<string, boolean>>(loadChecks);
-  const allItems = tinkerProject.steps.flatMap((step) => step.items);
+  const project =
+    tinkerProjects.find((entry) => entry.id === projectId) ?? tinkerProjects[0];
+  const step = project.steps[Math.min(stepIndex, project.steps.length - 1)];
+  const allItems = project.steps.flatMap((entry) => entry.items);
   const doneCount = allItems.filter((item) => checks[item.id]).length;
+
+  function chooseProject(id: string) {
+    setProjectId(id);
+    setStepIndex(0);
+  }
 
   function toggle(id: string) {
     setChecks((current) => {
@@ -45,40 +56,130 @@ export function TinkerPage() {
         title={demoMeta.tinker.title}
         description={demoMeta.tinker.description}
       />
-      <header className="max-w-3xl">
+      <header className="no-print max-w-3xl">
         <p className="text-sm font-semibold tracking-[0.16em] text-warm uppercase">
-          Sample project
+          Sample projects
         </p>
-        <h1 className="mt-3">{tinkerProject.title}</h1>
-        <p className="mt-4 text-lg text-muted-foreground">{tinkerProject.lede}</p>
+        <h1 className="mt-3">{project.title}</h1>
+        <p className="mt-4 text-lg text-muted-foreground">{project.lede}</p>
         <p className="mt-3 text-sm text-muted-foreground">
-          {doneCount} of {allItems.length} steps checked.
+          {doneCount} of {allItems.length} checks done on this project.
         </p>
       </header>
-      <ol className="mt-8 max-w-2xl space-y-8">
-        {tinkerProject.steps.map((step, index) => (
-          <li key={step.id}>
-            <h2 className="text-2xl">
-              {index + 1}. {step.title}
-            </h2>
-            <ul className="mt-3 space-y-2">
-              {step.items.map((item) => (
-                <li key={item.id}>
-                  <label className="flex items-start gap-3 rounded-lg px-1 py-1">
-                    <input
-                      type="checkbox"
-                      className="mt-1 size-4 accent-primary"
-                      checked={Boolean(checks[item.id])}
-                      onChange={() => toggle(item.id)}
-                    />
-                    <span>{item.label}</span>
-                  </label>
-                </li>
-              ))}
-            </ul>
-          </li>
+
+      <div className="no-print mt-6 flex flex-wrap gap-2" role="group" aria-label="Sample projects">
+        {tinkerProjects.map((entry) => (
+          <Button
+            key={entry.id}
+            type="button"
+            variant={entry.id === project.id ? "default" : "outline"}
+            className="min-h-11"
+            aria-pressed={entry.id === project.id}
+            onClick={() => chooseProject(entry.id)}
+          >
+            {entry.title}
+          </Button>
         ))}
-      </ol>
+      </div>
+
+      <section aria-labelledby="materials-heading" className="no-print mt-8 max-w-xl">
+        <h2 id="materials-heading" className="text-2xl">
+          Materials
+        </h2>
+        {project.materials.length === 0 ? (
+          <p className="mt-3 text-muted-foreground">No materials listed.</p>
+        ) : (
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-muted-foreground">
+            {project.materials.map((material) => (
+              <li key={material}>{material}</li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section aria-labelledby="step-heading" className="no-print mt-8 max-w-xl">
+        <p className="text-sm text-muted-foreground">
+          Step {stepIndex + 1} of {project.steps.length}
+        </p>
+        <h2 id="step-heading" className="mt-1 text-2xl">
+          {step.title}
+        </h2>
+        <p className="mt-3 text-muted-foreground">{step.detail}</p>
+        <figure className="mt-4 rounded-xl border border-dashed border-warm bg-card p-6 text-center">
+          <svg
+            viewBox="0 0 320 140"
+            aria-hidden="true"
+            className="mx-auto h-28 w-full max-w-xs"
+          >
+            <rect x="8" y="8" width="304" height="124" rx="12" fill="none" stroke="currentColor" />
+            <path
+              d="M40 96c30-40 50-40 80 0s50 40 80 0 40-20 70-8"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+          </svg>
+          <figcaption className="mt-2 text-sm text-muted-foreground">
+            {step.photo} Not a real photo.
+          </figcaption>
+        </figure>
+        <ul className="mt-4 space-y-2">
+          {step.items.map((item) => (
+            <li key={item.id}>
+              <label className="flex min-h-11 items-center gap-3">
+                <input
+                  type="checkbox"
+                  className="size-6 accent-primary"
+                  checked={Boolean(checks[item.id])}
+                  onChange={() => toggle(item.id)}
+                />
+                <span>{item.label}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            className="min-h-11"
+            disabled={stepIndex === 0}
+            onClick={() => setStepIndex((current) => Math.max(0, current - 1))}
+          >
+            Previous step
+          </Button>
+          <Button
+            type="button"
+            className="min-h-11"
+            disabled={stepIndex >= project.steps.length - 1}
+            onClick={() =>
+              setStepIndex((current) =>
+                Math.min(project.steps.length - 1, current + 1),
+              )
+            }
+          >
+            Next step
+          </Button>
+        </div>
+      </section>
+
+      <section aria-labelledby="learned-heading" className="mt-12 max-w-xl">
+        <h2 id="learned-heading" className="text-2xl">
+          What I learned
+        </h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          {project.title}. Lines are for handwriting. Nothing is saved here.
+        </p>
+        <div className="learned-lines mt-4" />
+        <Button
+          type="button"
+          className="no-print mt-4 min-h-11"
+          onClick={() => window.print()}
+        >
+          Print what I learned
+        </Button>
+      </section>
     </>
   );
 }
