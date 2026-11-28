@@ -1,13 +1,16 @@
 import { createContext, useContext } from "react";
-import type { SampleLanguage, SampleUser } from "@/content/demo/users";
+import type { Lang, SampleUser } from "@/content/demo/users";
 
 export type SampleUserContextValue = {
   users: readonly SampleUser[];
   current: SampleUser;
-  /** Language preference per sample user, kept in local state only. */
-  languageFor: (id: string) => SampleLanguage;
+  /** The learner (Antonia). */
+  learner: SampleUser;
+  /** UI language per sample user. Saved in this browser. */
+  languageFor: (id: string) => Lang;
   selectUser: (id: string) => void;
-  toggleLanguage: () => void;
+  /** Flip one person's language between Spanish and English. */
+  toggleLanguage: (id: string) => void;
 };
 
 export const SampleUserContext = createContext<SampleUserContextValue | null>(

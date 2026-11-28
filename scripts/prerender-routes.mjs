@@ -31,7 +31,7 @@ const routes = [
     path: "/",
     title: "NanaSchool",
     description:
-      "NanaSchool is a family homeschool app: pick Learner, Mentor, Nana, or Tutors and open the one next thing. Sample data only.",
+      "NanaSchool is a family homeschool app: pick Learner, Mentor, Nana, or Mentores and open the one next thing. Sample data only.",
   },
   {
     path: "/today",
@@ -58,10 +58,17 @@ const routes = [
       "A forward view of the weeks to come: what is ready to print, in progress, or waiting on review. Not a day timetable. Sample data only.",
   },
   {
-    path: "/tutors",
-    title: "Tutors — NanaSchool",
+    path: "/mentores",
+    title: "Mentores — NanaSchool",
     description:
-      "A light tutors page for v1: how the Tutor-bot drafts levels and the mentor confirms them. Sample data only.",
+      "Cada asignatura con sus mentores. El Tutor bot solo redacta borradores de revisión. Datos de ejemplo.",
+  },
+  {
+    // Redirects to /mentores in the app; the page exists so old links load.
+    path: "/tutors",
+    title: "Mentores — NanaSchool",
+    description:
+      "Cada asignatura con sus mentores. El Tutor bot solo redacta borradores de revisión. Datos de ejemplo.",
   },
   {
     path: "/about",

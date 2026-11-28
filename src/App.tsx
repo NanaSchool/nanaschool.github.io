@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Route, Routes } from "react-router";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { SampleUserProvider } from "@/components/SampleUserProvider";
 import { HomePage } from "@/pages/HomePage";
@@ -10,9 +10,9 @@ const MentorHomePage = lazy(() =>
     default: module.MentorHomePage,
   })),
 );
-const TutorsPage = lazy(() =>
-  import("@/pages/TutorsPage").then((module) => ({
-    default: module.TutorsPage,
+const MentoresPage = lazy(() =>
+  import("@/pages/MentoresPage").then((module) => ({
+    default: module.MentoresPage,
   })),
 );
 const LearnerTodayPage = lazy(() =>
@@ -133,7 +133,8 @@ export function AppRoutes() {
             <Route path="mentor/units/:id/rubric" element={<RubricPage />} />
             <Route path="mentor/review/:id" element={<MentorReviewPage />} />
             <Route path="look-ahead" element={<LookAheadPage />} />
-            <Route path="tutors" element={<TutorsPage />} />
+            <Route path="mentores" element={<MentoresPage />} />
+            <Route path="tutors" element={<Navigate replace to="/mentores" />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="programs" element={<ProgramsPage />} />
             <Route path="journal" element={<JournalPage />} />

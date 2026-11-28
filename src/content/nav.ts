@@ -1,44 +1,53 @@
+import type { MessageKey } from "@/content/i18n/es";
+
 // Persona nav: each persona home opens on its one next thing.
 export const personaNav = [
   {
     id: "learner",
-    label: "Learner",
+    labelKey: "nav.learner",
     to: "/today",
     end: false,
-    blurb: "Antonia's next task, and the page to open for it.",
+    blurbKey: "blurb.learner",
     area: "tinker",
   },
   {
     id: "mentor",
-    label: "Mentor",
+    labelKey: "nav.mentor",
     to: "/mentor",
     end: false,
-    blurb: "Mauro's next thing: a photo to review, then the guides.",
+    blurbKey: "blurb.mentor",
     area: "tinker",
   },
   {
     id: "nana",
-    label: "Nana",
+    labelKey: "nav.nana",
     to: "/look-ahead?view=nana",
     end: false,
-    blurb: "A light look at what is coming and where you are needed.",
+    blurbKey: "blurb.nana",
     area: "nana",
   },
   {
-    id: "tutors",
-    label: "Tutors",
-    to: "/tutors",
+    id: "mentores",
+    labelKey: "nav.mentores",
+    to: "/mentores",
     end: false,
-    blurb: "What tutors will see. Light in v1.",
+    blurbKey: "blurb.mentores",
     area: "math",
   },
-] as const;
+] as const satisfies readonly {
+  id: string;
+  labelKey: MessageKey;
+  to: string;
+  end: boolean;
+  blurbKey: MessageKey;
+  area: string;
+}[];
 
 // The old marketing pages, moved aside. They still live at the same paths.
 export const aboutNav = [
-  { to: "/about", label: "About" },
-  { to: "/programs", label: "Programs" },
-  { to: "/journal", label: "Journal" },
-  { to: "/contact", label: "Contact" },
-  { to: "/demo", label: "Older demos" },
-] as const;
+  { to: "/about", labelKey: "about.about" },
+  { to: "/programs", labelKey: "about.programs" },
+  { to: "/journal", labelKey: "about.journal" },
+  { to: "/contact", labelKey: "about.contact" },
+  { to: "/demo", labelKey: "about.demos" },
+] as const satisfies readonly { to: string; labelKey: MessageKey }[];

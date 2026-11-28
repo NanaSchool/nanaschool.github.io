@@ -21,19 +21,40 @@ beforeEach(() => {
 });
 
 describe("language toggle", () => {
-  it("flips a sample user's preference and shows a label", async () => {
-    renderAt("/");
+  it("defaults per person, flips, and remembers the choice", async () => {
+    const view = renderAt("/");
     await screen.findByRole("heading", { level: 1 });
+    expect(document.documentElement.lang).toBe("en");
     fireEvent.change(screen.getByLabelText("Sample user"), {
       target: { value: "nana" },
     });
-    expect(
-      screen.getByRole("button", { name: /Nana: Spanish/ }),
-    ).toBeTruthy();
-    expect(screen.getByText(/screens stay in English in v1/)).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: /Nana: Spanish/ }));
-    expect(screen.getByRole("button", { name: /Nana: English/ })).toBeTruthy();
-    expect(screen.queryByText(/screens stay in English in v1/)).toBeNull();
+    expect(document.documentElement.lang).toBe("es");
+    expect(screen.getByRole("link", { name: "Saltar al contenido" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Mentores" })).toBeTruthy();
+    expect(screen.getByText(/siguen en inglés/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Idioma de Nana/ }));
+    expect(screen.getByRole("button", { name: /Language for Nana: English/ })).toBeTruthy();
+    expect(screen.queryByText(/siguen en inglés/)).toBeNull();
+    expect(JSON.parse(localStorage.getItem("nanaschool.lang.v1") ?? "{}").nana).toBe("en");
+    view.unmount();
+    renderAt("/");
+    fireEvent.change(screen.getByLabelText("Sample user"), {
+      target: { value: "nana" },
+    });
+    expect(document.documentElement.lang).toBe("en");
+  });
+
+  it("toggles Antonia's language on /today", async () => {
+    renderAt("/today");
+    await screen.findByRole("heading", { level: 1 });
+    fireEvent.click(
+      screen.getByRole("button", { name: /Language for Antonia: English/ }),
+    );
+    expect(document.documentElement.lang).toBe("es");
+    expect(JSON.parse(localStorage.getItem("nanaschool.lang.v1") ?? "{}")).toMatchObject({
+      antonia: "es",
+      mauro: "en",
+    });
   });
 });
 

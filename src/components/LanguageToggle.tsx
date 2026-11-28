@@ -1,20 +1,24 @@
 import { LanguagesIcon } from "lucide-react";
+import { useLocation } from "react-router";
 import { Button } from "@/components/ui/button";
+import { audienceForPath, useLang } from "@/lib/i18n";
 import { useSampleUser } from "@/lib/sample-user-context";
 
 /**
- * Placeholder. Picks a sample user and flips that person's language
- * preference in local state. The screens stay in English in v1.
+ * Picks the sample user and flips a language. On learner screens (/today)
+ * it flips Antonia's language; elsewhere the current user's.
  */
 export function LanguageToggle() {
-  const { users, current, languageFor, selectUser, toggleLanguage } =
+  const { users, current, learner, selectUser, toggleLanguage } =
     useSampleUser();
-  const language = languageFor(current.id);
+  const audience = audienceForPath(useLocation().pathname);
+  const { lang, t } = useLang(audience);
+  const target = audience === "learner" ? learner : current;
 
   return (
     <div className="flex items-center gap-2" data-testid="language-toggle">
       <label className="sr-only" htmlFor="sample-user">
-        Sample user
+        {t("toggle.user")}
       </label>
       <select
         id="sample-user"
@@ -32,12 +36,15 @@ export function LanguageToggle() {
         type="button"
         variant="secondary"
         size="sm"
-        onClick={toggleLanguage}
-        aria-label={`Language preference for ${current.name}: ${language}. Change it.`}
-        title="Sample only. Flips a preference label, not the screens."
+        onClick={() => toggleLanguage(target.id)}
+        aria-label={t("toggle.switchLabel", {
+          name: target.name,
+          language: t(lang === "es" ? "lang.es" : "lang.en"),
+        })}
+        title={t("toggle.title")}
       >
         <LanguagesIcon aria-hidden />
-        {language}
+        {t(lang === "es" ? "lang.es" : "lang.en")}
       </Button>
     </div>
   );
