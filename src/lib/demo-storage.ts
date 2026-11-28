@@ -3,6 +3,7 @@ export const demoStorageKeys = {
   tinker: "nanaschool-demo-tinker",
   feedback: "nanaschool-demo-feedback",
   admin: "nanaschool-demo-admin",
+  course: "nanaschool-v1-course",
 } as const;
 
 export function resetDemoData() {

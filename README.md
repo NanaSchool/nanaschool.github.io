@@ -13,9 +13,32 @@ Live site: https://nanaschool.github.io/
 - Vite (`base: '/'`, because this is an organization site at the domain root)
 - React Router, with real paths
 - Tailwind CSS v4 and shadcn/ui
-- Inter and Fraunces, self-hosted with `@fontsource-variable` packages
+- Nunito and Caveat, self-hosted with `@fontsource-variable` packages
 
 There is no backend, no analytics, and no paid service.
+
+## v1 screens
+
+The app-first routes use sample data from `src/content/demo/tinker.ts` and
+`users.ts`. State lives in this browser (`src/lib/course-state.ts`), and
+"Reset demo data" clears it.
+
+| Route | Screen |
+| --- | --- |
+| `/` | Home with Learner, Mentor, Nana, and Tutors entries |
+| `/today` | Learner: one next task, Telegram handoff copy, streak |
+| `/mentor` | Mentor home: the one next thing |
+| `/mentor/tinker` | Course arc board, reorder, Approve arc |
+| `/mentor/units/:id` | Unit view: sessions, pack status, Approve and print |
+| `/mentor/units/:id/guides` | Mentor guide beside a child-guide print preview |
+| `/mentor/units/:id/rubric` | Rubric builder |
+| `/mentor/review/:id` | Photo, rubric, Tutor-bot draft, confirmation |
+| `/look-ahead` | Weeks ahead; `?view=nana` for the light Nana view |
+| `/tutors` | Light tutors page |
+
+The language toggle in the header picks a sample user and flips that
+person's language preference in local state. It does not translate screens.
+There is no backend, auth, PWA, or live Telegram or Tutor-bot hookup.
 
 ## Local development
 

@@ -1,10 +1,55 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { SiteLayout } from "@/components/layout/SiteLayout";
-import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { SampleUserProvider } from "@/components/SampleUserProvider";
 import { HomePage } from "@/pages/HomePage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 
+const MentorHomePage = lazy(() =>
+  import("@/pages/MentorHomePage").then((module) => ({
+    default: module.MentorHomePage,
+  })),
+);
+const TutorsPage = lazy(() =>
+  import("@/pages/TutorsPage").then((module) => ({
+    default: module.TutorsPage,
+  })),
+);
+const LearnerTodayPage = lazy(() =>
+  import("@/pages/TodayPage").then((module) => ({
+    default: module.TodayPage,
+  })),
+);
+const UnitPage = lazy(() =>
+  import("@/pages/mentor/UnitPage").then((module) => ({
+    default: module.UnitPage,
+  })),
+);
+const GuidesPage = lazy(() =>
+  import("@/pages/mentor/GuidesPage").then((module) => ({
+    default: module.GuidesPage,
+  })),
+);
+const SyllabusPage = lazy(() =>
+  import("@/pages/mentor/SyllabusPage").then((module) => ({
+    default: module.SyllabusPage,
+  })),
+);
+const RubricPage = lazy(() =>
+  import("@/pages/mentor/RubricPage").then((module) => ({
+    default: module.RubricPage,
+  })),
+);
+const MentorReviewPage = lazy(() =>
+  import("@/pages/mentor/ReviewPage").then((module) => ({
+    default: module.ReviewPage,
+  })),
+);
+const LookAheadPage = lazy(() =>
+  import("@/pages/LookAheadPage").then((module) => ({
+    default: module.LookAheadPage,
+  })),
+);
 const AboutPage = lazy(() =>
   import("@/pages/AboutPage").then((module) => ({ default: module.AboutPage })),
 );
@@ -80,6 +125,15 @@ export function AppRoutes() {
         <Routes>
           <Route element={<SiteLayout />}>
             <Route index element={<HomePage />} />
+            <Route path="today" element={<LearnerTodayPage />} />
+            <Route path="mentor" element={<MentorHomePage />} />
+            <Route path="mentor/units/:id" element={<UnitPage />} />
+            <Route path="mentor/units/:id/guides" element={<GuidesPage />} />
+            <Route path="mentor/tinker" element={<SyllabusPage />} />
+            <Route path="mentor/units/:id/rubric" element={<RubricPage />} />
+            <Route path="mentor/review/:id" element={<MentorReviewPage />} />
+            <Route path="look-ahead" element={<LookAheadPage />} />
+            <Route path="tutors" element={<TutorsPage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="programs" element={<ProgramsPage />} />
             <Route path="journal" element={<JournalPage />} />
@@ -104,10 +158,10 @@ export function AppRoutes() {
 
 export default function App() {
   return (
-    <ThemeProvider>
+    <SampleUserProvider>
       <BrowserRouter>
         <AppRoutes />
       </BrowserRouter>
-    </ThemeProvider>
+    </SampleUserProvider>
   );
 }

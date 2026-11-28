@@ -2,10 +2,19 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import { AppRoutes } from "@/App";
-import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { SampleUserProvider } from "@/components/SampleUserProvider";
 
 const cases: Array<[string, string]> = [
-  ["/", "Learn by making, playing, and writing it down."],
+  ["/", "Welcome to NanaSchool."],
+  ["/today", "Today"],
+  ["/look-ahead", "The weeks ahead"],
+  ["/mentor/tinker", "Course arc"],
+  ["/mentor/units/u2", "Her own VPS"],
+  ["/mentor/units/u2/guides", "Guides: Her own VPS"],
+  ["/mentor/units/u2/rubric", "Rubric: Her own VPS"],
+  ["/mentor/review/rv-u2-s1", "Review Session 1"],
+  ["/mentor", "Your next thing"],
+  ["/tutors", "What tutors will see"],
   ["/about", "Hands first, then a sentence about what happened."],
   ["/programs", "Three areas, one week."],
   ["/journal", "Project journal"],
@@ -26,11 +35,11 @@ const cases: Array<[string, string]> = [
 describe("routes", () => {
   it("shows the sample data banner on demo pages", async () => {
     render(
-      <ThemeProvider>
+      <SampleUserProvider>
         <MemoryRouter initialEntries={["/demo"]}>
           <AppRoutes />
         </MemoryRouter>
-      </ThemeProvider>,
+      </SampleUserProvider>,
     );
     expect(await screen.findByText(/Sample data/)).toBeTruthy();
     expect(
@@ -40,11 +49,11 @@ describe("routes", () => {
 
   it.each(cases)("renders %s", async (path, heading) => {
     render(
-      <ThemeProvider>
+      <SampleUserProvider>
         <MemoryRouter initialEntries={[path]}>
           <AppRoutes />
         </MemoryRouter>
-      </ThemeProvider>,
+      </SampleUserProvider>,
     );
     expect(
       await screen.findByRole("heading", { level: 1, name: heading }),

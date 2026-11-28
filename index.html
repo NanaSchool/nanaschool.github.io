@@ -8,8 +8,7 @@
       name="description"
       content="NanaSchool is a family homeschool for making, music, and careful study. The words on this site are sample copy."
     />
-    <meta name="theme-color" content="#f7f3ea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141c18" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fffdf8" />
     <meta property="og:title" content="NanaSchool" />
     <meta
       property="og:description"
@@ -29,21 +28,6 @@
     />
     <meta name="twitter:image" content="https://nanaschool.github.io/og.png" />
     <title>NanaSchool</title>
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem("nanaschool-theme");
-          var dark =
-            stored === "dark" ||
-            (stored !== "light" &&
-              window.matchMedia("(prefers-color-scheme: dark)").matches);
-          if (dark) document.documentElement.classList.add("dark");
-          document.documentElement.style.colorScheme = dark ? "dark" : "light";
-        } catch (error) {
-          /* Theme falls back to light if storage is unavailable. */
-        }
-      })();
-    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { mentorRoutes } from "./route-data.mjs";
 
 const origin = "https://nanaschool.github.io";
 const shell = readFileSync("dist/index.html", "utf8");
@@ -30,7 +31,37 @@ const routes = [
     path: "/",
     title: "NanaSchool",
     description:
-      "NanaSchool is a family homeschool for making, music, and careful study. The words on this site are sample copy.",
+      "NanaSchool is a family homeschool app: pick Learner, Mentor, Nana, or Tutors and open the one next thing. Sample data only.",
+  },
+  {
+    path: "/today",
+    title: "Today — NanaSchool",
+    description:
+      "Antonia's one next task, the page to open, and how to send a photo in Telegram. Sample data only.",
+  },
+  {
+    path: "/mentor",
+    title: "Mentor — NanaSchool",
+    description:
+      "The mentor home: one next thing, then the course arc, the Unit 2 guides, and the look-ahead. Sample data only.",
+  },
+  {
+    path: "/mentor/tinker",
+    title: "Course arc — NanaSchool",
+    description:
+      "The Tinker Lab course arc as an ordered board of units with status and duration estimates. Sample data only.",
+  },
+  {
+    path: "/look-ahead",
+    title: "Look-ahead — NanaSchool",
+    description:
+      "A forward view of the weeks to come: what is ready to print, in progress, or waiting on review. Not a day timetable. Sample data only.",
+  },
+  {
+    path: "/tutors",
+    title: "Tutors — NanaSchool",
+    description:
+      "A light tutors page for v1: how the Tutor-bot drafts levels and the mentor confirms them. Sample data only.",
   },
   {
     path: "/about",
@@ -105,6 +136,7 @@ const routes = [
       "A placeholder Sign in with Google button. It does not contact Google.",
   },
   ...journalRoutes(),
+  ...mentorRoutes(),
 ];
 
 function escapeAttr(value) {
