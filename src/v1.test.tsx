@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it } from "vitest";
 import { AppRoutes } from "@/App";
@@ -124,19 +124,21 @@ describe("Syllabus board", () => {
   it("reorders units and reopens approval", async () => {
     renderAt("/mentor/tinker");
     await screen.findByRole("heading", { level: 1, name: "Syllabus" });
-    fireEvent.click(screen.getByRole("button", { name: "Approve syllabus" }));
-    expect(screen.getByRole("button", { name: "Syllabus approved" })).toBeTruthy();
+    fireEvent.click(await screen.findByRole("button", { name: "Approve syllabus" }));
+    await screen.findByRole("button", { name: "Syllabus approved" });
     fireEvent.click(
-      screen.getByRole("button", {
+      await screen.findByRole("button", {
         name: "Move Design a tiny product: sketch, build, test earlier",
       }),
     );
-    const titles = screen
-      .getAllByRole("heading", { level: 2 })
-      .map((h) => h.textContent);
-    expect(titles[1]).toContain("Design a tiny product");
-    expect(titles[2]).toContain("Git as a time machine");
-    expect(screen.getByRole("button", { name: "Approve syllabus" })).toBeTruthy();
+    await waitFor(() => {
+      const titles = screen
+        .getAllByRole("heading", { level: 2 })
+        .map((h) => h.textContent);
+      expect(titles[1]).toContain("Design a tiny product");
+      expect(titles[2]).toContain("Git as a time machine");
+    });
+    await screen.findByRole("button", { name: "Approve syllabus" });
   });
 });
 
