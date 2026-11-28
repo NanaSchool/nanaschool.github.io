@@ -33,6 +33,12 @@ const routes = [
       "NanaSchool is a family homeschool app: pick Learner, Mentor, Nana, or Tutors and open the one next thing. Sample data only.",
   },
   {
+    path: "/today",
+    title: "Today — NanaSchool",
+    description:
+      "Antonia's one next task, the page to open, and how to send a photo in Telegram. Sample data only.",
+  },
+  {
     path: "/mentor",
     title: "Mentor — NanaSchool",
     description:
