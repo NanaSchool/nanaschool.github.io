@@ -10,12 +10,13 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   evidenceTypes,
   levels,
+  mentorGuides,
   type EvidenceType,
   type RubricCriterion,
 } from "@/content/demo/tinker";
 import { courseActions, rubricState, useCourse } from "@/lib/course-state";
 import { findUnit } from "@/lib/unit-helpers";
-import { NotFoundPage } from "@/pages/NotFoundPage";
+import { UnitEmpty } from "@/components/UnitEmpty";
 
 const MIN = 3;
 const MAX = 5;
@@ -34,7 +35,9 @@ export function RubricPage() {
   const state = useCourse();
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
 
-  if (!unit) return <NotFoundPage />;
+  if (!unit || !mentorGuides[unit.id]) {
+    return <UnitEmpty kind="empty.rubric" unitId={id} />;
+  }
   const rubric = state.rubrics[unit.id];
   const criteria = rubric?.criteria ?? [];
   const base = `/mentor/units/${unit.id}`;

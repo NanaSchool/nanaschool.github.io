@@ -18,11 +18,11 @@ const horizons: readonly LookAheadHorizon[] = [
 
 function statusOf(state: CourseState, item: LookAheadItem): ChipStatus {
   if (item.follows === "review") {
-    return state.reviews["rv-u2-s1"]?.confirmed ? "Reviewed" : "Waiting on review";
+    return state.reviews["rv-tl-7-u1-s1"]?.confirmed ? "Reviewed" : "Waiting on review";
   }
   if (item.follows === "unit-pack") {
-    if (state.unitStatus.u2 === "Printed") return "Printed";
-    return packStates(state, "u2").allReady ? "Ready to print" : "In progress";
+    if (state.unitStatus["tl-7-u1"] === "Printed") return "Printed";
+    return packStates(state, "tl-7-u1").allReady ? "Ready to print" : "In progress";
   }
   return item.status;
 }

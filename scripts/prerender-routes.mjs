@@ -43,13 +43,13 @@ const routes = [
     path: "/mentor",
     title: "Mentor — NanaSchool",
     description:
-      "The mentor home: one next thing, then the course arc, the Unit 2 guides, and the look-ahead. Sample data only.",
+      "The mentor home: one next thing, your subjects, the syllabus, the Unit 1 guides, and the look-ahead. Example data only.",
   },
   {
     path: "/mentor/tinker",
-    title: "Course arc — NanaSchool",
+    title: "Syllabus — NanaSchool",
     description:
-      "The Tinker Lab course arc as an ordered board of units with status and duration estimates. Sample data only.",
+      "The Tinker Lab syllabus as an ordered board of units with status and duration estimates. Example data only.",
   },
   {
     path: "/look-ahead",

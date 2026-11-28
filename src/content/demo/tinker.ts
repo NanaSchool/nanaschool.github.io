@@ -117,9 +117,15 @@ export const tinkerProjects: readonly TinkerProject[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// v1 Tinker Lab course arc. Sample data only. Page codes read
-// TL-<unit>-<session>-<page>, for example TL-U2-S1-P1. Unit 2 is filled out.
+// v1 Tinker Lab course. Example data. The course, unit and session names come
+// from grade7.ts (subject "tl"). Page codes read TL-<unit>-<session>-<page>,
+// for example TL-U1-S1-P1. Unit 1 is filled out; units 2 and 3 are shells.
 // ---------------------------------------------------------------------------
+
+import { getUnit } from "@/content/demo/grade7";
+
+export const tinkerSubjectId = "tl";
+export const tinkerCourseId = "tl-7";
 
 export type UnitStatus = "Idea" | "Drafted" | "Approved" | "Printed";
 export type PackState = "Ready" | "Draft" | "Missing";
@@ -142,6 +148,8 @@ export type CourseSession = {
   title: string;
   minutes: number;
   goal: string;
+  /** What the child guide asks her to produce. */
+  evidence: string;
   status: SessionStatus;
   pages: readonly GuidePage[];
 };
@@ -149,180 +157,132 @@ export type CourseSession = {
 export type CourseUnit = {
   id: string;
   title: string;
-  summary: string;
+  /** Shells have no summary or length yet. */
+  summary?: string;
   /** Rough length of the unit in weeks. An estimate, not a date. */
-  weeks: number;
+  weeks?: number;
   status: UnitStatus;
   mentorGuide: PackState;
   childGuide: PackState;
   sessions: readonly CourseSession[];
 };
 
+function titleOf(unitId: string): string {
+  return getUnit(unitId)?.title ?? unitId;
+}
+
+function sessionFrom(
+  id: string,
+  extra: Pick<CourseSession, "minutes" | "status" | "pages">,
+): CourseSession {
+  const source = getUnit(id.replace(/-s\d+$/, ""))?.sessions.find((s) => s.id === id);
+  if (!source) throw new Error(`Unknown session ${id}`);
+  return {
+    id,
+    number: source.number,
+    title: source.title,
+    goal: source.goal,
+    evidence: source.evidence,
+    ...extra,
+  };
+}
+
 export const courseArc: readonly CourseUnit[] = [
   {
-    id: "u1",
-    title: "Fundamentals",
-    summary: "What a computer does, files and folders, and typing commands.",
-    weeks: 2,
-    status: "Printed",
-    mentorGuide: "Ready",
-    childGuide: "Ready",
-    sessions: [
-      { id: "u1-s1", number: 1, title: "Inside the box", minutes: 45, goal: "Name the parts and what each one is for.", status: "Mastered", pages: [] },
-      { id: "u1-s2", number: 2, title: "Files and folders", minutes: 45, goal: "Find a file by following its path.", status: "Mastered", pages: [] },
-      { id: "u1-s3", number: 3, title: "Your first commands", minutes: 45, goal: "Type three commands and say what they did.", status: "Mastered", pages: [] },
-    ],
-  },
-  {
-    id: "u2",
-    title: "Her own VPS",
+    id: "tl-7-u1",
+    title: titleOf("tl-7-u1"),
     summary:
-      "A small server of her own: log in, make a folder, put one page on the web, and keep the key safe.",
-    weeks: 3,
+      "Move around the computer by typing: where am I, what is here, and how to make and find things safely.",
+    weeks: 2,
     status: "Drafted",
     mentorGuide: "Ready",
     childGuide: "Ready",
     sessions: [
-      {
-        id: "u2-s1",
-        number: 1,
-        title: "Meet the server",
+      sessionFrom("tl-7-u1-s1", {
         minutes: 45,
-        goal: "Log in with a key and say where the server lives.",
         status: "In progress",
         pages: [
           {
-            code: "TL-U2-S1-P1",
-            title: "A computer in another room",
+            code: "TL-U1-S1-P1",
+            title: "Three little commands",
             lines: [
-              "A server is a computer that stays on and waits for you to ask it something.",
-              "Yours is far away. You talk to it with typed words.",
-              "Draw a line from your screen to the server. What does the line carry?",
+              "pwd tells you where you are. ls shows what is in this folder. cd moves you into another folder.",
+              "Open the terminal. Type pwd. Copy what it prints onto your page.",
+              "Type ls. Write down two names you see.",
             ],
           },
           {
-            code: "TL-U2-S1-P2",
-            title: "Log in with your key",
+            code: "TL-U1-S1-P2",
+            title: "Draw the map",
             lines: [
-              "Your key is a long secret file. It proves you are you.",
-              "Type the login line Mauro wrote on your card.",
-              "Run whoami. Write down what the server says back.",
+              "Use cd to step into a folder. Type pwd again. Did the path change?",
+              "Go in and out of three folders. Type cd .. to go back up.",
+              "Draw a map of the folders you visited. Boxes are folders, lines are paths.",
             ],
           },
         ],
-      },
-      {
-        id: "u2-s2",
-        number: 2,
-        title: "Make a folder, write a file",
+      }),
+      sessionFrom("tl-7-u1-s2", {
         minutes: 45,
-        goal: "Make a folder and a file, and say where they are.",
         status: "Not started",
         pages: [
           {
-            code: "TL-U2-S2-P1",
-            title: "Make a folder",
+            code: "TL-U1-S2-P1",
+            title: "Make things",
             lines: [
-              "Type mkdir garden to make a folder called garden.",
-              "Type cd garden to step inside it.",
-              "Type pwd. Copy the path it prints onto your page.",
+              "Go into the practice folder first. Check with pwd.",
+              "Type mkdir garden to make a folder. Type touch seed.txt to make an empty file.",
+              "Type cp seed.txt copy.txt, then mv copy.txt garden to copy a file and move it.",
             ],
           },
           {
-            code: "TL-U2-S2-P2",
-            title: "Write a file",
+            code: "TL-U1-S2-P2",
+            title: "Break things, carefully",
             lines: [
-              "Type echo hello > hi.txt to make a file with one word in it.",
-              "Type ls to see the file. Type cat hi.txt to read it.",
-              "Write one sentence: where does hi.txt live?",
+              "rm deletes a file for good. There is no trash can and no undo.",
+              "Only use rm inside the practice folder. Read the line twice before you press Enter.",
+              "Write a cheat sheet: each command, and what it does, in your own words.",
             ],
           },
         ],
-      },
-      {
-        id: "u2-s3",
-        number: 3,
-        title: "Say hello on the web",
-        minutes: 60,
-        goal: "Put one page on the web and show someone.",
+      }),
+      sessionFrom("tl-7-u1-s3", {
+        minutes: 45,
         status: "Not started",
         pages: [
           {
-            code: "TL-U2-S3-P1",
-            title: "One page, one sentence",
+            code: "TL-U1-S3-P1",
+            title: "The clue hunt",
             lines: [
-              "Write a page with one heading and one sentence about you.",
-              "Put it where the web server looks for pages.",
-              "Open its address on your own screen. Then show someone.",
+              "Mauro hid clues in folders inside the practice folder.",
+              "Use only the terminal. No clicking. Use ls to look and cd to move.",
+              "Write each clue in your log as you find it.",
             ],
           },
-        ],
-      },
-      {
-        id: "u2-s4",
-        number: 4,
-        title: "Keep the key safe",
-        minutes: 30,
-        goal: "Say what you must never share, and why.",
-        status: "Not started",
-        pages: [
           {
-            code: "TL-U2-S4-P1",
-            title: "The door key",
+            code: "TL-U1-S3-P2",
+            title: "Write the path",
             lines: [
-              "A key is like a door key. Anyone who has a copy can walk in.",
-              "List two things you will never send in a message.",
-              "Tell Mauro what you would do if you lost the key.",
+              "Next to each clue, write the path you took to reach it.",
+              "Pick your favorite clue. Say how you would find it again.",
+              "Circle the command you used most. Why that one?",
             ],
           },
         ],
-      },
-      {
-        id: "u2-s5",
-        number: 5,
-        title: "Show it off",
-        minutes: 30,
-        goal: "Explain the server to someone who has never seen one.",
-        status: "Not started",
-        pages: [
-          {
-            code: "TL-U2-S5-P1",
-            title: "Teach it back",
-            lines: [
-              "Pick someone at home. Show them your page and your folder.",
-              "Say what a server is in your own words.",
-              "Write down the one question they asked that you could not answer.",
-            ],
-          },
-        ],
-      },
+      }),
     ],
   },
   {
-    id: "u3",
-    title: "GitHub",
-    summary: "Save work in steps, look back at it, and share it.",
-    weeks: 3,
+    id: "tl-7-u2",
+    title: titleOf("tl-7-u2"),
     status: "Idea",
     mentorGuide: "Missing",
     childGuide: "Missing",
     sessions: [],
   },
   {
-    id: "u4",
-    title: "Assisted coding",
-    summary: "Ask a helper to write code, then read it, test it, and change it.",
-    weeks: 4,
-    status: "Idea",
-    mentorGuide: "Missing",
-    childGuide: "Missing",
-    sessions: [],
-  },
-  {
-    id: "u5",
-    title: "Systems thinking",
-    summary: "How the parts of a project fit, and what breaks when one changes.",
-    weeks: 3,
+    id: "tl-7-u3",
+    title: titleOf("tl-7-u3"),
     status: "Idea",
     mentorGuide: "Missing",
     childGuide: "Missing",
@@ -330,26 +290,61 @@ export const courseArc: readonly CourseUnit[] = [
   },
 ];
 
-export const unit2MentorGuide = {
-  bigIdea:
-    "A server is just a computer you reach by typing. The goal is calm confidence at a prompt, not memorized commands.",
-  prep: [
-    "Create the server account before Session 1 and write the login line on a card.",
-    "Keep a spare copy of the key somewhere only Mauro can reach.",
-    "Print the child guide pages and a ruled page for each session.",
-  ],
-  notes: [
-    { sessionId: "u2-s1", text: "Let the first login feel slightly magic. Ask where the server is before telling her." },
-    { sessionId: "u2-s2", text: "If she mistypes, ask her to read the error out loud before you help." },
-    { sessionId: "u2-s3", text: "She chooses the sentence. Do not edit it for her." },
-    { sessionId: "u2-s4", text: "Keep this short and plain. One rule: the key stays with her." },
-    { sessionId: "u2-s5", text: "Nana is the audience if she is free." },
-  ],
-  watchFor: [
-    "Copying commands without reading them.",
-    "Leaving the page code off the photo.",
-  ],
-} as const;
+export type MentorGuide = {
+  bigIdea: string;
+  prep: readonly string[];
+  minutesPlan: readonly string[];
+  questions: readonly string[];
+  stuckPoints: readonly string[];
+  dontGiveAway: readonly string[];
+  safety: readonly string[];
+  notes: readonly { sessionId: string; text: string }[];
+};
+
+/** Mentor guides by unit id. Only unit 1 has one. */
+export const mentorGuides: Readonly<Record<string, MentorGuide>> = {
+  "tl-7-u1": {
+    bigIdea:
+      "The terminal is a way of talking to the computer with words. The goal is calm confidence at a prompt, not memorized commands.",
+    prep: [
+      "Make a practice folder with a few nested folders and files in it.",
+      "Hide four or five clue files in different folders for the treasure hunt.",
+      "Print the child guide pages and a ruled page for each session.",
+    ],
+    minutesPlan: [
+      "5 min: where are we, what did we do last time.",
+      "10 min: try the new commands together, one at a time.",
+      "25 min: she works on the pages alone. You stay nearby.",
+      "5 min: she says what she learned. She takes the photo.",
+    ],
+    questions: [
+      "Where are you right now? How do you know?",
+      "What do you think will happen when you press Enter?",
+      "What did the computer say back? Read it out loud.",
+      "How would you get back to where you started?",
+    ],
+    stuckPoints: [
+      "Typing a command in the wrong folder and not seeing the result.",
+      "Forgetting the space between the command and its name.",
+      "Cd into a folder that does not exist, and not reading the error.",
+    ],
+    dontGiveAway: [
+      "The clue locations in the treasure hunt.",
+      "The right command. Ask what she wants to happen first.",
+      "The map. She draws the folder tree herself.",
+    ],
+    safety: [
+      "rm is permanent: there is no trash can and no undo.",
+      "Practice only inside the practice folder. Check with pwd before any rm.",
+      "She never runs a command she cannot read aloud first.",
+    ],
+    notes: [
+      { sessionId: "tl-7-u1-s1", text: "Ask where she is before telling her. Let the first cd feel like moving through rooms." },
+      { sessionId: "tl-7-u1-s2", text: "Say the rm rule at the start and again before she uses it. Keep it matter-of-fact." },
+      { sessionId: "tl-7-u1-s3", text: "She plans her own route. Do not point at the next folder." },
+    ],
+  },
+};
 
 export type Level = "Starting" | "Building" | "Solid" | "Beyond";
 export const levels: readonly Level[] = ["Starting", "Building", "Solid", "Beyond"];
@@ -370,57 +365,52 @@ export type RubricCriterion = {
   mentorNote: string;
 };
 
+/** Unit 1 starts as a draft so the unit view shows what is still open. */
 export const unit1Rubric: readonly RubricCriterion[] = [
-  { id: "u1-c1", kid: "I can name what each part of a computer does.", levels: { Starting: "I can name one part.", Building: "I can name three parts.", Solid: "I can say what each part is for.", Beyond: "I can explain it to someone else." }, evidence: "Page", mentorNote: "" },
-  { id: "u1-c2", kid: "I can find a file by its path.", levels: { Starting: "I find it with help.", Building: "I find it after one wrong turn.", Solid: "I find it the first time.", Beyond: "I can explain a path." }, evidence: "Say it aloud", mentorNote: "" },
-  { id: "u1-c3", kid: "I can type a command and say what it did.", levels: { Starting: "I type it with help.", Building: "I type it on my own.", Solid: "I say what it did.", Beyond: "I pick the right command." }, evidence: "Screenshot", mentorNote: "" },
-];
-
-export const unit2Rubric: readonly RubricCriterion[] = [
   {
-    id: "u2-c1",
-    kid: "I can log in to my own server with my key.",
+    id: "tl-7-u1-c1",
+    kid: "I can say where I am and what is in this folder.",
     levels: {
-      Starting: "I log in with Mauro typing beside me.",
-      Building: "I log in with the card in front of me.",
-      Solid: "I log in on my own and run whoami.",
-      Beyond: "I can say what happens between my screen and the server.",
+      Starting: "I use pwd or ls with help.",
+      Building: "I use both on my own.",
+      Solid: "I use both and say what they told me.",
+      Beyond: "I can explain a path to someone else.",
     },
-    evidence: "Photo",
-    mentorNote: "A photo of the screen with the page code is enough.",
+    evidence: "Page",
+    mentorNote: "The hand-drawn folder map is the evidence.",
   },
   {
-    id: "u2-c2",
-    kid: "I can make a folder and a file, and say where they are.",
+    id: "tl-7-u1-c2",
+    kid: "I can move between folders with cd.",
     levels: {
-      Starting: "I make one with help.",
-      Building: "I make both and read the path.",
-      Solid: "I make both and explain the path in my words.",
-      Beyond: "I make a small tree of folders on purpose.",
+      Starting: "I move one folder with help.",
+      Building: "I move down and back up.",
+      Solid: "I get to a folder I choose, and check with pwd.",
+      Beyond: "I reach a far folder in one command.",
     },
     evidence: "Screenshot",
     mentorNote: "",
   },
   {
-    id: "u2-c3",
-    kid: "I can put one page on the web and show someone.",
+    id: "tl-7-u1-c3",
+    kid: "I can make, copy, move and delete files on purpose.",
     levels: {
-      Starting: "I write the page but it is not on the web yet.",
-      Building: "My page is on the web.",
-      Solid: "My page is on the web and I showed someone.",
-      Beyond: "I changed it and showed the new version.",
+      Starting: "I make a file or folder with help.",
+      Building: "I make, copy and move files.",
+      Solid: "I do all four and say what each did.",
+      Beyond: "I plan a small tree of folders and files first, then build it.",
     },
-    evidence: "Photo",
-    mentorNote: "Not reachable until Session 3.",
+    evidence: "Page",
+    mentorNote: "Not visible until Session 2.",
   },
   {
-    id: "u2-c4",
-    kid: "I can say what I must never share, and why.",
+    id: "tl-7-u1-c4",
+    kid: "I know rm is permanent and I practice only in my practice folder.",
     levels: {
-      Starting: "I know the key is secret.",
-      Building: "I can name one thing I will not send.",
-      Solid: "I can name two and say why.",
-      Beyond: "I know what to do if I lose the key.",
+      Starting: "I know rm is risky.",
+      Building: "I can say rm cannot be undone.",
+      Solid: "I check pwd before I use rm.",
+      Beyond: "I explain the rule to someone else, and why it matters.",
     },
     evidence: "Say it aloud",
     mentorNote: "",
@@ -436,16 +426,16 @@ export type TinkerPhoto = {
 
 export const tinkerPhotos: readonly TinkerPhoto[] = [
   {
-    id: "ph-u2-s1",
-    sessionId: "u2-s1",
-    scene: "terminal",
-    caption: "Placeholder photo for TL-U2-S1-P2: a screen after logging in. Not a real photo.",
+    id: "ph-tl-7-u1-s1",
+    sessionId: "tl-7-u1-s1",
+    scene: "folder",
+    caption: "Placeholder photo for TL-U1-S1-P2: a hand-drawn folder map. Not a real photo.",
   },
   {
-    id: "ph-u2-s2",
-    sessionId: "u2-s2",
-    scene: "folder",
-    caption: "Placeholder photo for TL-U2-S2-P2: a folder and a file. Not a real photo.",
+    id: "ph-tl-7-u1-s2",
+    sessionId: "tl-7-u1-s2",
+    scene: "terminal",
+    caption: "Placeholder photo for TL-U1-S2-P2: a terminal after a few commands. Not a real photo.",
   },
 ];
 
@@ -467,22 +457,27 @@ export type SampleReview = {
 
 export const sampleReviews: readonly SampleReview[] = [
   {
-    id: "rv-u2-s1",
-    unitId: "u2",
-    sessionId: "u2-s1",
-    photoId: "ph-u2-s1",
+    id: "rv-tl-7-u1-s1",
+    unitId: "tl-7-u1",
+    sessionId: "tl-7-u1-s1",
+    photoId: "ph-tl-7-u1-s1",
     receivedNote: "Sample photo, marked received from the Telegram handoff.",
-    antoniaNote: "I forgot the key at first. Then I found it!",
+    antoniaNote: "I got lost in the third folder. Then I drew it and it made sense.",
     drafts: {
-      "u2-c1": { level: "Solid", why: "The screen shows a login and whoami printing the name." },
-      "u2-c2": { level: null, why: "Nothing in the photo shows a folder or a file yet." },
-      "u2-c3": { level: null, why: "The web page comes in Session 3." },
-      "u2-c4": { level: "Building", why: "The page note says the key is secret, but gives no example." },
+      "tl-7-u1-c1": { level: "Solid", why: "The map shows the path and what each folder holds." },
+      "tl-7-u1-c2": { level: "Building", why: "The map goes down and back up, but no pwd check is visible." },
+      "tl-7-u1-c3": { level: null, why: "Making and deleting files is Session 2, so the photo has nothing on it yet." },
+      "tl-7-u1-c4": { level: "Starting", why: "A note says rm is risky, but not that it cannot be undone." },
     },
   },
 ];
 
-// Look-ahead sample items. Weeks, not days. Status can be overridden by state.
+/** Old review ids keep working in URLs. */
+export const legacyReviewIds: Readonly<Record<string, string>> = {
+  "rv-u2-s1": "rv-tl-7-u1-s1",
+};
+
+// Look-ahead example items. Weeks, not days. Status can be overridden by state.
 export type LookAheadHorizon = "This week" | "Next week" | "Later this term";
 
 export type LookAheadItem = {
@@ -498,11 +493,11 @@ export type LookAheadItem = {
 };
 
 export const lookAheadItems: readonly LookAheadItem[] = [
-  { id: "la-review", horizon: "This week", title: "Review the Session 1 photo", detail: "Unit 2, Her own VPS. Tutor-bot has drafted levels. Mauro confirms.", to: "/mentor/review/rv-u2-s1", follows: "review", status: "Waiting on review", forNana: false },
-  { id: "la-pack", horizon: "This week", title: "Unit 2 pack: guides and rubric", detail: "Approve and print once the mentor guide, child guide, and rubric are all Ready.", to: "/mentor/units/u2", follows: "unit-pack", status: "In progress", forNana: false },
-  { id: "la-s2", horizon: "This week", title: "Session 2: make a folder, write a file", detail: "Antonia has the page. She sends a photo in Telegram when it is done.", to: "/today", status: "In progress", forNana: true },
-  { id: "la-s3", horizon: "Next week", title: "Session 3: say hello on the web", detail: "Pages TL-U2-S3-P1 are drafted. About 60 minutes.", to: "/mentor/units/u2", status: "Not started", forNana: false },
-  { id: "la-nana", horizon: "Next week", title: "Ask Antonia to show you her page", detail: "After Session 3 she will have one page on the web. A few minutes with Nana is the best audience.", to: "/look-ahead", status: "Needs you", forNana: true },
-  { id: "la-u3", horizon: "Later this term", title: "Unit 3: GitHub", detail: "About 3 weeks. Still an idea. Nothing to print yet.", to: "/mentor/tinker", status: "Idea", forNana: false },
-  { id: "la-show", horizon: "Later this term", title: "Unit 2 show-off", detail: "Antonia explains her server to the family.", to: "/mentor/units/u2", status: "Not started", forNana: true },
+  { id: "la-review", horizon: "This week", title: "Review the Session 1 photo", detail: "Unit 1, terminal basics. Tutor-bot has drafted levels. Mauro confirms.", to: "/mentor/review/rv-tl-7-u1-s1", follows: "review", status: "Waiting on review", forNana: false },
+  { id: "la-pack", horizon: "This week", title: "Unit 1 pack: guides and rubric", detail: "Approve and print once the mentor guide, child guide, and rubric are all Ready.", to: "/mentor/units/tl-7-u1", follows: "unit-pack", status: "In progress", forNana: false },
+  { id: "la-s2", horizon: "This week", title: "Session 2: make and break", detail: "Antonia has the page. She sends a photo in Telegram when it is done.", to: "/today", status: "In progress", forNana: true },
+  { id: "la-s3", horizon: "Next week", title: "Session 3: treasure hunt", detail: "Pages TL-U1-S3-P1 and P2 are drafted. About 45 minutes.", to: "/mentor/units/tl-7-u1", status: "Not started", forNana: false },
+  { id: "la-nana", horizon: "Next week", title: "Ask Antonia to show you her clue log", detail: "After Session 3 she will have a log of clues and the path to each. A few minutes with Nana is the best audience.", to: "/look-ahead", status: "Needs you", forNana: true },
+  { id: "la-u2", horizon: "Later this term", title: "Unit 2: Git as a time machine", detail: "Still an idea. Nothing to print yet.", to: "/mentor/units/tl-7-u2", status: "Idea", forNana: false },
+  { id: "la-show", horizon: "Later this term", title: "Unit 1 show-off", detail: "Antonia walks the family through her folder map.", to: "/mentor/units/tl-7-u1", status: "Not started", forNana: true },
 ];

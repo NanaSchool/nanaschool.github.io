@@ -28,13 +28,20 @@ The app-first routes use sample data from `src/content/demo/tinker.ts` and
 | `/` | Home with Learner, Mentor, Nana, and Tutors entries |
 | `/today` | Learner: one next task, Telegram handoff copy, streak |
 | `/mentor` | Mentor home: the one next thing |
-| `/mentor/tinker` | Course arc board, reorder, Approve arc |
-| `/mentor/units/:id` | Unit view: sessions, pack status, Approve and print |
+| `/mentor/materias` | Escuela: subject, course, unit, session, with DBA chips; "Mis materias / Todas" follows the sample user's ACL |
+| `/mentor/materias/:subjectId` | Plan de curso of a subject; only Tinker Lab (`tl`) can be reordered |
+| `/mentor/tinker` | Alias of `/mentor/materias/tl` |
+| `/mentor/units/:id` | Unit view: sessions and pack status (Approve and print for `tl-7-u1`; other units show an empty pack) |
 | `/mentor/units/:id/guides` | Mentor guide beside a child-guide print preview |
 | `/mentor/units/:id/rubric` | Rubric builder |
 | `/mentor/review/:id` | Photo, rubric, Tutor-bot draft, confirmation |
 | `/look-ahead` | Weeks ahead; `?view=nana` for the light Nana view |
 | `/tutors` | Light tutors page |
+
+Old Tinker Lab ids still work: `/mentor/units/u1`..`u5` (and `/guides`,
+`/rubric`) redirect through `legacyUnitIds`, and `/mentor/review/rv-u2-s1`
+redirects to `rv-tl-7-u1-s1`. Saved course state moved to the
+`nanaschool-v1-course-g7` key, so state saved under the old ids is ignored.
 
 The language toggle in the header picks a sample user and flips that
 person's language preference in local state. It does not translate screens.

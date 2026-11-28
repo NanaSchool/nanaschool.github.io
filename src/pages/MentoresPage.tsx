@@ -62,7 +62,7 @@ export function MentoresPage() {
             <p>{t("mentores.botBody")}</p>
             <div>
               <Button asChild size="lg">
-                <Link to="/mentor/review/rv-u2-s1">{t("mentores.botCta")}</Link>
+                <Link to="/mentor/review/rv-tl-7-u1-s1">{t("mentores.botCta")}</Link>
               </Button>
             </div>
           </div>

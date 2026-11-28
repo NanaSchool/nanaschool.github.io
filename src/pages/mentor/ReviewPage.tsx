@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router";
+import { Link, Navigate, useParams } from "react-router";
 import { Seo } from "@/components/Seo";
 import { Chip } from "@/components/kit/Chip";
 import { PhotoPlaceholder } from "@/components/kit/PhotoPlaceholder";
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import {
+  legacyReviewIds,
   levels,
   sampleReviews,
   tinkerPhotos,
@@ -23,6 +24,8 @@ export function ReviewPage() {
   const { id } = useParams();
   const review = sampleReviews.find((r) => r.id === id);
   const state = useCourse();
+  const renamed = id ? legacyReviewIds[id] : undefined;
+  if (renamed) return <Navigate replace to={`/mentor/review/${renamed}`} />;
   if (!review) return <NotFoundPage />;
   const unit = findUnit(review.unitId)!;
   const session = unit.sessions.find((s) => s.id === review.sessionId)!;

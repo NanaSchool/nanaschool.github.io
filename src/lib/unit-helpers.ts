@@ -1,8 +1,11 @@
+import { legacyUnitIds } from "@/content/demo/grade7";
 import { courseArc, type CourseUnit, type SessionStatus } from "@/content/demo/tinker";
 import type { CourseState } from "@/lib/course-state";
 
+/** The Tinker Lab unit with a full pack. Old ids (u1..u5) resolve too. */
 export function findUnit(id: string | undefined): CourseUnit | undefined {
-  return courseArc.find((u) => u.id === id);
+  const resolved = id ? (legacyUnitIds[id] ?? id) : id;
+  return courseArc.find((u) => u.id === resolved);
 }
 
 /** 1-based place of the unit in the current arc order. */

@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
+import { LegacyUnitRedirect } from "@/components/LegacyUnitRedirect";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { SampleUserProvider } from "@/components/SampleUserProvider";
 import { HomePage } from "@/pages/HomePage";
@@ -18,6 +19,11 @@ const MentoresPage = lazy(() =>
 const LearnerTodayPage = lazy(() =>
   import("@/pages/TodayPage").then((module) => ({
     default: module.TodayPage,
+  })),
+);
+const MateriasPage = lazy(() =>
+  import("@/pages/mentor/MateriasPage").then((module) => ({
+    default: module.MateriasPage,
   })),
 );
 const UnitPage = lazy(() =>
@@ -127,10 +133,21 @@ export function AppRoutes() {
             <Route index element={<HomePage />} />
             <Route path="today" element={<LearnerTodayPage />} />
             <Route path="mentor" element={<MentorHomePage />} />
-            <Route path="mentor/units/:id" element={<UnitPage />} />
-            <Route path="mentor/units/:id/guides" element={<GuidesPage />} />
-            <Route path="mentor/tinker" element={<SyllabusPage />} />
-            <Route path="mentor/units/:id/rubric" element={<RubricPage />} />
+            <Route path="mentor/materias" element={<MateriasPage />} />
+            <Route path="mentor/materias/:subjectId" element={<SyllabusPage />} />
+            <Route
+              path="mentor/units/:id"
+              element={<LegacyUnitRedirect><UnitPage /></LegacyUnitRedirect>}
+            />
+            <Route
+              path="mentor/units/:id/guides"
+              element={<LegacyUnitRedirect><GuidesPage /></LegacyUnitRedirect>}
+            />
+            <Route path="mentor/tinker" element={<SyllabusPage subjectId="tl" />} />
+            <Route
+              path="mentor/units/:id/rubric"
+              element={<LegacyUnitRedirect><RubricPage /></LegacyUnitRedirect>}
+            />
             <Route path="mentor/review/:id" element={<MentorReviewPage />} />
             <Route path="look-ahead" element={<LookAheadPage />} />
             <Route path="mentores" element={<MentoresPage />} />

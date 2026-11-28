@@ -5,10 +5,10 @@ import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
-import { unit2MentorGuide } from "@/content/demo/tinker";
+import { mentorGuides } from "@/content/demo/tinker";
 import { courseActions, useCourse } from "@/lib/course-state";
 import { findUnit } from "@/lib/unit-helpers";
-import { NotFoundPage } from "@/pages/NotFoundPage";
+import { UnitEmpty } from "@/components/UnitEmpty";
 
 type Paper = "letter" | "a4";
 type Width = "desktop" | "tablet" | "phone";
@@ -30,17 +30,24 @@ export function GuidesPage() {
   const [width, setWidth] = useState<Width>("desktop");
   const [language, setLanguage] = useState("English");
   // Mentor-guide edits stay on this page in v1.
-  const [bigIdea, setBigIdea] = useState<string>(unit2MentorGuide.bigIdea);
+  const guide = unit ? mentorGuides[unit.id] : undefined;
+  const [bigIdea, setBigIdea] = useState<string>(guide?.bigIdea ?? "");
   const [notes, setNotes] = useState<Record<string, string>>(() =>
-    Object.fromEntries(unit2MentorGuide.notes.map((n) => [n.sessionId, n.text])),
+    Object.fromEntries((guide?.notes ?? []).map((n) => [n.sessionId, n.text])),
   );
 
-  if (!unit) return <NotFoundPage />;
-  const hasGuides = unit.mentorGuide === "Ready" || unit.childGuide === "Ready";
+  if (!unit || !guide) return <UnitEmpty kind="empty.guides" unitId={id} />;
   const pages = unit.sessions.flatMap((s) => s.pages);
   const status = state.unitStatus[unit.id] ?? unit.status;
   const base = `/mentor/units/${unit.id}`;
-  const isUnit2 = unit.id === "u2";
+  const guideSections: ReadonlyArray<readonly [string, readonly string[]]> = [
+    ["Before you start", guide.prep],
+    ["Minutes plan", guide.minutesPlan],
+    ["Questions to ask", guide.questions],
+    ["Where she gets stuck", guide.stuckPoints],
+    ["Don't give away", guide.dontGiveAway],
+    ["Safety", guide.safety],
+  ];
 
   function print() {
     if (status === "Approved") courseActions.setUnitStatus(unit!.id, "Printed");
@@ -66,13 +73,7 @@ export function GuidesPage() {
           </p>
         </header>
 
-        {!hasGuides ? (
-          <Card tone="paper" className="print-hide">
-            <p className="px-6">
-              No guides drafted for this unit yet. Unit 2 has the full sample.
-            </p>
-          </Card>
-        ) : (
+        {(
           <div className="grid gap-6 lg:grid-cols-2">
             <section aria-labelledby="mentor-guide" className="print-hide flex flex-col gap-4">
               <h2 id="mentor-guide" className="text-xl">
@@ -88,16 +89,17 @@ export function GuidesPage() {
                       onChange={(event) => setBigIdea(event.target.value)}
                     />
                   </div>
-                  {isUnit2 ? (
-                    <>
-                      <div>
-                        <h3 className="text-lg">Before you start</h3>
-                        <ul className="mt-2 list-disc space-y-1 pl-6">
-                          {unit2MentorGuide.prep.map((line) => (
-                            <li key={line}>{line}</li>
-                          ))}
-                        </ul>
-                      </div>
+                  <>
+                      {guideSections.map(([title, lines]) => (
+                        <div key={title}>
+                          <h3 className="text-lg">{title}</h3>
+                          <ul className="mt-2 list-disc space-y-1 pl-6">
+                            {lines.map((line) => (
+                              <li key={line}>{line}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
                       {unit.sessions.map((session) => (
                         <div key={session.id} className="flex flex-col gap-2">
                           <label htmlFor={`note-${session.id}`}>
@@ -115,16 +117,7 @@ export function GuidesPage() {
                           />
                         </div>
                       ))}
-                      <div>
-                        <h3 className="text-lg">Watch for</h3>
-                        <ul className="mt-2 list-disc space-y-1 pl-6">
-                          {unit2MentorGuide.watchFor.map((line) => (
-                            <li key={line}>{line}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    </>
-                  ) : null}
+                  </>
                   <p className="text-sm text-muted-foreground">
                     Edits stay on this page in v1. Nothing is saved.
                   </p>

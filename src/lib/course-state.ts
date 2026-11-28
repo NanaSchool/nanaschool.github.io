@@ -3,7 +3,6 @@ import {
   courseArc,
   sampleReviews,
   unit1Rubric,
-  unit2Rubric,
   type Level,
   type PackState,
   type RubricCriterion,
@@ -33,7 +32,7 @@ export type CourseState = {
   sessionStatus: Record<string, SessionStatus>;
   rubrics: Record<string, Rubric>;
   reviews: Record<string, ReviewState>;
-  today: { stepsDone: boolean[]; received: boolean; streak: number };
+  today: { activitiesDone: boolean[]; received: boolean; streak: number };
 };
 
 export const BASE_STREAK = 3;
@@ -53,9 +52,8 @@ export function seedCourseState(): CourseState {
     arcApproved: false,
     sessionStatus,
     rubrics: {
-      u1: { criteria: cloneCriteria(unit1Rubric), saved: true },
-      // Unit 2 starts as a draft so the unit view shows what is still open.
-      u2: { criteria: cloneCriteria(unit2Rubric), saved: false },
+      // Starts as a draft so the unit view shows what is still open.
+      "tl-7-u1": { criteria: cloneCriteria(unit1Rubric), saved: false },
     },
     reviews: Object.fromEntries(
       sampleReviews.map((r) => [
@@ -63,7 +61,7 @@ export function seedCourseState(): CourseState {
         { choices: {}, note: "", celebrate: false, confirmed: false },
       ]),
     ),
-    today: { stepsDone: [false, false], received: false, streak: BASE_STREAK },
+    today: { activitiesDone: [false, false], received: false, streak: BASE_STREAK },
   };
 }
 
@@ -204,10 +202,10 @@ export const courseActions = {
       sessionStatus: { ...state.sessionStatus, [sessionId]: "Reviewed" },
     });
   },
-  setStepDone(index: number, value: boolean) {
-    const stepsDone = [...state.today.stepsDone];
-    stepsDone[index] = value;
-    commit({ ...state, today: { ...state.today, stepsDone } });
+  setActivityDone(index: number, value: boolean) {
+    const activitiesDone = [...state.today.activitiesDone];
+    activitiesDone[index] = value;
+    commit({ ...state, today: { ...state.today, activitiesDone } });
   },
   markPhotoReceived() {
     if (state.today.received) return;

@@ -5,6 +5,8 @@ import { AppRoutes } from "@/App";
 import { SampleUserProvider } from "@/components/SampleUserProvider";
 import { resetCourseState } from "@/lib/course-state";
 
+const unit1 = "Talking to the computer: terminal basics";
+
 function renderAt(path: string) {
   return render(
     <SampleUserProvider>
@@ -64,7 +66,11 @@ describe("Today", () => {
     fireEvent.click(
       await screen.findByRole("button", { name: "Open today's page" }),
     );
-    expect(screen.getAllByText("TL-U2-S2-P1").length).toBeGreaterThan(0);
+    expect(screen.getByText("Make and break")).toBeTruthy();
+    expect(screen.getAllByText("TL-U1-S2-P1").length).toBeGreaterThan(0);
+    // Small badge by the heading, no callout inside Antonia's flow.
+    expect(screen.getAllByText("Example data")).toHaveLength(1);
+    expect(screen.queryByText(/None of this is a real plan/)).toBeNull();
     expect(screen.queryByRole("status", { name: "Photo received" })).toBeNull();
     fireEvent.click(
       screen.getByRole("button", { name: "Mark a sample photo received" }),
@@ -72,17 +78,30 @@ describe("Today", () => {
     expect(screen.getByRole("status", { name: "Photo received" })).toBeTruthy();
     expect(screen.getAllByText(/4-day maker streak/).length).toBeGreaterThan(0);
   });
+
+  it("speaks Spanish when Antonia's language is flipped, content stays English", async () => {
+    renderAt("/today");
+    await screen.findByRole("heading", { level: 1, name: "Today" });
+    fireEvent.click(
+      screen.getByRole("button", { name: /Language for Antonia: English/ }),
+    );
+    expect(screen.getByRole("heading", { level: 1, name: "Hoy" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Abrir la página de hoy" })).toBeTruthy();
+    expect(screen.getByText("Datos de ejemplo")).toBeTruthy();
+    expect(screen.getByText("Make and break")).toBeTruthy();
+  });
 });
 
 describe("Unit view", () => {
   it("lists sessions in order and holds Approve until all packs are Ready", async () => {
-    renderAt("/mentor/units/u2");
-    await screen.findByRole("heading", { level: 1, name: "Her own VPS" });
+    renderAt("/mentor/units/tl-7-u1");
+    await screen.findByRole("heading", { level: 1, name: unit1 });
     const headings = screen
       .getAllByRole("heading", { level: 3 })
       .map((h) => h.textContent);
-    expect(headings[0]).toBe("Session 1: Meet the server");
-    expect(headings).toHaveLength(5);
+    expect(headings[0]).toBe("Session 1: Where am I?");
+    expect(headings).toHaveLength(3);
+    expect(screen.getByText(/Hand-drawn map of the folder tree/)).toBeTruthy();
     expect(screen.getByTestId("next-up").textContent).toMatch(/review the photo/);
     const approve = screen.getByRole("button", { name: "Approve and print" });
     expect((approve as HTMLButtonElement).disabled).toBe(true);
@@ -91,9 +110,11 @@ describe("Unit view", () => {
 
 describe("Guides", () => {
   it("shows child-guide pages with page codes and a paper size control", async () => {
-    renderAt("/mentor/units/u2/guides");
-    await screen.findByRole("heading", { level: 1, name: "Guides: Her own VPS" });
-    expect(screen.getByLabelText("Page TL-U2-S1-P1")).toBeTruthy();
+    renderAt("/mentor/units/tl-7-u1/guides");
+    await screen.findByRole("heading", { level: 1, name: `Guides: ${unit1}` });
+    expect(screen.getByLabelText("Page TL-U1-S1-P1")).toBeTruthy();
+    expect(screen.getAllByLabelText(/^Page TL-U1-/)).toHaveLength(6);
+    expect(screen.getByText("Safety")).toBeTruthy();
     expect(screen.getByLabelText("Paper size")).toBeTruthy();
     expect(screen.getByLabelText("Language")).toBeTruthy();
   });
@@ -102,23 +123,27 @@ describe("Guides", () => {
 describe("Syllabus board", () => {
   it("reorders units and reopens approval", async () => {
     renderAt("/mentor/tinker");
-    await screen.findByRole("heading", { level: 1, name: "Course arc" });
-    fireEvent.click(screen.getByRole("button", { name: "Approve arc" }));
-    expect(screen.getByRole("button", { name: "Arc approved" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Move GitHub earlier" }));
+    await screen.findByRole("heading", { level: 1, name: "Syllabus" });
+    fireEvent.click(screen.getByRole("button", { name: "Approve syllabus" }));
+    expect(screen.getByRole("button", { name: "Syllabus approved" })).toBeTruthy();
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "Move Design a tiny product: sketch, build, test earlier",
+      }),
+    );
     const titles = screen
       .getAllByRole("heading", { level: 2 })
       .map((h) => h.textContent);
-    expect(titles[1]).toContain("GitHub");
-    expect(titles[2]).toContain("Her own VPS");
-    expect(screen.getByRole("button", { name: "Approve arc" })).toBeTruthy();
+    expect(titles[1]).toContain("Design a tiny product");
+    expect(titles[2]).toContain("Git as a time machine");
+    expect(screen.getByRole("button", { name: "Approve syllabus" })).toBeTruthy();
   });
 });
 
 describe("Rubric builder", () => {
   it("keeps 3 to 5 criteria and unlocks Approve once saved", async () => {
-    const view = renderAt("/mentor/units/u2/rubric");
-    await screen.findByRole("heading", { level: 1, name: "Rubric: Her own VPS" });
+    const view = renderAt("/mentor/units/tl-7-u1/rubric");
+    await screen.findByRole("heading", { level: 1, name: `Rubric: ${unit1}` });
     expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(4);
     fireEvent.click(screen.getByRole("button", { name: /Add criterion/ }));
     expect(
@@ -133,7 +158,7 @@ describe("Rubric builder", () => {
     expect(screen.getByText(/Rubric saved/)).toBeTruthy();
     view.unmount();
 
-    renderAt("/mentor/units/u2");
+    renderAt("/mentor/units/tl-7-u1");
     const approve = await screen.findByRole("button", { name: "Approve and print" });
     expect((approve as HTMLButtonElement).disabled).toBe(false);
   });
@@ -141,20 +166,20 @@ describe("Rubric builder", () => {
 
 describe("Review", () => {
   it("confirms levels, awards stamps, and handles not-enough-evidence", async () => {
-    renderAt("/mentor/review/rv-u2-s1");
+    renderAt("/mentor/review/rv-tl-7-u1-s1");
     await screen.findByRole("heading", { level: 1, name: "Review Session 1" });
     const confirm = screen.getByRole("button", { name: "Confirm review" });
     expect((confirm as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(
       screen.getByRole("button", { name: "Use the Tutor-bot draft for all" }),
     );
-    expect(screen.getAllByText(/Not enough evidence yet/)).toHaveLength(2);
+    expect(screen.getAllByText(/Not enough evidence yet/)).toHaveLength(1);
     fireEvent.click(screen.getByLabelText("Flag this for a celebration"));
     expect((confirm as HTMLButtonElement).disabled).toBe(false);
     fireEvent.click(confirm);
     const result = screen.getByRole("status", { name: "Review result" });
-    expect(result.textContent).toMatch(/I can log in to my own server/);
-    expect(result.textContent).toMatch(/2 criteria need more evidence/);
+    expect(result.textContent).toMatch(/I can say where I am/);
+    expect(result.textContent).toMatch(/One criterion needs more evidence/);
     expect(result.textContent).toMatch(/Flagged for a celebration/);
   });
 });
