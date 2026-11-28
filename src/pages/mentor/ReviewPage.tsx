@@ -15,6 +15,7 @@ import {
   type Level,
 } from "@/content/demo/tinker";
 import { courseActions, useCourse, type ReviewChoice } from "@/lib/course-state";
+import { useLang } from "@/lib/i18n";
 import { findUnit } from "@/lib/unit-helpers";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 
@@ -24,6 +25,7 @@ export function ReviewPage() {
   const { id } = useParams();
   const review = sampleReviews.find((r) => r.id === id);
   const state = useCourse();
+  const { t } = useLang("mentor");
   const renamed = id ? legacyReviewIds[id] : undefined;
   if (renamed) return <Navigate replace to={`/mentor/review/${renamed}`} />;
   if (!review) return <NotFoundPage />;
@@ -50,48 +52,47 @@ export function ReviewPage() {
 
   return (
     <>
-      <Seo
-        title="Review — NanaSchool"
-        description="A sample photo beside the rubric with Tutor-bot draft levels. The mentor confirms, writes a note, and can flag a celebration."
-      />
+      <Seo title={t("review.title")} description={t("review.description")} />
       <div className="flex flex-col gap-6">
         <header className="flex flex-col gap-3">
           <Button asChild variant="link" className="h-auto self-start px-0">
-            <Link to={`/mentor/units/${unit.id}`}>Back to {unit.title}</Link>
+            <Link to={`/mentor/units/${unit.id}`}>
+              {t("guides.back", { title: unit.title })}
+            </Link>
           </Button>
           <div className="flex flex-wrap items-center gap-3">
-            <h1>Review Session {session.number}</h1>
+            <h1>{t("review.h1", { n: String(session.number) })}</h1>
             <Chip status={current.confirmed ? "Reviewed" : "Waiting on review"} />
           </div>
           <p className="max-w-2xl text-lg text-muted-foreground">
-            Antonia · {session.title}. Tutor-bot drafted a level for each
-            criterion from the sample data. Mauro confirms.
+            {t("review.sub", { title: session.title })}
           </p>
         </header>
 
         <div className="grid gap-6 lg:grid-cols-2">
           <section aria-labelledby="evidence-heading" className="flex flex-col gap-4">
             <h2 id="evidence-heading" className="text-xl">
-              Evidence
+              {t("review.evidenceH")}
             </h2>
-            <PhotoPlaceholder scene={photo.scene} caption={photo.caption} />
-            <p className="text-sm text-muted-foreground">{review.receivedNote}</p>
+            <PhotoPlaceholder
+              scene={photo.scene}
+              caption={t(`review.photo.${photo.scene}`)}
+            />
+            <p className="text-sm text-muted-foreground">{t("review.receivedNote")}</p>
             <Card tone="paper" size="sm">
               <div className="flex flex-col gap-1 px-4">
                 <p className="text-sm font-extrabold tracking-wide text-warm uppercase">
-                  Antonia's note
+                  {t("review.antoniaNote")}
                 </p>
                 <p className="hand">{review.antoniaNote}</p>
-                <p className="text-sm text-muted-foreground">
-                  Sample note in a handwriting-style font. Not her real handwriting.
-                </p>
+                <p className="text-sm text-muted-foreground">{t("review.handwriting")}</p>
               </div>
             </Card>
           </section>
 
           <section aria-labelledby="rubric-heading" className="flex flex-col gap-4">
             <h2 id="rubric-heading" className="text-xl">
-              Rubric
+              {t("review.criteriaH")}
             </h2>
             {criteria.map((criterion) => {
               const draft = review.drafts[criterion.id];
@@ -107,8 +108,8 @@ export function ReviewPage() {
                   <fieldset className="flex flex-col gap-3 px-4" disabled={current.confirmed}>
                     <legend className="text-base font-extrabold">{criterion.kid}</legend>
                     <p className="text-sm">
-                      <span className="font-bold">Tutor-bot draft: </span>
-                      {draft?.level ?? "Not enough evidence"}.{" "}
+                      <span className="font-bold">{t("review.botDraft")}</span>
+                      {draft?.level ? t(`level.${draft.level}`) : t("review.notEnough")}.{" "}
                       <span className="text-muted-foreground">{draft?.why}</span>
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -126,15 +127,14 @@ export function ReviewPage() {
                             }
                           />
                           <span className="flex min-h-11 cursor-pointer items-center rounded-full border-2 border-line bg-sand px-4 text-sm font-bold peer-checked:border-leaf peer-checked:bg-leaf/20 peer-focus-visible:ring-4 peer-focus-visible:ring-ring/40 peer-disabled:cursor-default">
-                            {option === "none" ? "Not enough evidence" : option}
+                            {option === "none" ? t("review.notEnough") : t(`level.${option}`)}
                           </span>
                         </label>
                       ))}
                     </div>
                     {notEnough ? (
                       <p className="rounded-lg border-2 border-coral bg-coral/15 px-3 py-2 text-sm font-bold">
-                        Not enough evidence yet. Ask Antonia for another photo
-                        that shows this. No level is recorded.
+                        {t("review.notEnoughLong")}
                       </p>
                     ) : choice ? (
                       <p className="text-sm text-muted-foreground">
@@ -152,7 +152,7 @@ export function ReviewPage() {
                 disabled={current.confirmed}
                 onClick={acceptDrafts}
               >
-                Use the Tutor-bot draft for all
+                {t("review.useDrafts")}
               </Button>
             </div>
           </section>
@@ -160,14 +160,14 @@ export function ReviewPage() {
 
         <Card tone="paper">
           <div className="flex flex-col gap-4 px-6">
-            <h2 className="text-xl">Note and celebration</h2>
+            <h2 className="text-xl">{t("review.noteH")}</h2>
             <div className="flex flex-col gap-2">
-              <label htmlFor="note-to-antonia">Note to Antonia</label>
+              <label htmlFor="note-to-antonia">{t("review.noteLabel")}</label>
               <Textarea
                 id="note-to-antonia"
                 value={current.note}
                 disabled={current.confirmed}
-                placeholder="One kind, specific sentence."
+                placeholder={t("review.notePlaceholder")}
                 onChange={(event) =>
                   courseActions.updateReview(review.id, { note: event.target.value })
                 }
@@ -183,7 +183,7 @@ export function ReviewPage() {
                   courseActions.updateReview(review.id, { celebrate: event.target.checked })
                 }
               />
-              Flag this for a celebration
+              {t("review.celebrate")}
             </label>
             <div className="flex flex-col gap-2">
               <div>
@@ -192,13 +192,11 @@ export function ReviewPage() {
                   disabled={!decided || current.confirmed}
                   onClick={() => courseActions.confirmReview(review.id, review.sessionId)}
                 >
-                  {current.confirmed ? "Review confirmed" : "Confirm review"}
+                  {current.confirmed ? t("review.confirmedBtn") : t("review.confirm")}
                 </Button>
               </div>
               {!decided && !current.confirmed ? (
-                <p className="text-sm text-muted-foreground">
-                  Choose a level, or Not enough evidence, for every criterion.
-                </p>
+                <p className="text-sm text-muted-foreground">{t("review.decideAll")}</p>
               ) : null}
             </div>
           </div>
@@ -207,12 +205,12 @@ export function ReviewPage() {
         {current.confirmed ? (
           <section
             role="status"
-            aria-label="Review result"
+            aria-label={t("review.result")}
             className="pop-in flex flex-col gap-4 rounded-[20px] border-2 border-line bg-sand p-6"
           >
-            <h2 className="text-xl">Confirmed</h2>
+            <h2 className="text-xl">{t("review.confirmedH")}</h2>
             {reached.length > 0 ? (
-              <ul className="flex flex-wrap gap-2" aria-label="Stamps reached">
+              <ul className="flex flex-wrap gap-2" aria-label={t("review.stamps")}>
                 {reached.map((c) => (
                   <li key={c.id}>
                     <Stamp>{c.kid}</Stamp>
@@ -220,28 +218,26 @@ export function ReviewPage() {
                 ))}
               </ul>
             ) : (
-              <p>No criterion reached Solid yet.</p>
+              <p>{t("review.noneReached")}</p>
             )}
             {needMore.length > 0 ? (
               <p>
                 <Chip status="Needs you" />{" "}
                 {needMore.length === 1
-                  ? "One criterion needs more evidence."
-                  : `${needMore.length} criteria need more evidence.`}
+                  ? t("review.moreOne")
+                  : t("review.moreMany", { n: String(needMore.length) })}
               </p>
             ) : null}
             {current.note.trim() ? (
               <p>
-                <span className="font-bold">Note to Antonia: </span>
+                <span className="font-bold">{t("review.noteShown")}</span>
                 {current.note}
               </p>
             ) : null}
             {current.celebrate ? (
               <div className="flex flex-wrap items-center gap-3 rounded-xl bg-sun p-4">
                 <Sticker kind="marble" />
-                <p className="font-extrabold">
-                  Flagged for a celebration. Antonia will see it on Today.
-                </p>
+                <p className="font-extrabold">{t("review.celebrated")}</p>
               </div>
             ) : null}
           </section>

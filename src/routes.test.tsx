@@ -132,7 +132,7 @@ describe("/mentor/materias", () => {
     });
     expect(screen.getByRole("heading", { level: 1, name: "Escuela" })).toBeTruthy();
     expect(screen.getAllByTestId(/^subject-/)).toHaveLength(8);
-    fireEvent.click(screen.getByRole("button", { name: "Mis materias" }));
+    fireEvent.click(screen.getByRole("button", { name: "Mis asignaturas" }));
     expect(
       screen.getAllByTestId(/^subject-/).map((el) => el.dataset.testid),
     ).toEqual(["subject-mat", "subject-nat", "subject-soc"]);
@@ -165,5 +165,29 @@ describe("/mentor/materias", () => {
     await screen.findByRole("heading", { level: 1, name: "Syllabus" });
     expect(screen.getByText(/read-only/)).toBeTruthy();
     expect(screen.queryByRole("button", { name: /Approve/ })).toBeNull();
+  });
+});
+
+describe("mentor screens by language", () => {
+  const U1 = "Talking to the computer: terminal basics";
+  // [path, Mauro's English h1, Nana's Spanish h1, English title, Spanish title]
+  const screens: Array<[string, string, string, string, string]> = [
+    ["/mentor", "Your next thing", "Lo siguiente", "Mentor — NanaSchool", "Mentor — NanaSchool"],
+    ["/mentor/materias/tl", "Syllabus", "Plan de curso", "Syllabus — NanaSchool", "Plan de curso — NanaSchool"],
+    ["/mentor/units/tl-7-u1", U1, U1, `Unit 1: ${U1} — NanaSchool`, `Unidad 1: ${U1} — NanaSchool`],
+    ["/mentor/units/tl-7-u1/guides", `Guides: ${U1}`, `Guías: ${U1}`, `Guides for ${U1} — NanaSchool`, `Guías de ${U1} — NanaSchool`],
+    ["/mentor/units/tl-7-u1/rubric", `Rubric: ${U1}`, `Rúbrica: ${U1}`, `Rubric for ${U1} — NanaSchool`, `Rúbrica de ${U1} — NanaSchool`],
+    ["/mentor/review/rv-tl-7-u1-s1", "Review Session 1", "Revisión de la sesión 1", "Review — NanaSchool", "Revisión — NanaSchool"],
+    ["/look-ahead", "The weeks ahead", "Las semanas que vienen", "Look-ahead — NanaSchool", "Las semanas que vienen — NanaSchool"],
+  ];
+
+  it.each(screens)("%s: English for Mauro, Spanish for Nana", async (path, en, es, enTitle, esTitle) => {
+    renderAt(path);
+    await screen.findByRole("heading", { level: 1, name: en });
+    expect(document.title).toBe(enTitle);
+    fireEvent.change(screen.getByLabelText("Sample user"), { target: { value: "nana" } });
+    expect(screen.getByRole("heading", { level: 1, name: es })).toBeTruthy();
+    expect(document.title).toBe(esTitle);
+    expect(document.documentElement.lang).toBe("es");
   });
 });

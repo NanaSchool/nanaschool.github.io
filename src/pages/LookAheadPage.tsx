@@ -9,6 +9,7 @@ import {
   type LookAheadItem,
 } from "@/content/demo/tinker";
 import { packStates, useCourse, type CourseState } from "@/lib/course-state";
+import { useLang } from "@/lib/i18n";
 
 const horizons: readonly LookAheadHorizon[] = [
   "This week",
@@ -29,6 +30,7 @@ function statusOf(state: CourseState, item: LookAheadItem): ChipStatus {
 
 export function LookAheadPage() {
   const state = useCourse();
+  const { lang, t } = useLang("mentor");
   const [params, setParams] = useSearchParams();
   const view = params.get("view") === "nana" ? "nana" : "mentor";
 
@@ -44,22 +46,17 @@ export function LookAheadPage() {
 
   return (
     <>
-      <Seo
-        title="Look-ahead — NanaSchool"
-        description="A forward view of the weeks to come: what is ready to print, in progress, or waiting on review. Not a day timetable. Sample data only."
-      />
+      <Seo title={t("look.title")} description={t("look.description")} />
       <div className="flex flex-col gap-6">
         <header className="flex flex-col gap-3">
           <p className="text-sm font-extrabold tracking-wide text-warm uppercase">
-            Look-ahead
+            {t("look.eyebrow")}
           </p>
-          <h1>{view === "mentor" ? "The weeks ahead" : "What is coming for Nana"}</h1>
+          <h1>{view === "mentor" ? t("look.h1.mentor") : t("look.h1.nana")}</h1>
           <p className="max-w-2xl text-lg text-muted-foreground">
-            {view === "mentor"
-              ? "What is ready to print, in progress, or waiting on review. Weeks, not days."
-              : "A light look at Antonia's weeks, and the few places you are needed."}
+            {view === "mentor" ? t("look.intro.mentor") : t("look.intro.nana")}
           </p>
-          <div role="group" aria-label="View" className="flex gap-2">
+          <div role="group" aria-label={t("look.view")} className="flex gap-2">
             {(["mentor", "nana"] as const).map((key) => (
               <Button
                 key={key}
@@ -70,14 +67,14 @@ export function LookAheadPage() {
                 className={view === key ? "border-ink" : undefined}
                 onClick={() => setParams(key === "nana" ? { view: "nana" } : {})}
               >
-                {key === "mentor" ? "Mentor view" : "Nana view"}
+                {t(key === "mentor" ? "look.view.mentor" : "look.view.nana")}
               </Button>
             ))}
           </div>
         </header>
 
         {view === "mentor" ? (
-          <ul className="flex flex-wrap gap-3" aria-label="Counts">
+          <ul className="flex flex-wrap gap-3" aria-label={t("look.counts")}>
             {(["Ready to print", "In progress", "Waiting on review"] as const).map((s) => (
               <li key={s} className="flex items-center gap-2">
                 <Chip status={s} />
@@ -90,13 +87,13 @@ export function LookAheadPage() {
         {next ? (
           <div className="flex flex-col gap-2">
             <p className="font-bold">
-              {view === "mentor" ? "Your next thing: " : "Where you are needed: "}
-              {next.item.title}
+              {t(view === "mentor" ? "look.next.mentor" : "look.next.nana")}
+              {next.item.title[lang]}
             </p>
             <div>
               <Button asChild size="lg">
                 <Link to={view === "nana" ? "/today" : next.item.to}>
-                  {view === "nana" ? "See what Antonia is working on" : "Open it"}
+                  {t(view === "nana" ? "look.cta.nana" : "look.cta.mentor")}
                 </Link>
               </Button>
             </div>
@@ -113,7 +110,7 @@ export function LookAheadPage() {
               className="flex flex-col gap-4"
             >
               <h2 id={`h-${horizon}`} className="text-xl">
-                {horizon}
+                {t(`horizon.${horizon}`)}
               </h2>
               <ul className="flex flex-col gap-6">
                 {inHorizon.map(({ item, status }) => (
@@ -125,18 +122,18 @@ export function LookAheadPage() {
                     >
                       <div className="flex flex-col gap-2 px-4">
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                          <h3 className="text-lg">{item.title}</h3>
+                          <h3 className="text-lg">{item.title[lang]}</h3>
                           <Chip status={status} />
                         </div>
-                        <p className="text-muted-foreground">{item.detail}</p>
+                        <p className="text-muted-foreground">{item.detail[lang]}</p>
                         {view === "mentor" ? (
                           <p>
                             <Link
                               to={item.to}
                               className="inline-flex min-h-11 items-center font-bold text-sky underline"
                             >
-                              Open
-                              <span className="sr-only"> {item.title}</span>
+                              {t("look.open")}
+                              <span className="sr-only"> {item.title[lang]}</span>
                             </Link>
                           </p>
                         ) : null}

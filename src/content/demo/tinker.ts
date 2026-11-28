@@ -123,6 +123,7 @@ export const tinkerProjects: readonly TinkerProject[] = [
 // ---------------------------------------------------------------------------
 
 import { getUnit } from "@/content/demo/grade7";
+import type { Lang } from "@/content/demo/users";
 
 export const tinkerSubjectId = "tl";
 export const tinkerCourseId = "tl-7";
@@ -421,7 +422,6 @@ export type TinkerPhoto = {
   id: string;
   sessionId: string;
   scene: PlaceholderScene;
-  caption: string;
 };
 
 export const tinkerPhotos: readonly TinkerPhoto[] = [
@@ -429,13 +429,11 @@ export const tinkerPhotos: readonly TinkerPhoto[] = [
     id: "ph-tl-7-u1-s1",
     sessionId: "tl-7-u1-s1",
     scene: "folder",
-    caption: "Placeholder photo for TL-U1-S1-P2: a hand-drawn folder map. Not a real photo.",
   },
   {
     id: "ph-tl-7-u1-s2",
     sessionId: "tl-7-u1-s2",
     scene: "terminal",
-    caption: "Placeholder photo for TL-U1-S2-P2: a terminal after a few commands. Not a real photo.",
   },
 ];
 
@@ -450,7 +448,6 @@ export type SampleReview = {
   unitId: string;
   sessionId: string;
   photoId: string;
-  receivedNote: string;
   antoniaNote: string;
   drafts: Record<string, ReviewDraft>;
 };
@@ -461,7 +458,6 @@ export const sampleReviews: readonly SampleReview[] = [
     unitId: "tl-7-u1",
     sessionId: "tl-7-u1-s1",
     photoId: "ph-tl-7-u1-s1",
-    receivedNote: "Sample photo, marked received from the Telegram handoff.",
     antoniaNote: "I got lost in the third folder. Then I drew it and it made sense.",
     drafts: {
       "tl-7-u1-c1": { level: "Solid", why: "The map shows the path and what each folder holds." },
@@ -483,8 +479,9 @@ export type LookAheadHorizon = "This week" | "Next week" | "Later this term";
 export type LookAheadItem = {
   id: string;
   horizon: LookAheadHorizon;
-  title: string;
-  detail: string;
+  /** Mentor- and Nana-facing text, so it has a version per language. */
+  title: Record<Lang, string>;
+  detail: Record<Lang, string>;
   to: string;
   /** What the item's status follows in the course state. */
   follows?: "review" | "unit-pack";
@@ -493,11 +490,11 @@ export type LookAheadItem = {
 };
 
 export const lookAheadItems: readonly LookAheadItem[] = [
-  { id: "la-review", horizon: "This week", title: "Review the Session 1 photo", detail: "Unit 1, terminal basics. Tutor-bot has drafted levels. Mauro confirms.", to: "/mentor/review/rv-tl-7-u1-s1", follows: "review", status: "Waiting on review", forNana: false },
-  { id: "la-pack", horizon: "This week", title: "Unit 1 pack: guides and rubric", detail: "Approve and print once the mentor guide, child guide, and rubric are all Ready.", to: "/mentor/units/tl-7-u1", follows: "unit-pack", status: "In progress", forNana: false },
-  { id: "la-s2", horizon: "This week", title: "Session 2: make and break", detail: "Antonia has the page. She sends a photo in Telegram when it is done.", to: "/today", status: "In progress", forNana: true },
-  { id: "la-s3", horizon: "Next week", title: "Session 3: treasure hunt", detail: "Pages TL-U1-S3-P1 and P2 are drafted. About 45 minutes.", to: "/mentor/units/tl-7-u1", status: "Not started", forNana: false },
-  { id: "la-nana", horizon: "Next week", title: "Ask Antonia to show you her clue log", detail: "After Session 3 she will have a log of clues and the path to each. A few minutes with Nana is the best audience.", to: "/look-ahead", status: "Needs you", forNana: true },
-  { id: "la-u2", horizon: "Later this term", title: "Unit 2: Git as a time machine", detail: "Still an idea. Nothing to print yet.", to: "/mentor/units/tl-7-u2", status: "Idea", forNana: false },
-  { id: "la-show", horizon: "Later this term", title: "Unit 1 show-off", detail: "Antonia walks the family through her folder map.", to: "/mentor/units/tl-7-u1", status: "Not started", forNana: true },
+  { id: "la-review", horizon: "This week", title: { es: "Revisa la foto de la sesión 1", en: "Review the Session 1 photo" }, detail: { es: "Unidad 1, bases de la terminal. El Tutor bot dejó niveles en borrador. Mauro los confirma.", en: "Unit 1, terminal basics. The Tutor bot has drafted levels. Mauro confirms." }, to: "/mentor/review/rv-tl-7-u1-s1", follows: "review", status: "Waiting on review", forNana: false },
+  { id: "la-pack", horizon: "This week", title: { es: "Paquete de la unidad 1: guías y rúbrica", en: "Unit 1 pack: guides and rubric" }, detail: { es: "Aprueba e imprime cuando la guía del mentor, la guía del estudiante y la rúbrica estén listas.", en: "Approve and print once the mentor guide, student guide, and rubric are all Ready." }, to: "/mentor/units/tl-7-u1", follows: "unit-pack", status: "In progress", forNana: false },
+  { id: "la-s2", horizon: "This week", title: { es: "Sesión 2: Make and break", en: "Session 2: Make and break" }, detail: { es: "Antonia ya tiene la página. Cuando termine, manda la foto por Telegram.", en: "Antonia has the page. She sends a photo in Telegram when it is done." }, to: "/today", status: "In progress", forNana: true },
+  { id: "la-s3", horizon: "Next week", title: { es: "Sesión 3: Treasure hunt", en: "Session 3: Treasure hunt" }, detail: { es: "Las páginas TL-U1-S3-P1 y P2 están en borrador. Unos 45 minutos.", en: "Pages TL-U1-S3-P1 and P2 are drafted. About 45 minutes." }, to: "/mentor/units/tl-7-u1", status: "Not started", forNana: false },
+  { id: "la-nana", horizon: "Next week", title: { es: "Pídele a Antonia que te muestre su registro de pistas", en: "Ask Antonia to show you her clue log" }, detail: { es: "Después de la sesión 3 tendrá un registro de pistas y del camino a cada una. Unos minutos con Nana son el mejor público.", en: "After Session 3 she will have a log of clues and the path to each. A few minutes with Nana is the best audience." }, to: "/look-ahead", status: "Needs you", forNana: true },
+  { id: "la-u2", horizon: "Later this term", title: { es: "Unidad 2: Git as a time machine", en: "Unit 2: Git as a time machine" }, detail: { es: "Todavía es una idea. Nada que imprimir por ahora.", en: "Still an idea. Nothing to print yet." }, to: "/mentor/units/tl-7-u2", status: "Idea", forNana: false },
+  { id: "la-show", horizon: "Later this term", title: { es: "Muestra final de la unidad 1", en: "Unit 1 show-off" }, detail: { es: "Antonia le explica a la familia su mapa de carpetas.", en: "Antonia walks the family through her folder map." }, to: "/mentor/units/tl-7-u1", status: "Not started", forNana: true },
 ];

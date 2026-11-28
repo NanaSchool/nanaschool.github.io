@@ -152,7 +152,7 @@ describe("Rubric builder", () => {
     ).toBe(true);
     // The new criterion is blank, so saving is refused.
     fireEvent.click(screen.getByRole("button", { name: "Save rubric" }));
-    expect(screen.getByText(/needs wording a child can read/)).toBeTruthy();
+    expect(screen.getByText(/needs wording a student can read/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Remove criterion 5" }));
     fireEvent.click(screen.getByRole("button", { name: "Save rubric" }));
     expect(screen.getByText(/Rubric saved/)).toBeTruthy();
@@ -171,7 +171,7 @@ describe("Review", () => {
     const confirm = screen.getByRole("button", { name: "Confirm review" });
     expect((confirm as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(
-      screen.getByRole("button", { name: "Use the Tutor-bot draft for all" }),
+      screen.getByRole("button", { name: "Use the Tutor bot draft for all" }),
     );
     expect(screen.getAllByText(/Not enough evidence yet/)).toHaveLength(1);
     fireEvent.click(screen.getByLabelText("Flag this for a celebration"));
@@ -196,5 +196,103 @@ describe("Look-ahead", () => {
     await screen.findByRole("heading", { level: 1, name: "What is coming for Nana" });
     expect(screen.queryByText("Review the Session 1 photo")).toBeNull();
     expect(screen.getAllByText("Needs you").length).toBeGreaterThan(0);
+  });
+});
+
+describe("Spanish for Nana", () => {
+  async function asNana(path: string) {
+    renderAt(path);
+    await screen.findByRole("heading", { level: 1 });
+    fireEvent.change(screen.getByLabelText("Sample user"), {
+      target: { value: "nana" },
+    });
+  }
+
+  it("mentor home speaks Spanish and flips back with the toggle", async () => {
+    await asNana("/mentor");
+    expect(screen.getByRole("heading", { level: 1, name: "Lo siguiente" })).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { level: 2, name: /Revisa la foto de la sesión 1/ }),
+    ).toBeTruthy();
+    expect(screen.getByText("Todo lo demás")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Idioma de Nana/ }));
+    expect(screen.getByRole("heading", { level: 1, name: "Your next thing" })).toBeTruthy();
+  });
+
+  it("syllabus uses the glossary and Spanish status chips", async () => {
+    await asNana("/mentor/materias/tl");
+    expect(screen.getByRole("button", { name: "Aprobar plan" })).toBeTruthy();
+    expect(screen.getAllByText("Borrador").length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("button", { name: /Mover .* antes/ }).length).toBeGreaterThan(0);
+  });
+
+  it("unit page shows the pack in Spanish, content stays English", async () => {
+    await asNana("/mentor/units/tl-7-u1");
+    expect(screen.getByText("Estado del paquete")).toBeTruthy();
+    expect(screen.getAllByText("Guía del mentor").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Guía del estudiante").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Listo")).toHaveLength(2);
+    expect(screen.getByRole("button", { name: "Aprobar e imprimir" })).toBeTruthy();
+    expect(screen.getByTestId("next-up").textContent).toMatch(/revisar la foto de la sesión 1/);
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Sesión 1: Where am I?" }),
+    ).toBeTruthy();
+  });
+
+  it("guides keep Tinker Lab content in English with a note in Spanish", async () => {
+    await asNana("/mentor/units/tl-7-u1/guides");
+    expect(screen.getByRole("heading", { level: 2, name: "Guía del mentor" })).toBeTruthy();
+    expect(screen.getByLabelText("Tamaño de papel")).toBeTruthy();
+    expect(screen.getByLabelText("Idioma")).toBeTruthy();
+    expect(screen.getAllByLabelText(/^Página TL-U1-/)).toHaveLength(6);
+    expect(screen.getAllByText(/siguen en inglés/).length).toBeGreaterThan(0);
+    expect(screen.getByText("Seguridad")).toBeTruthy();
+    expect(screen.getByText(/rm is permanent/)).toBeTruthy();
+  });
+
+  it("rubric builder uses Spanish levels and messages", async () => {
+    await asNana("/mentor/units/tl-7-u1/rubric");
+    expect(screen.getAllByText("Iniciando").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Avanzando").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Logrado").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Más allá").length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole("button", { name: "Agregar criterio" }));
+    fireEvent.click(screen.getByRole("button", { name: "Guardar rúbrica" }));
+    expect(screen.getByText(/Cada criterio necesita palabras/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Quitar el criterio 5" }));
+    fireEvent.click(screen.getByRole("button", { name: "Guardar rúbrica" }));
+    expect(screen.getByText(/Rúbrica guardada/)).toBeTruthy();
+  });
+
+  it("review confirms in Spanish with 'no hay evidencia suficiente'", async () => {
+    await asNana("/mentor/review/rv-tl-7-u1-s1");
+    expect(screen.getByRole("heading", { level: 2, name: "Foto de la entrega" })).toBeTruthy();
+    fireEvent.click(
+      screen.getByRole("button", { name: "Usar el borrador del Tutor bot en todos" }),
+    );
+    expect(screen.getAllByText(/Todavía no hay evidencia suficiente/)).toHaveLength(1);
+    expect(screen.getByLabelText("Nota para Antonia")).toBeTruthy();
+    fireEvent.click(screen.getByLabelText("Marcar para celebrar"));
+    fireEvent.click(screen.getByRole("button", { name: "Confirmar revisión" }));
+    const result = screen.getByRole("status", { name: "Resultado de la revisión" });
+    expect(result.textContent).toMatch(/Un criterio necesita más evidencia/);
+    expect(result.textContent).toMatch(/Marcada para celebrar/);
+    expect(result.textContent).toMatch(/I can say where I am/);
+  });
+
+  it("look-ahead groups by Spanish horizons and thins out for Nana", async () => {
+    await asNana("/look-ahead");
+    expect(screen.getByRole("heading", { level: 2, name: "Esta semana" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "La próxima semana" })).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Más adelante en el periodo" }),
+    ).toBeTruthy();
+    expect(screen.getAllByText("Revisa la foto de la sesión 1").length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole("button", { name: "Vista de Nana" }));
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Lo que viene para Nana" }),
+    ).toBeTruthy();
+    expect(screen.queryByText("Revisa la foto de la sesión 1")).toBeNull();
+    expect(screen.getAllByText("Te toca").length).toBeGreaterThan(0);
   });
 });

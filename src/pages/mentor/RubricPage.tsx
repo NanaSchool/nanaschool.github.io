@@ -14,7 +14,8 @@ import {
   type EvidenceType,
   type RubricCriterion,
 } from "@/content/demo/tinker";
-import { courseActions, rubricState, useCourse } from "@/lib/course-state";
+import { courseActions, rubricState, useCourse, type RubricError } from "@/lib/course-state";
+import { useLang } from "@/lib/i18n";
 import { findUnit } from "@/lib/unit-helpers";
 import { UnitEmpty } from "@/components/UnitEmpty";
 
@@ -33,7 +34,11 @@ export function RubricPage() {
   const { id } = useParams();
   const unit = findUnit(id);
   const state = useCourse();
-  const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+  const { t } = useLang("mentor");
+  const [message, setMessage] = useState<{
+    kind: "ok" | "error";
+    text: RubricError | "rubric.saved";
+  } | null>(null);
 
   if (!unit || !mentorGuides[unit.id]) {
     return <UnitEmpty kind="empty.rubric" unitId={id} />;
@@ -53,31 +58,28 @@ export function RubricPage() {
   return (
     <>
       <Seo
-        title={`Rubric for ${unit.title} — NanaSchool`}
-        description="Build a rubric of three to five criteria in kid wording, each with four levels, an evidence type, and a mentor note. Sample data only."
+        title={t("rubric.title", { title: unit.title })}
+        description={t("rubric.description")}
       />
       <div className="flex flex-col gap-6">
         <header className="flex flex-col gap-3">
           <Button asChild variant="link" className="h-auto self-start px-0">
-            <Link to={base}>Back to {unit.title}</Link>
+            <Link to={base}>{t("guides.back", { title: unit.title })}</Link>
           </Button>
           <div className="flex flex-wrap items-center gap-3">
-            <h1>Rubric: {unit.title}</h1>
+            <h1>{t("rubric.h1", { title: unit.title })}</h1>
             <Chip status={rubricState(state, unit.id)} />
           </div>
-          <p className="max-w-2xl text-lg text-muted-foreground">
-            Three to five criteria in words a child can read. Each has four
-            levels: Starting, Building, Solid, and Beyond.
-          </p>
+          <p className="max-w-2xl text-lg text-muted-foreground">{t("rubric.intro")}</p>
         </header>
 
         {!rubric ? (
           <Card tone="paper">
             <div className="flex flex-col gap-3 px-6">
-              <p>There is no rubric for this unit yet.</p>
+              <p>{t("rubric.none")}</p>
               <div>
                 <Button type="button" onClick={() => courseActions.startRubric(unit.id)}>
-                  Start a rubric
+                  {t("rubric.start")}
                 </Button>
               </div>
             </div>
@@ -89,9 +91,13 @@ export function RubricPage() {
                 <li key={criterion.id}>
                   <Card area="tinker" tone="paper">
                     <fieldset className="flex flex-col gap-4 px-6">
-                      <legend className="sr-only">Criterion {index + 1}</legend>
+                      <legend className="sr-only">
+                        {t("rubric.criterionN", { n: String(index + 1) })}
+                      </legend>
                       <div className="flex items-center justify-between gap-3">
-                        <h2 className="text-lg">Criterion {index + 1}</h2>
+                        <h2 className="text-lg">
+                          {t("rubric.criterionN", { n: String(index + 1) })}
+                        </h2>
                         <Button
                           type="button"
                           variant="ghost"
@@ -103,26 +109,26 @@ export function RubricPage() {
                               criteria.filter((_, i) => i !== index),
                             )
                           }
-                          aria-label={`Remove criterion ${index + 1}`}
+                          aria-label={t("rubric.removeLabel", { n: String(index + 1) })}
                         >
-                          <Trash2Icon aria-hidden /> Remove
+                          <Trash2Icon aria-hidden /> {t("rubric.remove")}
                         </Button>
                       </div>
                       <div className="flex flex-col gap-2">
-                        <label htmlFor={`${criterion.id}-kid`}>
-                          In kid words
-                        </label>
+                        <label htmlFor={`${criterion.id}-kid`}>{t("rubric.kid")}</label>
                         <Input
                           id={`${criterion.id}-kid`}
                           value={criterion.kid}
-                          placeholder="I can …"
+                          placeholder={t("rubric.kidPlaceholder")}
                           onChange={(event) => update(index, { kid: event.target.value })}
                         />
                       </div>
                       <div className="grid gap-4 sm:grid-cols-2">
                         {levels.map((level) => (
                           <div key={level} className="flex flex-col gap-2">
-                            <label htmlFor={`${criterion.id}-${level}`}>{level}</label>
+                            <label htmlFor={`${criterion.id}-${level}`}>
+                              {t(`level.${level}`)}
+                            </label>
                             <Input
                               id={`${criterion.id}-${level}`}
                               value={criterion.levels[level]}
@@ -136,7 +142,7 @@ export function RubricPage() {
                         ))}
                       </div>
                       <div className="flex flex-col gap-2">
-                        <label htmlFor={`${criterion.id}-evidence`}>Evidence</label>
+                        <label htmlFor={`${criterion.id}-evidence`}>{t("rubric.evidence")}</label>
                         <select
                           id={`${criterion.id}-evidence`}
                           value={criterion.evidence}
@@ -146,12 +152,14 @@ export function RubricPage() {
                           className="h-[52px] rounded-lg border-2 border-line bg-sand px-3 font-semibold outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
                         >
                           {evidenceTypes.map((type) => (
-                            <option key={type}>{type}</option>
+                            <option key={type} value={type}>
+                              {t(`evidence.${type}`)}
+                            </option>
                           ))}
                         </select>
                       </div>
                       <div className="flex flex-col gap-2">
-                        <label htmlFor={`${criterion.id}-note`}>Mentor note</label>
+                        <label htmlFor={`${criterion.id}-note`}>{t("rubric.mentorNote")}</label>
                         <Textarea
                           id={`${criterion.id}-note`}
                           value={criterion.mentorNote}
@@ -182,10 +190,10 @@ export function RubricPage() {
                   ])
                 }
               >
-                <PlusIcon aria-hidden /> Add criterion
+                <PlusIcon aria-hidden /> {t("rubric.add")}
               </Button>
               <span className="text-sm font-semibold text-muted-foreground">
-                {criteria.length} of {MAX} criteria
+                {t("rubric.count", { n: String(criteria.length), max: String(MAX) })}
               </span>
             </div>
 
@@ -198,11 +206,11 @@ export function RubricPage() {
                     setMessage(
                       problem
                         ? { kind: "error", text: problem }
-                        : { kind: "ok", text: "Rubric saved. It is Ready." },
+                        : { kind: "ok", text: "rubric.saved" },
                     );
                   }}
                 >
-                  Save rubric
+                  {t("rubric.save")}
                 </Button>
               </div>
               <p
@@ -211,7 +219,7 @@ export function RubricPage() {
                   message?.kind === "error" ? "font-bold text-warm" : "font-bold"
                 }
               >
-                {message?.text ?? ""}
+                {message ? t(message.text) : ""}
               </p>
             </div>
           </>

@@ -9,7 +9,10 @@ import {
   type SessionStatus,
   type UnitStatus,
 } from "@/content/demo/tinker";
+import type { MessageKey } from "@/content/i18n/es";
 import { demoStorageKeys } from "@/lib/demo-storage";
+
+export type RubricError = Extract<MessageKey, `rubric.err.${string}`>;
 
 const STORAGE_KEY = demoStorageKeys.course;
 
@@ -106,15 +109,15 @@ export function resetCourseState() {
 }
 
 /** Rubric ready means saved, 3 to 5 criteria, every kid wording filled in. */
-export function rubricProblem(criteria: readonly RubricCriterion[]): string | null {
+export function rubricProblem(criteria: readonly RubricCriterion[]): RubricError | null {
   if (criteria.length < 3 || criteria.length > 5) {
-    return "Use 3 to 5 criteria.";
+    return "rubric.err.count";
   }
   if (criteria.some((c) => c.kid.trim() === "")) {
-    return "Every criterion needs wording a child can read.";
+    return "rubric.err.kid";
   }
   if (criteria.some((c) => Object.values(c.levels).some((l) => l.trim() === ""))) {
-    return "Fill in all four levels for every criterion.";
+    return "rubric.err.levels";
   }
   return null;
 }
@@ -177,9 +180,9 @@ export const courseActions = {
       rubrics: { ...state.rubrics, [unitId]: { criteria, saved: false } },
     });
   },
-  saveRubric(unitId: string): string | null {
+  saveRubric(unitId: string): RubricError | null {
     const rubric = state.rubrics[unitId];
-    if (!rubric) return "No rubric to save.";
+    if (!rubric) return "rubric.err.none";
     const problem = rubricProblem(rubric.criteria);
     if (problem) return problem;
     commit({

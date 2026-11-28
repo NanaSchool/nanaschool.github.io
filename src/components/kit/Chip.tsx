@@ -1,4 +1,6 @@
 import { cn } from "cn";
+import { useLocation } from "react-router";
+import { audienceForPath, useLang } from "@/lib/i18n";
 
 export type ChipStatus =
   | "Idea"
@@ -43,6 +45,7 @@ export function Chip({
   className?: string;
   children?: string;
 }) {
+  const { t } = useLang(audienceForPath(useLocation().pathname));
   return (
     <span
       data-status={status}
@@ -52,7 +55,7 @@ export function Chip({
         className,
       )}
     >
-      {children ?? status}
+      {children ?? t(`chip.${status}`)}
     </span>
   );
 }

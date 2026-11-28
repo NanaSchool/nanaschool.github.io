@@ -16,36 +16,16 @@ const REVIEW = "rv-tl-7-u1-s1";
 function nextThing(state: CourseState) {
   const review = state.reviews[REVIEW];
   if (review && !review.confirmed) {
-    return {
-      title: "Review Antonia's Session 1 photo",
-      body: "A sample photo came in. Tutor-bot drafted levels. Confirm them or change them.",
-      to: `/mentor/review/${REVIEW}`,
-      cta: "Open the review",
-    };
+    return { key: "review", to: `/mentor/review/${REVIEW}` } as const;
   }
   const packs = packStates(state, UNIT);
   if (!packs.allReady) {
-    return {
-      title: "Finish the Unit 1 rubric",
-      body: "The rubric is still a draft. Save it and the unit can be approved.",
-      to: `/mentor/units/${UNIT}/rubric`,
-      cta: "Open the rubric",
-    };
+    return { key: "rubric", to: `/mentor/units/${UNIT}/rubric` } as const;
   }
   if (state.unitStatus[UNIT] !== "Printed") {
-    return {
-      title: "Approve and print Unit 1",
-      body: "The mentor guide, child guide, and rubric are all Ready.",
-      to: `/mentor/units/${UNIT}`,
-      cta: "Open Unit 1",
-    };
+    return { key: "approve", to: `/mentor/units/${UNIT}` } as const;
   }
-  return {
-    title: "Look ahead",
-    body: "Everything for Unit 1 is done. See what is coming.",
-    to: "/look-ahead",
-    cta: "Open the look-ahead",
-  };
+  return { key: "ahead", to: "/look-ahead" } as const;
 }
 
 export function MentorHomePage() {
@@ -59,28 +39,25 @@ export function MentorHomePage() {
 
   return (
     <>
-      <Seo
-        title="Mentor — NanaSchool"
-        description="The mentor home: one next thing, your subjects, the syllabus, the Unit 1 guides, and the look-ahead. Example data only."
-      />
+      <Seo title={t("home.title")} description={t("home.description")} />
       <div className="flex flex-col gap-6">
         <header className="flex flex-col gap-2">
           <p className="text-sm font-extrabold tracking-wide text-warm uppercase">
-            Mentor
+            {t("home.eyebrow")}
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <h1>Your next thing</h1>
+            <h1>{t("home.h1")}</h1>
             <ExampleDataBadge />
           </div>
         </header>
 
         <Card area="tinker">
           <div className="flex flex-col gap-3 px-6">
-            <h2>{next.title}</h2>
-            <p className="text-muted-foreground">{next.body}</p>
+            <h2>{t(`home.next.${next.key}.title`)}</h2>
+            <p className="text-muted-foreground">{t(`home.next.${next.key}.body`)}</p>
             <div>
               <Button asChild size="lg">
-                <Link to={next.to}>{next.cta}</Link>
+                <Link to={next.to}>{t(`home.next.${next.key}.cta`)}</Link>
               </Button>
             </div>
           </div>
@@ -119,7 +96,7 @@ export function MentorHomePage() {
 
         <section aria-labelledby="mentor-more" className="flex flex-col gap-3">
           <h2 id="mentor-more" className="text-xl">
-            Everything else
+            {t("home.more")}
           </h2>
           <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {[
@@ -130,18 +107,18 @@ export function MentorHomePage() {
               },
               {
                 to: "/mentor/materias/tl",
-                title: "Syllabus",
-                text: "Three units, one filled out. Reorder them and approve the syllabus.",
+                title: t("home.syllabus.title"),
+                text: t("home.syllabus.text"),
               },
               {
                 to: `/mentor/units/${UNIT}`,
-                title: "Unit 1: terminal basics",
-                text: "Sessions, pack status, and the guide preview.",
+                title: t("home.unit.title"),
+                text: t("home.unit.text"),
               },
               {
                 to: "/look-ahead",
-                title: "Look-ahead",
-                text: "Ready to print, in progress, waiting on review.",
+                title: t("home.look.title"),
+                text: t("home.look.text"),
               },
             ].map((item) => (
               <li key={item.to}>
