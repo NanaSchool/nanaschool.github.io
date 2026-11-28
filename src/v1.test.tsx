@@ -137,3 +137,18 @@ describe("Review", () => {
     expect(result.textContent).toMatch(/Flagged for a celebration/);
   });
 });
+
+describe("Look-ahead", () => {
+  it("groups by week for Mentor and thins out for Nana", async () => {
+    const view = renderAt("/look-ahead");
+    await screen.findByRole("heading", { level: 1, name: "The weeks ahead" });
+    expect(screen.getByRole("heading", { level: 2, name: "This week" })).toBeTruthy();
+    expect(screen.getAllByText("Review the Session 1 photo").length).toBeGreaterThan(0);
+    view.unmount();
+
+    renderAt("/look-ahead?view=nana");
+    await screen.findByRole("heading", { level: 1, name: "What is coming for Nana" });
+    expect(screen.queryByText("Review the Session 1 photo")).toBeNull();
+    expect(screen.getAllByText("Needs you").length).toBeGreaterThan(0);
+  });
+});

@@ -45,6 +45,11 @@ const MentorReviewPage = lazy(() =>
     default: module.ReviewPage,
   })),
 );
+const LookAheadPage = lazy(() =>
+  import("@/pages/LookAheadPage").then((module) => ({
+    default: module.LookAheadPage,
+  })),
+);
 const AboutPage = lazy(() =>
   import("@/pages/AboutPage").then((module) => ({ default: module.AboutPage })),
 );
@@ -127,6 +132,7 @@ export function AppRoutes() {
             <Route path="mentor/tinker" element={<SyllabusPage />} />
             <Route path="mentor/units/:id/rubric" element={<RubricPage />} />
             <Route path="mentor/review/:id" element={<MentorReviewPage />} />
+            <Route path="look-ahead" element={<LookAheadPage />} />
             <Route path="tutors" element={<TutorsPage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="programs" element={<ProgramsPage />} />

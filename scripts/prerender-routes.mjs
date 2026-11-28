@@ -52,6 +52,12 @@ const routes = [
       "The Tinker Lab course arc as an ordered board of units with status and duration estimates. Sample data only.",
   },
   {
+    path: "/look-ahead",
+    title: "Look-ahead — NanaSchool",
+    description:
+      "A forward view of the weeks to come: what is ready to print, in progress, or waiting on review. Not a day timetable. Sample data only.",
+  },
+  {
     path: "/tutors",
     title: "Tutors — NanaSchool",
     description:

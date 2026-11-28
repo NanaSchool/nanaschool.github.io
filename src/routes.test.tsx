@@ -7,6 +7,12 @@ import { SampleUserProvider } from "@/components/SampleUserProvider";
 const cases: Array<[string, string]> = [
   ["/", "Welcome to NanaSchool."],
   ["/today", "Today"],
+  ["/look-ahead", "The weeks ahead"],
+  ["/mentor/tinker", "Course arc"],
+  ["/mentor/units/u2", "Her own VPS"],
+  ["/mentor/units/u2/guides", "Guides: Her own VPS"],
+  ["/mentor/units/u2/rubric", "Rubric: Her own VPS"],
+  ["/mentor/review/rv-u2-s1", "Review Session 1"],
   ["/mentor", "Your next thing"],
   ["/tutors", "What tutors will see"],
   ["/about", "Hands first, then a sentence about what happened."],
