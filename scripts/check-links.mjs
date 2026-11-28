@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { mentorRoutes } from "./route-data.mjs";
 
 const prerender = readFileSync(
   new URL("./prerender-routes.mjs", import.meta.url),
@@ -17,6 +18,7 @@ for (const match of journal.matchAll(/slug:\s*"([^"]+)"/g)) {
   known.add(`/journal/${match[1]}`);
 }
 known.add("/");
+for (const route of mentorRoutes()) known.add(route.path);
 
 function filesUnder(dir) {
   const found = [];

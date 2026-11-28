@@ -270,6 +270,7 @@
   }
 
   .print-page {
+    aspect-ratio: auto !important;
     break-after: page;
     break-inside: avoid;
   }

@@ -52,3 +52,28 @@ describe("Today", () => {
     expect(screen.getAllByText(/4-day maker streak/).length).toBeGreaterThan(0);
   });
 });
+
+describe("Unit view", () => {
+  it("lists sessions in order and holds Approve until all packs are Ready", async () => {
+    renderAt("/mentor/units/u2");
+    await screen.findByRole("heading", { level: 1, name: "Her own VPS" });
+    const headings = screen
+      .getAllByRole("heading", { level: 3 })
+      .map((h) => h.textContent);
+    expect(headings[0]).toBe("Session 1: Meet the server");
+    expect(headings).toHaveLength(5);
+    expect(screen.getByTestId("next-up").textContent).toMatch(/review the photo/);
+    const approve = screen.getByRole("button", { name: "Approve and print" });
+    expect((approve as HTMLButtonElement).disabled).toBe(true);
+  });
+});
+
+describe("Guides", () => {
+  it("shows child-guide pages with page codes and a paper size control", async () => {
+    renderAt("/mentor/units/u2/guides");
+    await screen.findByRole("heading", { level: 1, name: "Guides: Her own VPS" });
+    expect(screen.getByLabelText("Page TL-U2-S1-P1")).toBeTruthy();
+    expect(screen.getByLabelText("Paper size")).toBeTruthy();
+    expect(screen.getByLabelText("Language")).toBeTruthy();
+  });
+});

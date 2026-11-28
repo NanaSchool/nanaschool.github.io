@@ -20,6 +20,16 @@ const LearnerTodayPage = lazy(() =>
     default: module.TodayPage,
   })),
 );
+const UnitPage = lazy(() =>
+  import("@/pages/mentor/UnitPage").then((module) => ({
+    default: module.UnitPage,
+  })),
+);
+const GuidesPage = lazy(() =>
+  import("@/pages/mentor/GuidesPage").then((module) => ({
+    default: module.GuidesPage,
+  })),
+);
 const AboutPage = lazy(() =>
   import("@/pages/AboutPage").then((module) => ({ default: module.AboutPage })),
 );
@@ -97,6 +107,8 @@ export function AppRoutes() {
             <Route index element={<HomePage />} />
             <Route path="today" element={<LearnerTodayPage />} />
             <Route path="mentor" element={<MentorHomePage />} />
+            <Route path="mentor/units/:id" element={<UnitPage />} />
+            <Route path="mentor/units/:id/guides" element={<GuidesPage />} />
             <Route path="tutors" element={<TutorsPage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="programs" element={<ProgramsPage />} />

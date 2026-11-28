@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { mentorRoutes } from "./route-data.mjs";
 
 const origin = "https://nanaschool.github.io";
 const shell = readFileSync("dist/index.html", "utf8");
@@ -123,6 +124,7 @@ const routes = [
       "A placeholder Sign in with Google button. It does not contact Google.",
   },
   ...journalRoutes(),
+  ...mentorRoutes(),
 ];
 
 function escapeAttr(value) {
