@@ -298,3 +298,23 @@ describe("Spanish for Nana", () => {
     expect(screen.getAllByText("Te toca").length).toBeGreaterThan(0);
   });
 });
+
+describe("mascot", () => {
+  it("shows Antonia's cat on home and credits her in the footer", async () => {
+    renderAt("/");
+    await screen.findByRole("heading", { level: 1, name: "Welcome to NanaSchool." });
+    expect(
+      screen.getAllByRole("img", { name: "Antonia's cat, the NanaSchool mascot" }).length,
+    ).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText("Mascot drawn by Antonia.")).toBeTruthy();
+  });
+
+  it("keeps the cat on a unit with no pack yet", async () => {
+    renderAt("/mentor/units/mat-7-u1");
+    await screen.findByText(/No pack yet/);
+    expect(
+      screen.getAllByRole("img", { name: "Antonia's cat, the NanaSchool mascot" }).length,
+    ).toBeGreaterThanOrEqual(2);
+  });
+});
+

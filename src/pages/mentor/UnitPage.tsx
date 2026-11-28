@@ -1,6 +1,7 @@
 import { Link, useNavigate, useParams } from "react-router";
 import { DbaChips } from "@/components/DbaChips";
 import { ExampleDataBadge } from "@/components/ExampleDataBadge";
+import { Mascot } from "@/components/Mascot";
 import { Seo } from "@/components/Seo";
 import { Chip } from "@/components/kit/Chip";
 import { Button } from "@/components/ui/button";
@@ -50,7 +51,10 @@ function PacklessUnit({ id }: { id: string | undefined }) {
 
         <Card area={areaOf(subject.id)}>
           <div className="flex flex-col gap-4 px-6">
-            <h2>{t("unit.packH")}</h2>
+            <div className="flex items-center gap-4">
+              <Mascot alt={t("mascot.alt")} size="sm" className="shrink-0" />
+              <h2>{t("unit.packH")}</h2>
+            </div>
             <p>{t("unit.noPack")}</p>
             <div>
               <Button type="button" disabled>

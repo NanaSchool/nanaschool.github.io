@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { Mascot } from "@/components/Mascot";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -23,7 +24,10 @@ export function UnitEmpty({
       <div className="flex flex-col gap-4">
         <h1>{unit.title}</h1>
         <Card tone="paper">
-          <p className="px-6">{t(kind)}</p>
+          <div className="flex items-center gap-4 px-6">
+            <Mascot alt={t("mascot.alt")} size="sm" className="shrink-0" />
+            <p>{t(kind)}</p>
+          </div>
         </Card>
         <div>
           <Button asChild variant="secondary">

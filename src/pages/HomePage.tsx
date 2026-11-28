@@ -1,6 +1,7 @@
 import { ArrowRightIcon } from "lucide-react";
 import { Link } from "react-router";
 import { ExampleDataBadge } from "@/components/ExampleDataBadge";
+import { Mascot } from "@/components/Mascot";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -13,16 +14,19 @@ export function HomePage() {
     <>
       <Seo title={t("home.page.title")} description={t("home.page.description")} />
       <section aria-labelledby="home-heading" className="flex flex-col gap-6">
-        <header className="flex flex-col gap-3">
-          <p className="text-sm font-extrabold tracking-wide text-warm uppercase">
-            {t("home.welcome.eyebrow")}
-          </p>
-          <h1 id="home-heading" className="text-4xl">
-            {t("home.welcome.h1")}
-          </h1>
-          <p className="max-w-2xl text-lg text-muted-foreground">
-            {t("home.welcome.lede")}
-          </p>
+        <header className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3">
+            <p className="text-sm font-extrabold tracking-wide text-warm uppercase">
+              {t("home.welcome.eyebrow")}
+            </p>
+            <h1 id="home-heading" className="text-4xl">
+              {t("home.welcome.h1")}
+            </h1>
+            <p className="max-w-2xl text-lg text-muted-foreground">
+              {t("home.welcome.lede")}
+            </p>
+          </div>
+          <Mascot alt={t("mascot.alt")} size="hero" className="shrink-0" />
         </header>
         <ExampleDataBadge callout />
 

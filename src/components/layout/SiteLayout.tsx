@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
 import { LanguageToggle } from "@/components/LanguageToggle";
+import { Mascot } from "@/components/Mascot";
 import { aboutNav, personaNav } from "@/content/nav";
 import { audienceForPath, useLang } from "@/lib/i18n";
 
@@ -28,8 +29,9 @@ export function SiteLayout() {
           <NavLink
             to="/"
             end
-            className="text-xl font-extrabold tracking-tight text-ink outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+            className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-ink outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
           >
+            <Mascot alt={t("mascot.alt")} size="md" />
             NanaSchool
           </NavLink>
           <nav
@@ -76,6 +78,7 @@ export function SiteLayout() {
             </ul>
           </nav>
           <p className="text-muted-foreground">{t("footer.text")}</p>
+          <p className="text-muted-foreground">{t("footer.mascot")}</p>
         </div>
       </footer>
     </div>
