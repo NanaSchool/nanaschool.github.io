@@ -4,14 +4,20 @@ const sources = {
   sticker: {
     webp: "/mascot/antonia-cat.webp",
     png: "/mascot/antonia-cat.png",
-    width: 474,
-    height: 458,
+    width: 800,
+    height: 707,
   },
   mark: {
     webp: "/mascot/antonia-cat-mark.webp",
     png: "/mascot/antonia-cat-mark.png",
-    width: 458,
-    height: 396,
+    width: 800,
+    height: 703,
+  },
+  tinker: {
+    webp: "/mascot/variants/tinker-goggles.webp",
+    png: "/mascot/variants/tinker-goggles.png",
+    width: 800,
+    height: 730,
   },
 } as const;
 
