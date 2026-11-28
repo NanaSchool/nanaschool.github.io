@@ -1,7 +1,11 @@
 // DATOS DE EJEMPLO / EXAMPLE DATA. Grade 7, learner Antonia.
-// Course, unit and session names are examples. DBA numbers come from the
-// official MEN documents; which unit uses which DBA is a proposal.
-// Piano and Chelo titles are placeholders (`titlePlaceholder`).
+// Course, unit and session names are examples. DBA mapping reviewed by
+// Mr Feynman. Piano and Chelo titles are placeholders (`titlePlaceholder`).
+
+export const estandares2006 = {
+  doc: "Estándares Básicos de Competencias (MEN, 2006), 6º-7º",
+  url: "https://www.mineducacion.gov.co/1759/articles-340021_recurso_1.pdf",
+} as const;
 
 export type Bilingual = { es: string; en: string };
 export type ContentLanguage = "es" | "en";
@@ -34,6 +38,9 @@ export type Unit = {
   /** DBA numbers for this unit. null means none (yet). */
   dba: readonly number[] | null;
   dbaSource?: string;
+  /** Short note when a unit has no DBA, e.g. "Estándares 6º-7º (MEN, 2006)". */
+  dbaNote?: string;
+  dbaNoteUrl?: string;
   sessions: readonly Session[];
 };
 
@@ -106,7 +113,7 @@ export const subjects: readonly Subject[] = [
             number: 2,
             title: "Razones, proporciones y porcentajes",
             status: "Idea",
-            dba: [1],
+            dba: [1, 4],
             dbaSource: "DBA Matemáticas V.2, grado 7º",
             sessions: [
               {
@@ -146,6 +153,8 @@ export const subjects: readonly Subject[] = [
             title: "Ángulos, triángulos y construcciones con regla y compás",
             status: "Idea",
             dba: null,
+            dbaNote: "Estándares 6º-7º (MEN, 2006)",
+            dbaNoteUrl: estandares2006.url,
             sessions: [],
           },
         ],
@@ -181,7 +190,7 @@ export const subjects: readonly Subject[] = [
             number: 1,
             title: "El cuento latinoamericano",
             status: "Idea",
-            dba: [4, 8],
+            dba: [4, 6, 8],
             dbaSource: "DBA Lenguaje V.2, grado 7º",
             sessions: [
               {
@@ -231,7 +240,7 @@ export const subjects: readonly Subject[] = [
             number: 3,
             title: "La infografía como texto",
             status: "Idea",
-            dba: [2],
+            dba: [2, 8],
             dbaSource: "DBA Lenguaje V.2, grado 7º",
             sessions: [],
           },
@@ -249,7 +258,7 @@ export const subjects: readonly Subject[] = [
       type: "DBA",
       doc: "DBA Inglés 6º a 11º (MEN, 2016); grado 7º ↔ nivel A2.1 del Esquema Curricular Sugerido",
       url: "https://eco.colombiaaprende.edu.co/wp-content/uploads/2021/09/Esquema-Curricular-Espa_RevMEN.pdf",
-      note: "El texto de los DBA de Inglés se verificó en una copia del PDF del MEN alojada por un tercero; el Esquema Curricular oficial confirma los mismos enunciados. Falta localizar el PDF oficial directo.",
+      note: "La numeración de los DBA de Inglés no está verificada en el PDF oficial. Los enunciados se confirmaron en el Esquema Curricular Sugerido del MEN, nivel A2.1, sección 3.2. Falta localizar el PDF oficial directo de los DBA.",
     },
     dbaTotal: 7,
     titlePlaceholder: false,
@@ -267,7 +276,7 @@ export const subjects: readonly Subject[] = [
             courseId: "ing-7",
             subjectId: "ing",
             number: 1,
-            title: "Reading a novel: character and voice",
+            title: "Reading a short story: character and voice",
             status: "Idea",
             dba: [3, 4],
             dbaSource: "DBA Inglés 6º-11º, grado 7º",
@@ -277,7 +286,7 @@ export const subjects: readonly Subject[] = [
                 unitId: "ing-7-u1",
                 number: 1,
                 title: "Meet the narrator",
-                goal: "Read chapter 1 and describe the narrator's voice",
+                goal: "Read the first part of a short story and describe the narrator's voice.",
                 evidence: "Character card with three quotes",
                 status: "Not started",
               },
@@ -308,7 +317,7 @@ export const subjects: readonly Subject[] = [
             number: 2,
             title: "Persuasive speaking: a two-minute talk",
             status: "Idea",
-            dba: [2],
+            dba: [2, 6],
             dbaSource: "DBA Inglés 6º-11º, grado 7º",
             sessions: [],
           },
@@ -319,7 +328,7 @@ export const subjects: readonly Subject[] = [
             number: 3,
             title: "Writing instructions for a build",
             status: "Idea",
-            dba: [6],
+            dba: [3, 6],
             dbaSource: "DBA Inglés 6º-11º, grado 7º",
             sessions: [],
           },
@@ -354,45 +363,75 @@ export const subjects: readonly Subject[] = [
             courseId: "nat-7",
             subjectId: "nat",
             number: 1,
-            title: "La célula y los niveles de organización",
+            title: "Energía mecánica: cinética y potencial",
             status: "Idea",
-            dba: null,
-            sessions: [],
+            dba: [1],
+            dbaSource: "DBA Ciencias Naturales V.1, grado 7º",
+            sessions: [
+              {
+                id: "nat-7-u1-s1",
+                unitId: "nat-7-u1",
+                number: 1,
+                title: "Caída libre y péndulo",
+                goal: "Observar un péndulo y una pelota que cae, y anotar a mano dónde hay más energía cinética y dónde más potencial",
+                evidence: "Anotaciones a mano de dónde hay más energía cinética y dónde más potencial",
+                status: "Not started",
+              },
+              {
+                id: "nat-7-u1-s2",
+                unitId: "nat-7-u1",
+                number: 2,
+                title: "Montaña rusa de cartón",
+                goal: "Armar una pista con regla y canica, y marcar en la página los puntos de mayor y menor energía",
+                evidence: "Pista dibujada a mano, con los puntos de mayor y menor energía marcados",
+                status: "Not started",
+              },
+              {
+                id: "nat-7-u1-s3",
+                unitId: "nat-7-u1",
+                number: 3,
+                title: "Gráfica de energía",
+                goal: "Dibujar a mano las curvas de energía cinética y potencial de un péndulo y explicar adónde se va la energía",
+                evidence: "Curvas dibujadas a mano y la explicación de adónde se va la energía",
+                status: "Not started",
+              },
+            ],
           },
           {
             id: "nat-7-u2",
             courseId: "nat-7",
             subjectId: "nat",
             number: 2,
-            title: "Mezclas y cómo separarlas",
+            title: "La tabla periódica y los elementos",
             status: "Idea",
-            dba: null,
+            dba: [2],
+            dbaSource: "DBA Ciencias Naturales V.1, grado 7º",
             sessions: [
               {
                 id: "nat-7-u2-s1",
                 unitId: "nat-7-u2",
                 number: 1,
-                title: "¿Mezcla o sustancia?",
-                goal: "Clasificar 10 materiales de la cocina",
-                evidence: "Tabla de clasificación con su justificación",
+                title: "Ubicar elementos",
+                goal: "Ubicar diez elementos usando Z y A y anotarlos a mano",
+                evidence: "Lista de diez elementos con Z y A, anotada a mano",
                 status: "Not started",
               },
               {
                 id: "nat-7-u2-s2",
                 unitId: "nat-7-u2",
                 number: 2,
-                title: "Filtrar, decantar, evaporar",
-                goal: "Separar agua, arena y sal paso a paso",
-                evidence: "Diagrama del montaje y sus observaciones",
+                title: "El átomo en dibujo",
+                goal: "Modelos de Bohr y Lewis de tres elementos",
+                evidence: "Dibujos a mano de los modelos de Bohr y Lewis de tres elementos",
                 status: "Not started",
               },
               {
                 id: "nat-7-u2-s3",
                 unitId: "nat-7-u2",
                 number: 3,
-                title: "Diseña tu filtro",
-                goal: "Construir un filtro de agua con materiales caseros y probarlo",
-                evidence: "Boceto del filtro, resultados y mejoras",
+                title: "Propiedades en la tabla",
+                goal: "Comparar densidad y puntos de fusión y ebullición de metales y no metales",
+                evidence: "Tabla comparativa, hecha a mano, de densidad y puntos de fusión y ebullición",
                 status: "Not started",
               },
             ],
@@ -402,10 +441,78 @@ export const subjects: readonly Subject[] = [
             courseId: "nat-7",
             subjectId: "nat",
             number: 3,
-            title: "Fuerzas y máquinas simples",
+            title: "Redes tróficas, fotosíntesis y respiración",
             status: "Idea",
-            dba: null,
-            sessions: [],
+            dba: [3],
+            dbaSource: "DBA Ciencias Naturales V.1, grado 7º",
+            sessions: [
+              {
+                id: "nat-7-u3-s1",
+                unitId: "nat-7-u3",
+                number: 1,
+                title: "Red trófica de mi entorno",
+                goal: "Dibujar una red trófica con organismos del barrio e identificar autótrofos y heterótrofos",
+                evidence: "Red trófica dibujada a mano, con autótrofos y heterótrofos señalados",
+                status: "Not started",
+              },
+              {
+                id: "nat-7-u3-s2",
+                unitId: "nat-7-u3",
+                number: 2,
+                title: "Fotosíntesis y respiración",
+                goal: "Completar a mano una tabla que compare reactivos y productos",
+                evidence: "Tabla comparativa de reactivos y productos, completada a mano",
+                status: "Not started",
+              },
+              {
+                id: "nat-7-u3-s3",
+                unitId: "nat-7-u3",
+                number: 3,
+                title: "Si talan el bosque",
+                goal: "Escribir una predicción de una página sobre la atmósfera si baja la fotosíntesis",
+                evidence: "Predicción de una página, escrita a mano",
+                status: "Not started",
+              },
+            ],
+          },
+          {
+            id: "nat-7-u4",
+            courseId: "nat-7",
+            subjectId: "nat",
+            number: 4,
+            title: "Ciclos del agua, el carbono y el nitrógeno",
+            status: "Idea",
+            dba: [4],
+            dbaSource: "DBA Ciencias Naturales V.1, grado 7º",
+            sessions: [
+              {
+                id: "nat-7-u4-s1",
+                unitId: "nat-7-u4",
+                number: 1,
+                title: "El viaje del agua",
+                goal: "Dibujar el ciclo del agua cerca de casa y listar tres acciones de uso responsable",
+                evidence: "Dibujo del ciclo del agua y tres acciones de uso responsable, a mano",
+                status: "Not started",
+              },
+              {
+                id: "nat-7-u4-s2",
+                unitId: "nat-7-u4",
+                number: 2,
+                title: "Carbono y nitrógeno en el suelo",
+                goal: "Esquema a mano de cómo los ciclos mantienen un suelo sano",
+                evidence: "Esquema a mano de cómo los ciclos mantienen un suelo sano",
+                status: "Not started",
+              },
+              {
+                id: "nat-7-u4-s3",
+                unitId: "nat-7-u4",
+                number: 3,
+                title: "Un caso de contaminación",
+                goal: "Analizar un río contaminado real y escribir tres acciones para remediarlo",
+                evidence: "Análisis del caso y tres acciones de remediación, escritas a mano",
+                status: "Not started",
+              },
+            ],
           },
         ],
       },
@@ -441,6 +548,8 @@ export const subjects: readonly Subject[] = [
             title: "Regiones naturales de Colombia",
             status: "Idea",
             dba: null,
+            dbaNote: "Estándares 6º-7º (MEN, 2006)",
+            dbaNoteUrl: estandares2006.url,
             sessions: [
               {
                 id: "soc-7-u1-s1",

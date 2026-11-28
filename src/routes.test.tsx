@@ -167,7 +167,7 @@ describe("/mentor/materias", () => {
     const dba = mat.getAllByRole("link", { name: /DBA 1, 2/ });
     expect(dba[0].getAttribute("href")).toMatch(/^https:\/\//);
     expect(mat.getByText(/Recetas a escala/)).toBeTruthy();
-    expect(screen.getAllByText("No DBA").length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/No DBA/).length).toBeGreaterThan(0);
   });
 
   it("filters by the current user's subjects, in Spanish for Nana", async () => {

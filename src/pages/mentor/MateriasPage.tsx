@@ -98,6 +98,11 @@ export function MateriasPage() {
                             {subject.source.doc}
                           </a>
                         </p>
+                        {subject.source.note ? (
+                          <p className="text-sm text-muted-foreground">
+                            {subject.source.note}
+                          </p>
+                        ) : null}
                         {subject.contentLanguage === "en" ? (
                           <p className="text-sm text-muted-foreground">
                             {t("banner.tinkerEnglish")}

@@ -7,16 +7,29 @@ const chipClass =
 /**
  * The DBA numbers of a unit, linking to the source document. "Sin DBA" when
  * the data has none; "Orientación MEN, no DBA" for subjects that follow MEN
- * guidance instead (Tinker Lab, Piano, Chelo).
+ * guidance instead (Tinker Lab, Piano, Chelo). Units backed by the 2006
+ * Estándares show that note and link to the document.
  */
 export function DbaChips({ unit, subject }: { unit: Unit; subject: Subject }) {
   const { t } = useLang("mentor");
   if (!unit.dba) {
-    return (
-      <span className={chipClass}>
-        {subject.source.type === "orientación" ? t("dba.guidance") : t("dba.none")}
-      </span>
-    );
+    const label =
+      subject.source.type === "orientación" ? t("dba.guidance") : t("dba.none");
+    const text = unit.dbaNote ? `${label} · ${unit.dbaNote}` : label;
+    if (unit.dbaNoteUrl) {
+      return (
+        <a
+          href={unit.dbaNoteUrl}
+          target="_blank"
+          rel="noreferrer"
+          title={unit.dbaNote}
+          className={`${chipClass} text-sky underline`}
+        >
+          {text}
+        </a>
+      );
+    }
+    return <span className={chipClass}>{text}</span>;
   }
   return (
     <a

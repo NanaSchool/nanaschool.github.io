@@ -93,9 +93,11 @@ and Inglés have no mentor yet ("Sin mentor todavía"). `/mentor/materias`
 starts on "Mis asignaturas" for mentors and on "Todas" for admins.
 
 The example data is in `src/content/demo/grade7.ts`: 8 subjects, one course
-each, 3 units per course, and 3 sessions for one unit per subject. DBA numbers
-come from the official MEN documents named in each subject's `source`. Piano
-and Chelo titles are placeholders.
+each, 3 units per course (4 in Ciencias Naturales), and 3 sessions for one
+unit per subject (every Ciencias unit has sessions). The DBA mapping was
+reviewed by Mr Feynman. Units without a DBA may note the 2006 Estándares.
+Inglés DBA numbers are unofficial pending the official PDF. Piano and Chelo
+titles are placeholders.
 
 ## Local development
 

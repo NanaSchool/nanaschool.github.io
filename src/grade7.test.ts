@@ -10,11 +10,12 @@ import {
 import { displayLabel, mentorsOf, subjectMentors } from "@/content/demo/users";
 
 describe("grade 7 data", () => {
-  it("has 8 subjects with one course and 3 units each", () => {
+  it("has 8 subjects with one course each, and four units in Ciencias", () => {
     expect(subjects).toHaveLength(8);
     for (const subject of subjects) {
       expect(subject.courses).toHaveLength(1);
-      expect(subject.courses[0].units).toHaveLength(3);
+      const expected = subject.id === "nat" ? 4 : 3;
+      expect(subject.courses[0].units).toHaveLength(expected);
     }
   });
 
@@ -28,9 +29,25 @@ describe("grade 7 data", () => {
     expect(getUnit("nope")).toBeUndefined();
   });
 
-  it("keeps DBA numbers from the source and flags placeholders", () => {
+  it("keeps the DBA mapping reviewed by Mr Feynman, and flags placeholders", () => {
+    expect(getUnit("mat-7-u2")?.dba).toEqual([1, 4]);
+    expect(getUnit("mat-7-u3")?.dba).toBeNull();
+    expect(getUnit("mat-7-u3")?.dbaNote).toMatch(/Estándares 6º-7º/);
+    expect(getUnit("len-7-u1")?.dba).toEqual([4, 6, 8]);
+    expect(getUnit("len-7-u2")?.dba).toEqual([6, 8]);
+    expect(getUnit("len-7-u3")?.dba).toEqual([2, 8]);
+    expect(getUnit("ing-7-u1")?.title).toMatch(/short story/);
+    expect(getUnit("ing-7-u2")?.dba).toEqual([2, 6]);
+    expect(getUnit("ing-7-u3")?.dba).toEqual([3, 6]);
+    expect(getUnit("soc-7-u1")?.dba).toBeNull();
+    expect(getUnit("soc-7-u1")?.dbaNote).toMatch(/Estándares 6º-7º/);
     expect(getUnit("soc-7-u2")?.dba).toEqual([4, 6]);
-    expect(getUnit("nat-7-u1")?.dba).toBeNull();
+    expect(getUnit("nat-7-u1")?.dba).toEqual([1]);
+    expect(getUnit("nat-7-u2")?.dba).toEqual([2]);
+    expect(getUnit("nat-7-u3")?.dba).toEqual([3]);
+    expect(getUnit("nat-7-u4")?.dba).toEqual([4]);
+    expect(getSessionsForUnit("nat-7-u1")).toHaveLength(3);
+    expect(getSubject("ing")?.source.note).toMatch(/A2\.1/);
     expect(getSubject("pia")?.titlePlaceholder).toBe(true);
     expect(getSubject("tl")?.friendlyName).toBe("Tinker Lab");
   });
