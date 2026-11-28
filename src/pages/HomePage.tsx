@@ -1,29 +1,30 @@
 import { ArrowRightIcon } from "lucide-react";
 import { Link } from "react-router";
+import { ExampleDataBadge } from "@/components/ExampleDataBadge";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { personaNav } from "@/content/nav";
-import { pageMeta, site } from "@/content/site";
 import { useLang } from "@/lib/i18n";
 
 export function HomePage() {
   const { t } = useLang("mentor");
   return (
     <>
-      <Seo title={pageMeta.home.title} description={pageMeta.home.description} />
+      <Seo title={t("home.page.title")} description={t("home.page.description")} />
       <section aria-labelledby="home-heading" className="flex flex-col gap-6">
         <header className="flex flex-col gap-3">
           <p className="text-sm font-extrabold tracking-wide text-warm uppercase">
-            Sample data. Nothing here is saved on a server.
+            {t("home.welcome.eyebrow")}
           </p>
           <h1 id="home-heading" className="text-4xl">
-            Welcome to NanaSchool.
+            {t("home.welcome.h1")}
           </h1>
           <p className="max-w-2xl text-lg text-muted-foreground">
-            Pick who you are. Each place opens on the one next thing.
+            {t("home.welcome.lede")}
           </p>
         </header>
+        <ExampleDataBadge callout />
 
         <ul className="grid gap-6 md:grid-cols-2">
           {personaNav.map((persona) => (
@@ -37,7 +38,7 @@ export function HomePage() {
                     <h2 className="text-2xl">{t(persona.labelKey)}</h2>
                     <p className="text-muted-foreground">{t(persona.blurbKey)}</p>
                     <span className="mt-2 inline-flex items-center gap-1 font-extrabold text-sky underline">
-                      Open {t(persona.labelKey)}
+                      {t("home.persona.open", { name: t(persona.labelKey) })}
                       <ArrowRightIcon className="size-5" aria-hidden />
                     </span>
                   </div>
@@ -49,26 +50,34 @@ export function HomePage() {
 
         <div>
           <Button asChild size="lg">
-            <Link to="/today">Open Antonia's Today</Link>
+            <Link to="/today">{t("home.antonia")}</Link>
           </Button>
         </div>
+        <p>
+          <Link
+            to="/mentor/materias"
+            className="inline-flex min-h-11 items-center font-bold text-sky underline"
+          >
+            {t("home.school.link")}
+          </Link>
+        </p>
       </section>
 
       <section aria-labelledby="about-heading" className="mt-10">
         <Card tone="paper">
           <div className="flex flex-col gap-3 px-6">
-            <h2 id="about-heading">About the school</h2>
-            <p>{site.promise}</p>
-            <p className="text-muted-foreground">{site.lede}</p>
+            <h2 id="about-heading">{t("home.about.h")}</h2>
+            <p>{t("home.about.promise")}</p>
+            <p className="text-muted-foreground">{t("home.about.lede")}</p>
             <p className="flex flex-wrap gap-x-5">
               <Button asChild variant="link" className="px-0">
-                <Link to="/about">About</Link>
+                <Link to="/about">{t("home.about.link")}</Link>
               </Button>
               <Button asChild variant="link" className="px-0">
-                <Link to="/programs">Programs</Link>
+                <Link to="/programs">{t("about.programs")}</Link>
               </Button>
               <Button asChild variant="link" className="px-0">
-                <Link to="/journal">Journal</Link>
+                <Link to="/journal">{t("home.about.journal")}</Link>
               </Button>
             </p>
           </div>

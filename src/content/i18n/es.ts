@@ -12,7 +12,7 @@ export const es = {
   "blurb.nana": "Una mirada tranquila a lo que viene y dónde hace falta ayuda.",
   "blurb.mentores": "Los mentores de cada asignatura y el borrador del Tutor bot.",
   "about.about": "Acerca de",
-  "about.programs": "Programas",
+  "about.programs": "Asignaturas",
   "about.journal": "Bitácora",
   "about.contact": "Contacto",
   "about.demos": "Demos anteriores",
@@ -346,6 +346,33 @@ export const es = {
   "horizon.This week": "Esta semana",
   "horizon.Next week": "La próxima semana",
   "horizon.Later this term": "Más adelante en el periodo",
+  // Inicio (perfiles) y Asignaturas.
+  "home.page.title": "NanaSchool",
+  "home.page.description":
+    "NanaSchool es una escuela en casa para hacer, tocar y estudiar con cuidado. Datos de ejemplo.",
+  "home.welcome.eyebrow": "Datos de ejemplo. Nada de esto se guarda en un servidor.",
+  "home.welcome.h1": "Bienvenidos a NanaSchool.",
+  "home.welcome.lede": "Elige quién eres. Cada lugar abre en lo siguiente por hacer.",
+  "home.persona.open": "Abrir {name}",
+  "home.antonia": "Abrir el Hoy de Antonia",
+  "home.about.h": "Sobre la escuela",
+  "home.about.promise": "Se aprende haciendo, tocando y escribiéndolo.",
+  "home.about.lede":
+    "NanaSchool es una escuela en casa. Las mañanas son para estudiar con cuidado en papel, la música es corta y diaria, y el Tinker Lab es donde una pregunta se vuelve algo que se puede agarrar.",
+  "home.about.link": "Acerca de",
+  "home.about.journal": "Bitácora",
+  "home.school.link": "Escuela: asignaturas, cursos y unidades",
+  "programs.title": "Asignaturas — NanaSchool",
+  "programs.description":
+    "Las ocho asignaturas de séptimo grado con sus mentores, su curso, sus unidades y su documento fuente. Datos de ejemplo.",
+  "programs.eyebrow": "Escuela",
+  "programs.h1": "Asignaturas",
+  "programs.lede":
+    "Una asignatura por materia o instrumento. Cada una tiene su curso, sus mentores y el documento del que salen los DBA.",
+  "programs.mentors": "Mentores",
+  "programs.course": "Curso",
+  "programs.units": "{n} unidades",
+  "programs.dbaTotal": "{n} DBA en total",
 } as const;
 
 export type MessageKey = keyof typeof es;

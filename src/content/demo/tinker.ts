@@ -3,7 +3,7 @@ export type TinkerItem = {
   label: string;
 };
 
-export type TinkerStep = {
+export type TinkerActivity = {
   id: string;
   title: string;
   detail: string;
@@ -16,16 +16,16 @@ export type TinkerProject = {
   title: string;
   lede: string;
   materials: readonly string[];
-  steps: readonly TinkerStep[];
+  activities: readonly TinkerActivity[];
 };
 
 export const tinkerProjects: readonly TinkerProject[] = [
   {
     id: "marble-run",
     title: "Cardboard marble run",
-    lede: "A sample project. Check the steps as you go. The checks stay in this browser.",
+    lede: "A sample workshop. Check the activities as you go. The checks stay in this browser.",
     materials: ["Cardboard", "Tape", "Scissors", "One marble", "Pencil"],
-    steps: [
+    activities: [
       {
         id: "sketch",
         title: "Sketch the path",
@@ -63,7 +63,7 @@ export const tinkerProjects: readonly TinkerProject[] = [
     title: "Paper-clip switch",
     lede: "A sample circuit made from things already in a drawer. No photo is stored.",
     materials: ["Paper clip", "Foil", "Tape", "A battery from the drawer", "A small bulb"],
-    steps: [
+    activities: [
       {
         id: "switch-lay",
         title: "Lay out the loop",
@@ -91,7 +91,7 @@ export const tinkerProjects: readonly TinkerProject[] = [
     title: "A balance from a ruler",
     lede: "A sample way to compare two handfuls of small objects.",
     materials: ["Ruler", "Pencil", "Tape", "Two paper cups", "Small objects"],
-    steps: [
+    activities: [
       {
         id: "balance-build",
         title: "Balance the ruler",

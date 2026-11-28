@@ -1,108 +1,91 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router";
+import { ExampleDataBadge } from "@/components/ExampleDataBadge";
 import { PageHeader } from "@/components/PageHeader";
-import { SampleNote } from "@/components/SampleNote";
 import { Seo } from "@/components/Seo";
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { pageMeta } from "@/content/site";
-import { programs, programsIntro } from "@/content/programs";
+import { Card } from "@/components/ui/card";
+import { subjects } from "@/content/demo/grade7";
+import { displayLabel, mentorsOf } from "@/content/demo/users";
+import { useLang } from "@/lib/i18n";
+import { areaOf } from "@/lib/subject-area";
 
+/** The eight grade 7 subjects, one card each. The old marketing copy is gone. */
 export function ProgramsPage() {
-  const { hash } = useLocation();
-
-  useEffect(() => {
-    if (!hash) return;
-    document.getElementById(hash.slice(1))?.scrollIntoView();
-  }, [hash]);
+  const { lang, t } = useLang("mentor");
 
   return (
     <>
-      <Seo
-        title={pageMeta.programs.title}
-        description={pageMeta.programs.description}
-      />
+      <Seo title={t("programs.title")} description={t("programs.description")} />
       <PageHeader
-        eyebrow={programsIntro.eyebrow}
-        title={programsIntro.title}
-        lede={programsIntro.lede}
+        eyebrow={t("programs.eyebrow")}
+        title={t("programs.h1")}
+        lede={t("programs.lede")}
         headingId="programs-heading"
       />
-
-      <ul className="mt-10 grid gap-4 lg:grid-cols-3">
-        {programs.map((program) => (
-          <li key={program.slug}>
-            <Card className="h-full">
-              <CardHeader>
-                <Badge variant="secondary" className="mb-2">
-                  Sample
-                </Badge>
-                <CardTitle>
-                  <h2 className="font-heading text-2xl">
-                    <a
-                      href={`#${program.slug}`}
-                      className="rounded-sm outline-none hover:text-warm focus-visible:ring-3 focus-visible:ring-ring/50"
-                    >
-                      {program.title}
-                    </a>
-                  </h2>
-                </CardTitle>
-                <CardDescription className="text-base leading-relaxed">
-                  {program.summary}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <dl className="space-y-3 text-sm">
-                  <div>
-                    <dt className="font-medium text-foreground">Ages</dt>
-                    <dd className="text-muted-foreground">{program.ages}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-medium text-foreground">Format</dt>
-                    <dd className="text-muted-foreground">{program.format}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-medium text-foreground">
-                      Sample project
-                    </dt>
-                    <dd className="text-muted-foreground">
-                      {program.sampleProject}
-                    </dd>
-                  </div>
-                </dl>
-              </CardContent>
-            </Card>
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-16 space-y-12 md:mt-24">
-        {programs.map((program) => (
-          <section
-            key={program.slug}
-            id={program.slug}
-            aria-labelledby={`${program.slug}-heading`}
-            className="scroll-mt-24 max-w-3xl"
-          >
-            <h2 id={`${program.slug}-heading`}>{program.title}</h2>
-            <p className="mt-3 text-lg text-muted-foreground">
-              {program.sampleProject}
-            </p>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-foreground">
-              {program.details.map((detail) => (
-                <li key={detail}>{detail}</li>
-              ))}
-            </ul>
-          </section>
-        ))}
+      <div className="mt-6">
+        <ExampleDataBadge callout />
       </div>
-      <SampleNote />
+
+      <ul className="mt-8 grid gap-4 md:grid-cols-2">
+        {subjects.map((subject) => {
+          const mentors = mentorsOf(subject.id);
+          const course = subject.courses[0];
+          const units = subject.courses.reduce((n, c) => n + c.units.length, 0);
+          return (
+            <li key={subject.id}>
+              <Card
+                area={areaOf(subject.id)}
+                className="h-full"
+                data-testid={`program-${subject.id}`}
+              >
+                <div className="flex flex-col gap-2 px-6">
+                  <h2 className="text-2xl">
+                    {subject.name[lang]}
+                    {subject.friendlyName ? (
+                      <span className="text-muted-foreground">
+                        {" "}
+                        ({subject.friendlyName})
+                      </span>
+                    ) : null}
+                  </h2>
+                  <p>
+                    <span className="font-bold">{t("programs.mentors")}:</span>{" "}
+                    {mentors.length === 0
+                      ? t("mentores.none")
+                      : mentors
+                          .map(
+                            (person) =>
+                              `${person.name} (${t(`mentores.role.${displayLabel(person, subject)}`)})`,
+                          )
+                          .join(", ")}
+                  </p>
+                  {course ? (
+                    <p>
+                      <span className="font-bold">{t("programs.course")}:</span>{" "}
+                      {course.title}
+                    </p>
+                  ) : null}
+                  <p className="text-sm text-muted-foreground">
+                    {t("programs.units", { n: String(units) })} ·{" "}
+                    {subject.source.type === "DBA"
+                      ? t("programs.dbaTotal", { n: String(subject.dbaTotal) })
+                      : t("dba.guidance")}
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    {t("materias.source")}:{" "}
+                    <a
+                      href={subject.source.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-bold text-sky underline"
+                    >
+                      {subject.source.doc}
+                    </a>
+                  </p>
+                </div>
+              </Card>
+            </li>
+          );
+        })}
+      </ul>
     </>
   );
 }

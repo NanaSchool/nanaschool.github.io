@@ -1,7 +1,7 @@
 export type JournalEntry = {
   slug: string;
   title: string;
-  area: "Music" | "Tinker Lab" | "Core studies";
+  subject: "Piano" | "Tinker Lab" | "Language Arts";
   when: string;
   summary: string;
   notes: readonly string[];
@@ -18,7 +18,7 @@ export const journal: readonly JournalEntry[] = [
   {
     slug: "marble-corner",
     title: "A marble run that turns a corner",
-    area: "Tinker Lab",
+    subject: "Tinker Lab",
     when: "Sample week",
     summary:
       "The corner kept throwing the marble off the table. The fix was a taller wall, drawn in the notebook before it was taped on.",
@@ -32,21 +32,21 @@ export const journal: readonly JournalEntry[] = [
   {
     slug: "folk-tune",
     title: "A folk tune we can almost play",
-    area: "Music",
+    subject: "Piano",
     when: "Sample week",
     summary:
       "Four phrases, learned by ear. The last one still rushes. We wrote the rhythm, not the letter names.",
     notes: [
       "We listened three times before anyone played. The first three phrases sat still. The fourth one hurried.",
       "The notebook has the rhythm marks only. Letter names can wait until the tune is steady.",
-      "Sample note: this entry is invented. It is not a record of a real lesson.",
+      "Sample note: this entry is invented. It is not a record of a real session.",
     ],
     sample: true,
   },
   {
     slug: "park-path",
     title: "Field notes from the park path",
-    area: "Core studies",
+    subject: "Language Arts",
     when: "Sample week",
     summary:
       "One page about three trees, handwritten, then retold in the other language of the home. The second page was shorter and clearer.",
@@ -60,7 +60,7 @@ export const journal: readonly JournalEntry[] = [
   {
     slug: "paper-clip-switch",
     title: "A switch that only works sometimes",
-    area: "Tinker Lab",
+    subject: "Tinker Lab",
     when: "Sample week",
     summary:
       "A paper clip, a bit of foil, and a battery from the drawer. It closed the circuit once. The note says: press harder, or find a better hinge.",
@@ -74,7 +74,7 @@ export const journal: readonly JournalEntry[] = [
   {
     slug: "slower-copywork",
     title: "Copywork that got slower",
-    area: "Core studies",
+    subject: "Language Arts",
     when: "Sample week",
     summary:
       "The same sentence, three days in a row. The letters got larger and the line got quieter. That was the point.",
@@ -88,7 +88,7 @@ export const journal: readonly JournalEntry[] = [
   {
     slug: "listening-map",
     title: "A listening map of a short piece",
-    area: "Music",
+    subject: "Piano",
     when: "Sample week",
     summary:
       "Two listens. A line of marks for loud, soft, and the place the tune comes back. No recording was kept.",

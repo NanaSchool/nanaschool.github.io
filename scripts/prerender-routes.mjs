@@ -31,7 +31,7 @@ const routes = [
     path: "/",
     title: "NanaSchool",
     description:
-      "NanaSchool is a family homeschool app: pick Learner, Mentor, Nana, or Mentores and open the one next thing. Sample data only.",
+      "NanaSchool is a homeschool app: pick Learner, Mentor, Nana, or Mentores and open the one next thing. Example data only.",
   },
   {
     path: "/today",
@@ -74,13 +74,13 @@ const routes = [
     path: "/about",
     title: "About — NanaSchool",
     description:
-      "Sample notes on a family homeschool: hands-on learning, handwriting first, and a bilingual home.",
+      "Sample notes on a homeschool: hands-on learning, handwriting first, and a bilingual home.",
   },
   {
     path: "/programs",
-    title: "Programs — NanaSchool",
+    title: "Subjects — NanaSchool",
     description:
-      "Sample programs for music, a tinker lab, and core studies, each with an age range, a format, and a sample project.",
+      "The eight grade 7 subjects with their mentors, course, units and source document. Example data.",
   },
   {
     path: "/journal",
@@ -92,19 +92,19 @@ const routes = [
     path: "/contact",
     title: "Contact — NanaSchool",
     description:
-      "A sample contact form that does not send, plus common questions about this family homeschool site.",
+      "A sample contact form that does not send, plus common questions about this homeschool site.",
   },
   {
     path: "/demo",
     title: "Demo — NanaSchool",
     description:
-      "Sample prototypes for a homeschool planner, a student today page, a tinker lab, and an admin list. Demo data only.",
+      "Sample prototypes for a homeschool planner, a student today page, workshops, and an admin list. Demo data only.",
   },
   {
     path: "/demo/planner",
     title: "Planner demo — NanaSchool",
     description:
-      "A sample parent week view with statuses, notes, and a printable materials list. Stored in this browser only.",
+      "A sample mentor week view with statuses, notes, and a printable materials list. Stored in this browser only.",
   },
   {
     path: "/demo/today",
@@ -114,9 +114,9 @@ const routes = [
   },
   {
     path: "/demo/tinker",
-    title: "Tinker Lab demo — NanaSchool",
+    title: "Workshops demo — NanaSchool",
     description:
-      "A sample project checklist for a cardboard marble run. Checks stay in this browser.",
+      "A sample workshop checklist for a cardboard marble run. Checks stay in this browser.",
   },
   {
     path: "/demo/review",
@@ -128,13 +128,13 @@ const routes = [
     path: "/demo/calendar",
     title: "Calendar demo — NanaSchool",
     description:
-      "A sample month of sessions: piano lesson, math tutor, and Tinker Lab. No real names.",
+      "A sample month of sessions: Piano, Math mentor, and Tinker Lab. No real names.",
   },
   {
     path: "/demo/admin",
     title: "Admin demo — NanaSchool",
     description:
-      "A sample role allowlist and a library of plans and printables. No real accounts.",
+      "A sample role list and a library of unit packs and printables. No real accounts.",
   },
   {
     path: "/demo/sign-in",

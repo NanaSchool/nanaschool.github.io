@@ -36,7 +36,7 @@ export function JournalPage() {
               <CardHeader>
                 <div className="mb-2 flex flex-wrap gap-2">
                   <Badge variant="secondary">Sample</Badge>
-                  <Badge variant="outline">{entry.area}</Badge>
+                  <Badge variant="outline">{entry.subject}</Badge>
                 </div>
                 <CardTitle>
                   <h2 className="font-heading text-xl">

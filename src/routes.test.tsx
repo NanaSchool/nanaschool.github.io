@@ -25,7 +25,7 @@ const cases: Array<[string, string]> = [
   ["/mentores", "Mentors"],
   ["/tutors", "Mentors"],
   ["/about", "Hands first, then a sentence about what happened."],
-  ["/programs", "Three areas, one week."],
+  ["/programs", "Subjects"],
   ["/journal", "Project journal"],
   ["/journal/marble-corner", "A marble run that turns a corner"],
   ["/journal/listening-map", "A listening map of a short piece"],
@@ -103,6 +103,52 @@ describe("legacy ids", () => {
     expect(
       screen.getByRole("button", { name: /Move Git as a time machine earlier/ }),
     ).toBeTruthy();
+  });
+});
+
+describe("/programs", () => {
+  it("lists the 8 grade 7 subjects with the example badge", async () => {
+    renderAt("/programs");
+    await screen.findByRole("heading", { level: 1, name: "Subjects" });
+    expect(screen.getAllByText("Example data").length).toBeGreaterThan(0);
+    expect(screen.getAllByTestId(/^program-/)).toHaveLength(8);
+    const pia = within(screen.getByTestId("program-pia"));
+    expect(pia.getByText(/Kenny \(maestro\)/)).toBeTruthy();
+    expect(pia.getByText(/MEN guidance, not DBA/)).toBeTruthy();
+    expect(within(screen.getByTestId("program-len")).getByText("No mentor yet")).toBeTruthy();
+    expect(within(screen.getByTestId("program-mat")).getByText(/9 DBA in total/)).toBeTruthy();
+    expect(screen.queryByText(/\bages?\b/i)).toBeNull();
+  });
+
+  it("speaks Spanish for Nana", async () => {
+    renderAt("/programs");
+    await screen.findByRole("heading", { level: 1, name: "Subjects" });
+    fireEvent.change(screen.getByLabelText("Sample user"), {
+      target: { value: "nana" },
+    });
+    expect(screen.getByRole("heading", { level: 1, name: "Asignaturas" })).toBeTruthy();
+    expect(screen.getAllByText("Datos de ejemplo").length).toBeGreaterThan(0);
+    expect(screen.getByText("Matemáticas")).toBeTruthy();
+  });
+});
+
+describe("home", () => {
+  it("is in Spanish for Nana, shows the badge and links to the school", async () => {
+    renderAt("/");
+    await screen.findByRole("heading", { level: 1, name: "Welcome to NanaSchool." });
+    expect(screen.getAllByText("Example data").length).toBeGreaterThan(0);
+    fireEvent.change(screen.getByLabelText("Sample user"), {
+      target: { value: "nana" },
+    });
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Bienvenidos a NanaSchool." }),
+    ).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Abrir el Hoy de Antonia" })).toBeTruthy();
+    expect(
+      screen
+        .getByRole("link", { name: "Escuela: asignaturas, cursos y unidades" })
+        .getAttribute("href"),
+    ).toBe("/mentor/materias");
   });
 });
 

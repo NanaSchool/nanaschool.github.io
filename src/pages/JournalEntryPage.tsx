@@ -35,7 +35,7 @@ export function JournalEntryPage() {
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         <Badge variant="secondary">Sample</Badge>
-        <Badge variant="outline">{entry.area}</Badge>
+        <Badge variant="outline">{entry.subject}</Badge>
       </div>
       <PageHeader title={entry.title} lede={entry.summary} headingId="entry-heading" />
       <p className="mt-2 text-sm text-muted-foreground">{entry.when}</p>

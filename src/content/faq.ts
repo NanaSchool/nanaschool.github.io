@@ -1,6 +1,6 @@
 export const faqIntro = {
   title: "Questions",
-  lede: "Sample answers for this site. They describe the idea of the homeschool, not a program you can join.",
+  lede: "Sample answers for this site. They describe the idea of the homeschool, not a school you can join.",
 };
 
 export const faq = [
@@ -11,16 +11,16 @@ export const faq = [
       "No. It is one family’s homeschool, and this website is sample copy for that home. There is no enrollment.",
   },
   {
-    id: "ages",
-    question: "Which ages is the plan for?",
+    id: "who",
+    question: "Who is the plan for?",
     answer:
-      "The ranges on the program cards are placeholders, written as if a few students share the house. They are not a class list.",
+      "The subjects on the Subjects page are example data for one grade 7 learner. They are not a class list.",
   },
   {
     id: "screens",
     question: "Do you use computers?",
     answer:
-      "Handwriting comes first for letters and numbers. A computer or a small circuit shows up in the tinker lab when the project needs one, and stays closed when it does not.",
+      "Handwriting comes first for letters and numbers. A computer or a small circuit shows up in the Tinker Lab when the project needs one, and stays closed when it does not.",
   },
   {
     id: "publish",

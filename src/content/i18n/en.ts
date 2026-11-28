@@ -13,12 +13,12 @@ export const en: Record<MessageKey, string> = {
   "blurb.nana": "A light look at what is coming and where you are needed.",
   "blurb.mentores": "The mentors of each subject, and the Tutor bot's draft.",
   "about.about": "About",
-  "about.programs": "Programs",
+  "about.programs": "Subjects",
   "about.journal": "Journal",
   "about.contact": "Contact",
   "about.demos": "Older demos",
   "footer.text":
-    "NanaSchool is a family homeschool. Sample copy for this MVP. These pages are not a record of real students.",
+    "NanaSchool is a homeschool. Sample copy for this MVP. These pages are not a record of real students.",
   "toggle.user": "Sample user",
   "toggle.switchLabel": "Language for {name}: {language}. Change it.",
   "toggle.title": "Changes the language of the screens.",
@@ -339,4 +339,31 @@ export const en: Record<MessageKey, string> = {
   "horizon.This week": "This week",
   "horizon.Next week": "Next week",
   "horizon.Later this term": "Later this term",
+  // Home (personas) and Subjects.
+  "home.page.title": "NanaSchool",
+  "home.page.description":
+    "NanaSchool is a homeschool for making, music, and careful study. Example data.",
+  "home.welcome.eyebrow": "Example data. Nothing here is saved on a server.",
+  "home.welcome.h1": "Welcome to NanaSchool.",
+  "home.welcome.lede": "Pick who you are. Each place opens on the one next thing.",
+  "home.persona.open": "Open {name}",
+  "home.antonia": "Open Antonia's Today",
+  "home.about.h": "About the school",
+  "home.about.promise": "Learn by making, playing, and writing it down.",
+  "home.about.lede":
+    "NanaSchool is a homeschool. Mornings are for careful study on paper, music is short and daily, and the Tinker Lab is where a question becomes a thing you can hold.",
+  "home.about.link": "About",
+  "home.about.journal": "Journal",
+  "home.school.link": "School: subjects, courses and units",
+  "programs.title": "Subjects — NanaSchool",
+  "programs.description":
+    "The eight grade 7 subjects with their mentors, course, units and source document. Example data.",
+  "programs.eyebrow": "School",
+  "programs.h1": "Subjects",
+  "programs.lede":
+    "One subject per field or instrument. Each has its course, its mentors and the document the DBA come from.",
+  "programs.mentors": "Mentors",
+  "programs.course": "Course",
+  "programs.units": "{n} units",
+  "programs.dbaTotal": "{n} DBA in total",
 };
