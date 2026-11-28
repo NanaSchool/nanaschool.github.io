@@ -139,7 +139,7 @@ export function PlannerPage() {
       />
       <header className="no-print max-w-3xl">
         <p className="text-sm font-semibold tracking-[0.16em] text-warm uppercase">
-          Parent view
+          Mentor view
         </p>
         <h1 className="mt-3">Week plan for Student</h1>
         <p className="mt-4 text-lg text-muted-foreground">
@@ -158,7 +158,7 @@ export function PlannerPage() {
             aria-pressed={areas.has(area)}
             onClick={() => toggleArea(area)}
           >
-            {area === "Core studies" ? "Core" : area}
+            {area}
           </Button>
         ))}
       </div>

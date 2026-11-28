@@ -2,7 +2,7 @@ export const demoLinks = [
   { to: "/demo", label: "Overview", end: true },
   { to: "/demo/planner", label: "Planner", end: false },
   { to: "/demo/today", label: "Today", end: false },
-  { to: "/demo/tinker", label: "Tinker Lab", end: false },
+  { to: "/demo/tinker", label: "Workshops", end: false },
   { to: "/demo/review", label: "Review", end: false },
   { to: "/demo/calendar", label: "Calendar", end: false },
   { to: "/demo/admin", label: "Admin", end: false },
@@ -13,12 +13,12 @@ export const demoMeta = {
   home: {
     title: "Demo — NanaSchool",
     description:
-      "Sample prototypes for a homeschool planner, a student today page, a tinker lab, and an admin list. Demo data only.",
+      "Sample prototypes for a homeschool planner, a student today page, workshops, and an admin list. Demo data only.",
   },
   planner: {
     title: "Planner demo — NanaSchool",
     description:
-      "A sample parent week view with statuses, notes, and a printable materials list. Stored in this browser only.",
+      "A sample mentor week view with statuses, notes, and a printable materials list. Stored in this browser only.",
   },
   today: {
     title: "Today demo — NanaSchool",
@@ -26,9 +26,9 @@ export const demoMeta = {
       "A sample student page for today's tasks, a photo preview that is not uploaded, and past feedback.",
   },
   tinker: {
-    title: "Tinker Lab demo — NanaSchool",
+    title: "Workshops demo — NanaSchool",
     description:
-      "A sample project checklist for a cardboard marble run. Checks stay in this browser.",
+      "A sample workshop checklist for a cardboard marble run. Checks stay in this browser.",
   },
   review: {
     title: "Review demo — NanaSchool",
@@ -38,12 +38,12 @@ export const demoMeta = {
   calendar: {
     title: "Calendar demo — NanaSchool",
     description:
-      "A sample month of sessions: piano lesson, math tutor, and Tinker Lab. No real names.",
+      "A sample month of sessions: Piano, Math mentor, and Tinker Lab. No real names.",
   },
   admin: {
     title: "Admin demo — NanaSchool",
     description:
-      "A sample role allowlist and a library of plans and printables. No real accounts.",
+      "A sample role list and a library of unit packs and printables. No real accounts.",
   },
   signIn: {
     title: "Sign in demo — NanaSchool",

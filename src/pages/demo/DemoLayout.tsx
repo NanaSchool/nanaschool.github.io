@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from "react-router";
 import { demoLinks } from "@/content/demo/meta";
 import { resetDemoData } from "@/lib/demo-storage";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 const linkClass =
@@ -11,6 +12,9 @@ export function DemoLayout() {
     <div>
       <div className="no-print flex flex-col gap-3 rounded-xl bg-accent px-4 py-3 text-sm text-accent-foreground sm:flex-row sm:items-center sm:justify-between">
         <p>
+          <Badge variant="outline" className="mr-2 align-middle">
+            Example data
+          </Badge>
           <strong className="font-semibold">Sample data.</strong> These pages
           are prototypes. Nothing is uploaded or saved on a server. Choices
           stay in this browser until you reset them.

@@ -37,7 +37,7 @@ const seedLibraryTags: Record<string, string[]> = {
   "week-plan": ["week", "plan"],
   "lined-page": ["handwriting", "printable"],
   "listening-map": ["music", "printable"],
-  "marble-steps": ["tinker", "plan"],
+  "marble-steps": ["tinker", "unit pack"],
 };
 
 function newId(): string {
@@ -55,8 +55,8 @@ export function seedAdminState(): AdminState {
       access: row.access,
     })),
     template: [
-      { id: "tpl-mon", day: "mon", area: "Core studies", title: "Copywork" },
-      { id: "tpl-tue", day: "tue", area: "Music", title: "Folk tune" },
+      { id: "tpl-mon", day: "mon", area: "Language Arts", title: "Copywork" },
+      { id: "tpl-tue", day: "tue", area: "Cello", title: "Folk tune" },
       { id: "tpl-wed", day: "wed", area: "Tinker Lab", title: "Sketch the path" },
     ],
     library: library.map((item) => ({

@@ -8,7 +8,16 @@ export const weekdays = [
 
 export type WeekdayId = (typeof weekdays)[number]["id"];
 
-export const planAreas = ["Core studies", "Music", "Tinker Lab"] as const;
+/** Subject names (English), the ones the sample week uses. */
+export const planAreas = [
+  "Math",
+  "Piano",
+  "Cello",
+  "Natural Sciences",
+  "English",
+  "Language Arts",
+  "Tinker Lab",
+] as const;
 export type PlanArea = (typeof planAreas)[number];
 
 export const planStatuses = ["planned", "done", "skipped", "moved"] as const;
@@ -27,7 +36,7 @@ export const planItems: readonly PlanItem[] = [
   {
     id: "mon-core",
     day: "mon",
-    area: "Core studies",
+    area: "Language Arts",
     title: "Copywork",
     plain: "Write one page. Stop while the letters are still clear.",
     materials: ["Pencil", "Lined page"],
@@ -35,7 +44,7 @@ export const planItems: readonly PlanItem[] = [
   {
     id: "mon-music",
     day: "mon",
-    area: "Music",
+    area: "Piano",
     title: "Scales",
     plain: "Play five minutes of scales, then stop.",
     materials: ["House instrument"],
@@ -51,7 +60,7 @@ export const planItems: readonly PlanItem[] = [
   {
     id: "tue-core",
     day: "tue",
-    area: "Core studies",
+    area: "English",
     title: "Read and retell",
     plain: "Read a short page aloud, then retell it in the other home language.",
     materials: ["Current book"],
@@ -59,7 +68,7 @@ export const planItems: readonly PlanItem[] = [
   {
     id: "tue-music",
     day: "tue",
-    area: "Music",
+    area: "Cello",
     title: "Folk tune",
     plain: "Learn the next phrase of the folk tune by ear.",
     materials: ["House instrument", "Notebook"],
@@ -75,7 +84,7 @@ export const planItems: readonly PlanItem[] = [
   {
     id: "wed-core",
     day: "wed",
-    area: "Core studies",
+    area: "Math",
     title: "Count, then write",
     plain: "Count a handful of objects, then write the number.",
     materials: ["Small objects", "Pencil"],
@@ -83,7 +92,7 @@ export const planItems: readonly PlanItem[] = [
   {
     id: "wed-music",
     day: "wed",
-    area: "Music",
+    area: "Piano",
     title: "Listening",
     plain: "Listen to the short piece twice and mark loud and soft.",
     materials: ["Listening page"],
@@ -99,7 +108,7 @@ export const planItems: readonly PlanItem[] = [
   {
     id: "thu-core",
     day: "thu",
-    area: "Core studies",
+    area: "Language Arts",
     title: "Slower copy",
     plain: "Copy yesterday's sentence more slowly.",
     materials: ["Pencil", "Lined page"],
@@ -107,7 +116,7 @@ export const planItems: readonly PlanItem[] = [
   {
     id: "thu-music",
     day: "thu",
-    area: "Music",
+    area: "Cello",
     title: "Play together",
     plain: "Play the folk tune with someone else in the house.",
     materials: ["House instrument"],
@@ -123,15 +132,15 @@ export const planItems: readonly PlanItem[] = [
   {
     id: "fri-core",
     day: "fri",
-    area: "Core studies",
+    area: "Natural Sciences",
     title: "Read the notebook",
-    plain: "Read this week's notebook pages out loud.",
+    plain: "Read this week's observation notes out loud.",
     materials: ["Notebook"],
   },
   {
     id: "fri-music",
     day: "fri",
-    area: "Music",
+    area: "Piano",
     title: "Play it once",
     plain: "Play the tune once for the household.",
     materials: ["House instrument"],

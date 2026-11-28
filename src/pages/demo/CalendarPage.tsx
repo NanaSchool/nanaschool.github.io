@@ -42,7 +42,7 @@ export function CalendarPage() {
         </p>
         <h1 className="mt-3">Session calendar</h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          A sample month. Piano lesson, math tutor, and Tinker Lab repeat on
+          A sample month. Piano, Math mentor, and Tinker Lab sessions repeat on
           the same weekdays. No real names or appointments.
         </p>
       </header>

@@ -5,7 +5,8 @@ import { demoStorageKeys } from "@/lib/demo-storage";
 const STORAGE_KEY = demoStorageKeys.feedback;
 
 export type FeedbackRating = 1 | 2 | 3;
-export type FeedbackFrom = "Parent" | "Tutor";
+/** The only human role. Older saved notes said "Parent" or "Tutor". */
+export type FeedbackFrom = "Mentor";
 
 export type FeedbackNote = {
   id: string;
@@ -19,7 +20,7 @@ const seedRatings: readonly FeedbackRating[] = [2, 3, 1];
 
 export const seedNotes: FeedbackNote[] = sampleFeedback.map((note, index) => ({
   id: note.id,
-  from: "Parent",
+  from: "Mentor",
   when: note.when,
   text: note.text,
   rating: seedRatings[index] ?? 2,
@@ -29,13 +30,14 @@ function isRating(value: unknown): value is FeedbackRating {
   return value === 1 || value === 2 || value === 3;
 }
 
-function isFrom(value: unknown): value is FeedbackFrom {
-  return value === "Parent" || value === "Tutor";
+/** Old saved values ("Parent", "Tutor") load as "Mentor". */
+function isFrom(value: unknown): boolean {
+  return value === "Mentor" || value === "Parent" || value === "Tutor";
 }
 
 function isNote(value: unknown): value is FeedbackNote {
   if (!value || typeof value !== "object") return false;
-  const note = value as Partial<FeedbackNote>;
+  const note = value as Partial<Record<keyof FeedbackNote, unknown>>;
   return (
     typeof note.id === "string" &&
     isFrom(note.from) &&
@@ -45,13 +47,17 @@ function isNote(value: unknown): value is FeedbackNote {
   );
 }
 
+function toNote(value: FeedbackNote): FeedbackNote {
+  return { ...value, from: "Mentor" };
+}
+
 function loadNotes(): FeedbackNote[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return seedNotes;
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return seedNotes;
-    const notes = parsed.filter(isNote);
+    const notes = parsed.filter(isNote).map(toNote);
     return notes.length > 0 ? notes : seedNotes;
   } catch {
     return seedNotes;

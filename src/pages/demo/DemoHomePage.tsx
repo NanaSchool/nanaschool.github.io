@@ -12,7 +12,7 @@ const surfaces = [
   {
     to: "/demo/planner",
     title: "Planner",
-    text: "A parent week view for Student: subjects, music, and the tinker lab, with a note and a status on each item.",
+    text: "A mentor week view for Student: subjects, Piano, Cello, and the Tinker Lab, with a note and a status on each item.",
   },
   {
     to: "/demo/today",
@@ -21,8 +21,8 @@ const surfaces = [
   },
   {
     to: "/demo/tinker",
-    title: "Tinker Lab",
-    text: "One sample project, broken into steps you can check off.",
+    title: "Workshops",
+    text: "Three sample workshops, each broken into activities you can check off.",
   },
   {
     to: "/demo/review",
@@ -32,12 +32,12 @@ const surfaces = [
   {
     to: "/demo/calendar",
     title: "Calendar",
-    text: "A month of sample sessions: piano lesson, math tutor, and Tinker Lab.",
+    text: "A month of sample sessions: Piano, Math mentor, and Tinker Lab.",
   },
   {
     to: "/demo/admin",
     title: "Admin",
-    text: "A role list for Parent, Student, and Admin, plus a library of plans and printables.",
+    text: "A role list for Admin, Mentor, and Learner, plus a library of unit packs and printables.",
   },
   {
     to: "/demo/sign-in",
@@ -54,7 +54,7 @@ export function DemoHomePage() {
         <h1>Demo</h1>
         <p className="mt-4 text-lg text-muted-foreground">
           Clickable sketches of later tools. The people in them are called
-          Parent, Student, and Admin. None of this is a real account.
+          Mentor, Student, and Admin. None of this is a real account.
         </p>
       </header>
       <ul className="mt-8 grid gap-4 md:grid-cols-2">

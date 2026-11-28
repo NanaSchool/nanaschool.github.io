@@ -9,7 +9,7 @@ export const weekdays = [
 ] as const;
 
 export const sampleSessions = [
-  { weekday: 2, label: "Piano lesson", area: "Music" },
-  { weekday: 3, label: "Math tutor", area: "Core studies" },
+  { weekday: 2, label: "Piano session", area: "Piano" },
+  { weekday: 3, label: "Math mentor", area: "Math" },
   { weekday: 4, label: "Tinker Lab", area: "Tinker Lab" },
 ] as const;

@@ -1,18 +1,30 @@
+import { subjects } from "@/content/demo/grade7";
+import { mentorsOf, sampleUsers } from "@/content/demo/users";
+
+const names = (people: readonly { name: string }[]) =>
+  people.map((person) => person.name).join(", ");
+
+/** Roles come from the ACL in users.ts: admins, mentors per subject, the learner. */
 export const roles = [
   {
-    role: "Parent",
-    person: "Parent",
-    access: "Week plan, notes, and the printable list",
-  },
-  {
-    role: "Student",
-    person: "Student",
-    access: "Today's tasks and the tinker checklist",
-  },
-  {
     role: "Admin",
-    person: "Admin",
-    access: "Role list and the plans library",
+    person: names(sampleUsers.filter((user) => user.isAdmin)),
+    access: "Everything: the roles list and the unit packs library",
+  },
+  {
+    role: "Mentor",
+    person: "One or more per subject",
+    access: subjects
+      .map((subject) => {
+        const mentors = mentorsOf(subject.id);
+        return `${subject.name.en}: ${mentors.length ? names(mentors) : "no mentor yet"}`;
+      })
+      .join("; "),
+  },
+  {
+    role: "Learner",
+    person: names(sampleUsers.filter((user) => user.learner)),
+    access: "Today's activities and the workshop checklist",
   },
 ] as const;
 
@@ -21,7 +33,7 @@ export const library = [
     id: "week-plan",
     kind: "Plan",
     title: "Sample week plan",
-    note: "Music, tinker lab, and core studies, Monday to Friday.",
+    note: "Piano, Cello, Tinker Lab, and more, Monday to Friday.",
   },
   {
     id: "lined-page",
@@ -37,8 +49,8 @@ export const library = [
   },
   {
     id: "marble-steps",
-    kind: "Plan",
-    title: "Marble run steps",
-    note: "The tinker lab checklist for the sample project.",
+    kind: "Unit pack",
+    title: "Marble run activities",
+    note: "The workshop checklist for the sample marble run.",
   },
 ] as const;

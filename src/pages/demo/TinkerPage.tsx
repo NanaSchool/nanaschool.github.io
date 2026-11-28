@@ -25,17 +25,18 @@ function loadChecks(): Record<string, boolean> {
 
 export function TinkerPage() {
   const [projectId, setProjectId] = useState(tinkerProjects[0].id);
-  const [stepIndex, setStepIndex] = useState(0);
+  const [activityIndex, setActivityIndex] = useState(0);
   const [checks, setChecks] = useState<Record<string, boolean>>(loadChecks);
   const project =
     tinkerProjects.find((entry) => entry.id === projectId) ?? tinkerProjects[0];
-  const step = project.steps[Math.min(stepIndex, project.steps.length - 1)];
-  const allItems = project.steps.flatMap((entry) => entry.items);
+  const activity =
+    project.activities[Math.min(activityIndex, project.activities.length - 1)];
+  const allItems = project.activities.flatMap((entry) => entry.items);
   const doneCount = allItems.filter((item) => checks[item.id]).length;
 
   function chooseProject(id: string) {
     setProjectId(id);
-    setStepIndex(0);
+    setActivityIndex(0);
   }
 
   function toggle(id: string) {
@@ -58,16 +59,16 @@ export function TinkerPage() {
       />
       <header className="no-print max-w-3xl">
         <p className="text-sm font-semibold tracking-[0.16em] text-warm uppercase">
-          Sample projects
+          Workshops
         </p>
         <h1 className="mt-3">{project.title}</h1>
         <p className="mt-4 text-lg text-muted-foreground">{project.lede}</p>
         <p className="mt-3 text-sm text-muted-foreground">
-          {doneCount} of {allItems.length} checks done on this project.
+          {doneCount} of {allItems.length} checks done in this workshop.
         </p>
       </header>
 
-      <div className="no-print mt-6 flex flex-wrap gap-2" role="group" aria-label="Sample projects">
+      <div className="no-print mt-6 flex flex-wrap gap-2" role="group" aria-label="Workshops">
         {tinkerProjects.map((entry) => (
           <Button
             key={entry.id}
@@ -97,14 +98,14 @@ export function TinkerPage() {
         )}
       </section>
 
-      <section aria-labelledby="step-heading" className="no-print mt-8 max-w-xl">
+      <section aria-labelledby="activity-heading" className="no-print mt-8 max-w-xl">
         <p className="text-sm text-muted-foreground">
-          Step {stepIndex + 1} of {project.steps.length}
+          Activity {activityIndex + 1} of {project.activities.length}
         </p>
-        <h2 id="step-heading" className="mt-1 text-2xl">
-          {step.title}
+        <h2 id="activity-heading" className="mt-1 text-2xl">
+          {activity.title}
         </h2>
-        <p className="mt-3 text-muted-foreground">{step.detail}</p>
+        <p className="mt-3 text-muted-foreground">{activity.detail}</p>
         <figure className="mt-4 rounded-xl border border-dashed border-warm bg-card p-6 text-center">
           <svg
             viewBox="0 0 320 140"
@@ -121,11 +122,11 @@ export function TinkerPage() {
             />
           </svg>
           <figcaption className="mt-2 text-sm text-muted-foreground">
-            {step.photo} Not a real photo.
+            {activity.photo} Not a real photo.
           </figcaption>
         </figure>
         <ul className="mt-4 space-y-2">
-          {step.items.map((item) => (
+          {activity.items.map((item) => (
             <li key={item.id}>
               <label className="flex min-h-11 items-center gap-3">
                 <input
@@ -144,22 +145,22 @@ export function TinkerPage() {
             type="button"
             variant="outline"
             className="min-h-11"
-            disabled={stepIndex === 0}
-            onClick={() => setStepIndex((current) => Math.max(0, current - 1))}
+            disabled={activityIndex === 0}
+            onClick={() => setActivityIndex((current) => Math.max(0, current - 1))}
           >
-            Previous step
+            Previous activity
           </Button>
           <Button
             type="button"
             className="min-h-11"
-            disabled={stepIndex >= project.steps.length - 1}
+            disabled={activityIndex >= project.activities.length - 1}
             onClick={() =>
-              setStepIndex((current) =>
-                Math.min(project.steps.length - 1, current + 1),
+              setActivityIndex((current) =>
+                Math.min(project.activities.length - 1, current + 1),
               )
             }
           >
-            Next step
+            Next activity
           </Button>
         </div>
       </section>

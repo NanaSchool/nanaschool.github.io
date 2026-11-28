@@ -20,7 +20,7 @@ import {
 const fieldClass =
   "min-h-11 w-full rounded-md border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
 
-const emptyPerson = { role: "Student", person: "Student", access: "" };
+const emptyPerson = { role: "Mentor", person: "", access: "" };
 
 export function AdminPage() {
   const { state, update, newId } = useAdminState();
@@ -80,8 +80,8 @@ export function AdminPage() {
         </p>
         <h1 className="mt-3">Roles and library</h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          Sample people only: Parent, Student, and Admin. Edits stay in this
-          browser.
+          Example data: Admin (Mauro, Nana), Mentor (per subject), and
+          Learner (Antonia). Edits stay in this browser.
         </p>
       </header>
 
@@ -91,7 +91,7 @@ export function AdminPage() {
         </h2>
         {state.people.length === 0 ? (
           <p className="mt-4 rounded-xl bg-card p-4 text-muted-foreground ring-1 ring-foreground/10">
-            No sample people yet. Add Parent, Student, or Admin below.
+            No sample people yet. Add an Admin, Mentor, or Learner below.
           </p>
         ) : (
           <div className="mt-4 overflow-x-auto rounded-xl bg-card ring-1 ring-foreground/10">
@@ -268,7 +268,7 @@ export function AdminPage() {
                 {
                   id: newId(),
                   day: "mon" satisfies WeekdayId,
-                  area: "Core studies" satisfies PlanArea,
+                  area: "Math" satisfies PlanArea,
                   title: "New sample block",
                 },
               ],
@@ -281,7 +281,7 @@ export function AdminPage() {
 
       <section aria-labelledby="library-heading" className="mt-12">
         <h2 id="library-heading" className="text-2xl">
-          Plans and printables
+          Unit packs and printables
         </h2>
         <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by tag">
           {tags.map((entry) => (

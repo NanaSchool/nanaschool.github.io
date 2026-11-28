@@ -25,7 +25,7 @@ export function ReviewPage() {
         records[item.id]?.submitted,
     ),
   );
-  const [from, setFrom] = useState<FeedbackFrom>("Parent");
+  const from: FeedbackFrom = "Mentor";
   const [rating, setRating] = useState<FeedbackRating>(2);
   const [text, setText] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
@@ -47,7 +47,7 @@ export function ReviewPage() {
       <Seo title={demoMeta.review.title} description={demoMeta.review.description} />
       <header className="max-w-3xl">
         <p className="text-sm font-semibold tracking-[0.16em] text-warm uppercase">
-          Parent or tutor
+          Mentor
         </p>
         <h1 className="mt-3">Review a page</h1>
         <p className="mt-4 text-lg text-muted-foreground">
@@ -85,23 +85,7 @@ export function ReviewPage() {
       </figure>
 
       <form className="mt-8 max-w-xl space-y-5" onSubmit={onSubmit}>
-        <fieldset className="space-y-2">
-          <legend className="text-sm font-medium">Who is writing</legend>
-          <div className="flex gap-4">
-            {(["Parent", "Tutor"] as const).map((role) => (
-              <label key={role} className="flex items-center gap-2 text-sm">
-                <input
-                  type="radio"
-                  name="from"
-                  value={role}
-                  checked={from === role}
-                  onChange={() => setFrom(role)}
-                />
-                {role}
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        <p className="text-sm font-medium">Writing as: {from}</p>
 
         <fieldset className="space-y-2">
           <legend className="text-sm font-medium">Rating, 1 to 3</legend>
