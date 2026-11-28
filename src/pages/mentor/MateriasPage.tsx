@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { DbaChips } from "@/components/DbaChips";
 import { ExampleDataBadge } from "@/components/ExampleDataBadge";
+import { Mascot } from "@/components/Mascot";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -67,7 +68,8 @@ export function MateriasPage() {
                 <li key={subject.id}>
                   <Card area={areaOf(subject.id)} data-testid={`subject-${subject.id}`}>
                     <div className="flex flex-col gap-4 px-6">
-                      <div className="flex flex-col gap-1">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex flex-col gap-1">
                         <h2 className="text-2xl">
                           {subject.name[lang]}
                           {subject.friendlyName ? (
@@ -117,6 +119,15 @@ export function MateriasPage() {
                             <span className="sr-only"> — {subject.name[lang]}</span>
                           </Link>
                         </p>
+                        </div>
+                        {subject.id === "tl" ? (
+                          <Mascot
+                            alt={t("mascot.tinker")}
+                            variant="tinker"
+                            size="sm"
+                            className="shrink-0"
+                          />
+                        ) : null}
                       </div>
 
                       {subject.courses.map((course) => (

@@ -21,6 +21,7 @@ export const en: Record<MessageKey, string> = {
     "NanaSchool is a homeschool. Sample copy for this MVP. These pages are not a record of real students.",
   "footer.mascot": "Mascot drawn by Antonia.",
   "mascot.alt": "Antonia's cat, the NanaSchool mascot",
+  "mascot.tinker": "Antonia's cat in Tinker Lab goggles",
   "toggle.user": "Sample user",
   "toggle.switchLabel": "Language for {name}: {language}. Change it.",
   "toggle.title": "Changes the language of the screens.",

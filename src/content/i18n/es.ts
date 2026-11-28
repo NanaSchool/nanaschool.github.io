@@ -20,6 +20,7 @@ export const es = {
     "NanaSchool es una escuela en casa. Texto de ejemplo para esta versión: no es el registro de estudiantes reales.",
   "footer.mascot": "Mascota dibujada por Antonia.",
   "mascot.alt": "El gato de Antonia, mascota de NanaSchool",
+  "mascot.tinker": "El gato de Antonia con goggles del Tinker Lab",
   "toggle.user": "Usuario de ejemplo",
   "toggle.switchLabel": "Idioma de {name}: {language}. Cambiar.",
   "toggle.title": "Cambia el idioma de las pantallas.",
