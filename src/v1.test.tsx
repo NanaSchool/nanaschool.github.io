@@ -77,3 +77,19 @@ describe("Guides", () => {
     expect(screen.getByLabelText("Language")).toBeTruthy();
   });
 });
+
+describe("Syllabus board", () => {
+  it("reorders units and reopens approval", async () => {
+    renderAt("/mentor/tinker");
+    await screen.findByRole("heading", { level: 1, name: "Course arc" });
+    fireEvent.click(screen.getByRole("button", { name: "Approve arc" }));
+    expect(screen.getByRole("button", { name: "Arc approved" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Move GitHub earlier" }));
+    const titles = screen
+      .getAllByRole("heading", { level: 2 })
+      .map((h) => h.textContent);
+    expect(titles[1]).toContain("GitHub");
+    expect(titles[2]).toContain("Her own VPS");
+    expect(screen.getByRole("button", { name: "Approve arc" })).toBeTruthy();
+  });
+});

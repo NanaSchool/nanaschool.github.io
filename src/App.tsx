@@ -30,6 +30,11 @@ const GuidesPage = lazy(() =>
     default: module.GuidesPage,
   })),
 );
+const SyllabusPage = lazy(() =>
+  import("@/pages/mentor/SyllabusPage").then((module) => ({
+    default: module.SyllabusPage,
+  })),
+);
 const AboutPage = lazy(() =>
   import("@/pages/AboutPage").then((module) => ({ default: module.AboutPage })),
 );
@@ -109,6 +114,7 @@ export function AppRoutes() {
             <Route path="mentor" element={<MentorHomePage />} />
             <Route path="mentor/units/:id" element={<UnitPage />} />
             <Route path="mentor/units/:id/guides" element={<GuidesPage />} />
+            <Route path="mentor/tinker" element={<SyllabusPage />} />
             <Route path="tutors" element={<TutorsPage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="programs" element={<ProgramsPage />} />

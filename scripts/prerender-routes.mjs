@@ -46,6 +46,12 @@ const routes = [
       "The mentor home: one next thing, then the course arc, the Unit 2 guides, and the look-ahead. Sample data only.",
   },
   {
+    path: "/mentor/tinker",
+    title: "Course arc — NanaSchool",
+    description:
+      "The Tinker Lab course arc as an ordered board of units with status and duration estimates. Sample data only.",
+  },
+  {
     path: "/tutors",
     title: "Tutors — NanaSchool",
     description:
