@@ -1,52 +1,53 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/fraunces";
-
-@custom-variant dark (&:is(.dark *));
+@import "@fontsource-variable/nunito";
+@import "@fontsource-variable/caveat";
 
 /*
-  Type scale (Fraunces headings, Inter body) and a 4px spacing scale.
-  Section rhythm uses py-16 (4rem) and md:py-24 (6rem).
+  v1 tokens. Paper page, Sand cards, Line borders, Ink text, Leaf primary.
+  Sun is the one highlight. Sky, Plum, Mustard and Coral mark areas.
+  No soft shadows and no gradients anywhere.
 */
 @theme inline {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "Fraunces Variable", Georgia, "Times New Roman", serif;
-  --text-xs: 0.75rem;
+  --font-sans: "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat Variable", "Comic Sans MS", cursive;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-xs: 0.8125rem;
   --text-xs--line-height: 1.45;
-  --text-sm: 0.875rem;
+  --text-sm: 0.9375rem;
   --text-sm--line-height: 1.5;
   --text-base: 1.0625rem;
-  --text-base--line-height: 1.7;
+  --text-base--line-height: 1.6;
   --text-lg: 1.25rem;
-  --text-lg--line-height: 1.6;
+  --text-lg--line-height: 1.5;
   --text-xl: 1.5rem;
-  --text-xl--line-height: 1.4;
+  --text-xl--line-height: 1.3;
   --text-2xl: 1.875rem;
-  --text-2xl--line-height: 1.25;
-  --text-3xl: 2.375rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 2.25rem;
   --text-3xl--line-height: 1.15;
-  --text-4xl: 3.25rem;
-  --text-4xl--line-height: 1.08;
-  --text-5xl: 4.25rem;
-  --text-5xl--line-height: 1.02;
+  --text-4xl: 2.75rem;
+  --text-4xl--line-height: 1.1;
+  --text-5xl: 3.25rem;
+  --text-5xl--line-height: 1.05;
+
+  --color-paper: #fffdf8;
+  --color-sand: #f3eee2;
+  --color-line: #e4ddcc;
+  --color-ink: #1e2b24;
+  --color-leaf: #2a8a50;
+  --color-leaf-edge: #1e6b3c;
+  --color-sun: #ffc933;
+  --color-sky: #3c8df0;
+  --color-plum: #7b5cd6;
+  --color-coral: #f26b4e;
+  --color-mustard: #e0a100;
 
   --color-warm: var(--warm);
   --color-warm-foreground: var(--warm-foreground);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -65,87 +66,38 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --radius-4xl: 999px;
 }
 
 :root {
-  --radius: 0.75rem;
-  /* Cream paper, deep green ink, one clay accent. */
-  --background: #f7f3ea;
-  --foreground: #1b2822;
-  --card: #fffdf8;
-  --card-foreground: #1b2822;
+  --radius: 14px;
+  --background: #fffdf8;
+  --foreground: #1e2b24;
+  --card: #f3eee2;
+  --card-foreground: #1e2b24;
   --popover: #fffdf8;
-  --popover-foreground: #1b2822;
-  --primary: #1e4636;
-  --primary-foreground: #f7f3ea;
-  --secondary: #e7efe8;
-  --secondary-foreground: #1e4636;
-  --muted: #efe9dc;
-  --muted-foreground: #3e5148;
-  --accent: #f3e2cf;
-  --accent-foreground: #5c3018;
-  --warm: #8a3e22;
-  --warm-foreground: #f7f3ea;
-  --destructive: #8f2d2d;
-  --border: #ddd4c4;
-  --input: #ddd4c4;
-  --ring: #1e4636;
-  --chart-1: #1e4636;
-  --chart-2: #8a3e22;
-  --chart-3: #c46b3a;
-  --chart-4: #3e5148;
-  --chart-5: #e7efe8;
-  --sidebar: #fffdf8;
-  --sidebar-foreground: #1b2822;
-  --sidebar-primary: #1e4636;
-  --sidebar-primary-foreground: #f7f3ea;
-  --sidebar-accent: #f3e2cf;
-  --sidebar-accent-foreground: #5c3018;
-  --sidebar-border: #ddd4c4;
-  --sidebar-ring: #1e4636;
-}
-
-.dark {
-  --background: #141c18;
-  --foreground: #f3eee4;
-  --card: #1c2822;
-  --card-foreground: #f3eee4;
-  --popover: #1c2822;
-  --popover-foreground: #f3eee4;
-  --primary: #8fb9a2;
-  --primary-foreground: #12211a;
-  --secondary: #24312b;
-  --secondary-foreground: #f3eee4;
-  --muted: #24312b;
-  --muted-foreground: #c9c2b4;
-  --accent: #3a2a22;
-  --accent-foreground: #f3e2cf;
-  --warm: #e7b48a;
-  --warm-foreground: #2a160c;
-  --destructive: #f0b4ac;
-  --border: #ffffff1f;
-  --input: #ffffff2e;
-  --ring: #8fb9a2;
-  --chart-1: #8fb9a2;
-  --chart-2: #e7b48a;
-  --chart-3: #c46b3a;
-  --chart-4: #c9c2b4;
-  --chart-5: #24312b;
-  --sidebar: #1c2822;
-  --sidebar-foreground: #f3eee4;
-  --sidebar-primary: #8fb9a2;
-  --sidebar-primary-foreground: #12211a;
-  --sidebar-accent: #3a2a22;
-  --sidebar-accent-foreground: #f3e2cf;
-  --sidebar-border: #ffffff1f;
-  --sidebar-ring: #8fb9a2;
+  --popover-foreground: #1e2b24;
+  --primary: #2a8a50;
+  --primary-foreground: #ffffff;
+  --secondary: #f3eee2;
+  --secondary-foreground: #1e2b24;
+  --muted: #f3eee2;
+  --muted-foreground: #4a5a51;
+  --accent: #f3eee2;
+  --accent-foreground: #1e2b24;
+  /* Darker coral so small text keeps contrast on Paper. */
+  --warm: #b8432a;
+  --warm-foreground: #ffffff;
+  --destructive: #b8432a;
+  --border: #e4ddcc;
+  --input: #e4ddcc;
+  --ring: #3c8df0;
 }
 
 @layer base {
@@ -160,18 +112,6 @@
 
   body {
     @apply bg-background text-base text-foreground antialiased;
-    background-image:
-      radial-gradient(
-        ellipse 80% 50% at 8% -10%,
-        color-mix(in oklab, var(--warm) 14%, transparent),
-        transparent
-      ),
-      radial-gradient(
-        ellipse 50% 40% at 100% 0%,
-        color-mix(in oklab, var(--primary) 12%, transparent),
-        transparent
-      );
-    background-attachment: fixed;
   }
 
   h1,
@@ -179,32 +119,67 @@
   h3,
   h4 {
     font-family: var(--font-heading);
-    font-optical-sizing: auto;
-    letter-spacing: -0.03em;
+    font-weight: 800;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
   h1 {
-    font-size: var(--text-4xl);
-    font-weight: 560;
-    line-height: var(--text-4xl--line-height);
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl--line-height);
   }
 
   h2 {
-    font-size: var(--text-3xl);
-    font-weight: 560;
-    line-height: var(--text-3xl--line-height);
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
   }
 
   h3 {
     font-size: var(--text-xl);
-    font-weight: 560;
     line-height: var(--text-xl--line-height);
+  }
+
+  label,
+  legend {
+    font-weight: 600;
+  }
+
+  a:not([data-slot="button"]) {
+    text-underline-offset: 3px;
   }
 
   p {
     text-wrap: pretty;
   }
+}
+
+/* Antonia's notes and Planner margin notes only. */
+.hand {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+/* Page codes such as TL-U2-S1-P1. */
+.page-code {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.pop-in {
+  animation: pop-in 0.35s ease-out both;
 }
 
 .print-week {
@@ -213,13 +188,9 @@
 
 .learned-lines,
 .rule-lines {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent calc(0.9rem - 1px),
-    #b7aa96 0,
-    #b7aa96 0.9rem
-  );
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='15'%3E%3Crect y='14' width='10' height='1' fill='%23b7aa96'/%3E%3C/svg%3E");
+  background-size: 10px 0.9rem;
+  background-repeat: repeat;
 }
 
 .learned-lines {
@@ -282,6 +253,25 @@
   .rule-lines {
     height: 2.7rem;
     margin-top: 0.2rem;
+  }
+
+  /* Child-guide print preview: print only the sheet. */
+  body:has(.print-area) .print-hide {
+    display: none !important;
+  }
+
+  .print-area {
+    width: auto !important;
+    max-width: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    padding: 0 !important;
+  }
+
+  .print-page {
+    break-after: page;
+    break-inside: avoid;
   }
 }
 

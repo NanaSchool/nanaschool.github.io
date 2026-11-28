@@ -13,7 +13,7 @@ Live site: https://nanaschool.github.io/
 - Vite (`base: '/'`, because this is an organization site at the domain root)
 - React Router, with real paths
 - Tailwind CSS v4 and shadcn/ui
-- Inter and Fraunces, self-hosted with `@fontsource-variable` packages
+- Nunito and Caveat, self-hosted with `@fontsource-variable` packages
 
 There is no backend, no analytics, and no paid service.
 

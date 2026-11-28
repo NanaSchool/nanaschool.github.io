@@ -30,7 +30,19 @@ const routes = [
     path: "/",
     title: "NanaSchool",
     description:
-      "NanaSchool is a family homeschool for making, music, and careful study. The words on this site are sample copy.",
+      "NanaSchool is a family homeschool app: pick Learner, Mentor, Nana, or Tutors and open the one next thing. Sample data only.",
+  },
+  {
+    path: "/mentor",
+    title: "Mentor — NanaSchool",
+    description:
+      "The mentor home: one next thing, then the course arc, the Unit 2 guides, and the look-ahead. Sample data only.",
+  },
+  {
+    path: "/tutors",
+    title: "Tutors — NanaSchool",
+    description:
+      "A light tutors page for v1: how the Tutor-bot drafts levels and the mentor confirms them. Sample data only.",
   },
   {
     path: "/about",
