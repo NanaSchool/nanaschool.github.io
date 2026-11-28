@@ -14,7 +14,10 @@ const session = unit.sessions.find((s) => s.id === "u2-s2")!;
 const STREAK_DAYS = 7;
 
 export function TodayPage() {
-  const { today } = useCourse();
+  const { today, reviews } = useCourse();
+  const confirmedReviews = Object.values(reviews).filter((r) => r.confirmed);
+  const celebrated = confirmedReviews.some((r) => r.celebrate);
+  const mentorNote = confirmedReviews.find((r) => r.note.trim())?.note;
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -68,6 +71,18 @@ export function TodayPage() {
             </span>
           </div>
         </header>
+
+        {celebrated || mentorNote ? (
+          <section
+            aria-label="From Mauro"
+            className={`pop-in flex flex-col gap-2 rounded-[20px] border-2 p-6 ${
+              celebrated ? "border-ink/20 bg-sun" : "border-line bg-sand"
+            }`}
+          >
+            <h2>{celebrated ? "Mauro flagged Session 1 for a celebration!" : "From Mauro"}</h2>
+            {mentorNote ? <p className="font-semibold">{mentorNote}</p> : null}
+          </section>
+        ) : null}
 
         {today.received ? (
           <section

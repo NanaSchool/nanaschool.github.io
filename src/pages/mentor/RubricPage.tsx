@@ -1,0 +1,219 @@
+import { PlusIcon, Trash2Icon } from "lucide-react";
+import { useState } from "react";
+import { Link, useParams } from "react-router";
+import { Seo } from "@/components/Seo";
+import { Chip } from "@/components/kit/Chip";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  evidenceTypes,
+  levels,
+  type EvidenceType,
+  type RubricCriterion,
+} from "@/content/demo/tinker";
+import { courseActions, rubricState, useCourse } from "@/lib/course-state";
+import { findUnit } from "@/lib/unit-helpers";
+import { NotFoundPage } from "@/pages/NotFoundPage";
+
+const MIN = 3;
+const MAX = 5;
+
+function nextCriterionId(unitId: string, list: readonly RubricCriterion[]) {
+  const highest = list.reduce((max, c) => {
+    const n = Number(c.id.split("-c").pop());
+    return Number.isFinite(n) ? Math.max(max, n) : max;
+  }, 0);
+  return `${unitId}-c${highest + 1}`;
+}
+
+export function RubricPage() {
+  const { id } = useParams();
+  const unit = findUnit(id);
+  const state = useCourse();
+  const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+
+  if (!unit) return <NotFoundPage />;
+  const rubric = state.rubrics[unit.id];
+  const criteria = rubric?.criteria ?? [];
+  const base = `/mentor/units/${unit.id}`;
+
+  function update(index: number, patch: Partial<RubricCriterion>) {
+    courseActions.editRubric(
+      unit!.id,
+      criteria.map((c, i) => (i === index ? { ...c, ...patch } : c)),
+    );
+    setMessage(null);
+  }
+
+  return (
+    <>
+      <Seo
+        title={`Rubric for ${unit.title} — NanaSchool`}
+        description="Build a rubric of three to five criteria in kid wording, each with four levels, an evidence type, and a mentor note. Sample data only."
+      />
+      <div className="flex flex-col gap-6">
+        <header className="flex flex-col gap-3">
+          <Button asChild variant="link" className="h-auto self-start px-0">
+            <Link to={base}>Back to {unit.title}</Link>
+          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1>Rubric: {unit.title}</h1>
+            <Chip status={rubricState(state, unit.id)} />
+          </div>
+          <p className="max-w-2xl text-lg text-muted-foreground">
+            Three to five criteria in words a child can read. Each has four
+            levels: Starting, Building, Solid, and Beyond.
+          </p>
+        </header>
+
+        {!rubric ? (
+          <Card tone="paper">
+            <div className="flex flex-col gap-3 px-6">
+              <p>There is no rubric for this unit yet.</p>
+              <div>
+                <Button type="button" onClick={() => courseActions.startRubric(unit.id)}>
+                  Start a rubric
+                </Button>
+              </div>
+            </div>
+          </Card>
+        ) : (
+          <>
+            <ol className="flex flex-col gap-6">
+              {criteria.map((criterion, index) => (
+                <li key={criterion.id}>
+                  <Card area="tinker" tone="paper">
+                    <fieldset className="flex flex-col gap-4 px-6">
+                      <legend className="sr-only">Criterion {index + 1}</legend>
+                      <div className="flex items-center justify-between gap-3">
+                        <h2 className="text-lg">Criterion {index + 1}</h2>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          disabled={criteria.length <= MIN}
+                          onClick={() =>
+                            courseActions.editRubric(
+                              unit.id,
+                              criteria.filter((_, i) => i !== index),
+                            )
+                          }
+                          aria-label={`Remove criterion ${index + 1}`}
+                        >
+                          <Trash2Icon aria-hidden /> Remove
+                        </Button>
+                      </div>
+                      <div className="flex flex-col gap-2">
+                        <label htmlFor={`${criterion.id}-kid`}>
+                          In kid words
+                        </label>
+                        <Input
+                          id={`${criterion.id}-kid`}
+                          value={criterion.kid}
+                          placeholder="I can …"
+                          onChange={(event) => update(index, { kid: event.target.value })}
+                        />
+                      </div>
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        {levels.map((level) => (
+                          <div key={level} className="flex flex-col gap-2">
+                            <label htmlFor={`${criterion.id}-${level}`}>{level}</label>
+                            <Input
+                              id={`${criterion.id}-${level}`}
+                              value={criterion.levels[level]}
+                              onChange={(event) =>
+                                update(index, {
+                                  levels: { ...criterion.levels, [level]: event.target.value },
+                                })
+                              }
+                            />
+                          </div>
+                        ))}
+                      </div>
+                      <div className="flex flex-col gap-2">
+                        <label htmlFor={`${criterion.id}-evidence`}>Evidence</label>
+                        <select
+                          id={`${criterion.id}-evidence`}
+                          value={criterion.evidence}
+                          onChange={(event) =>
+                            update(index, { evidence: event.target.value as EvidenceType })
+                          }
+                          className="h-[52px] rounded-lg border-2 border-line bg-sand px-3 font-semibold outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+                        >
+                          {evidenceTypes.map((type) => (
+                            <option key={type}>{type}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="flex flex-col gap-2">
+                        <label htmlFor={`${criterion.id}-note`}>Mentor note</label>
+                        <Textarea
+                          id={`${criterion.id}-note`}
+                          value={criterion.mentorNote}
+                          onChange={(event) => update(index, { mentorNote: event.target.value })}
+                        />
+                      </div>
+                    </fieldset>
+                  </Card>
+                </li>
+              ))}
+            </ol>
+
+            <div className="flex flex-wrap items-center gap-4">
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={criteria.length >= MAX}
+                onClick={() =>
+                  courseActions.editRubric(unit.id, [
+                    ...criteria,
+                    {
+                      id: nextCriterionId(unit.id, criteria),
+                      kid: "",
+                      levels: { Starting: "", Building: "", Solid: "", Beyond: "" },
+                      evidence: "Photo",
+                      mentorNote: "",
+                    },
+                  ])
+                }
+              >
+                <PlusIcon aria-hidden /> Add criterion
+              </Button>
+              <span className="text-sm font-semibold text-muted-foreground">
+                {criteria.length} of {MAX} criteria
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <div>
+                <Button
+                  type="button"
+                  onClick={() => {
+                    const problem = courseActions.saveRubric(unit.id);
+                    setMessage(
+                      problem
+                        ? { kind: "error", text: problem }
+                        : { kind: "ok", text: "Rubric saved. It is Ready." },
+                    );
+                  }}
+                >
+                  Save rubric
+                </Button>
+              </div>
+              <p
+                role="status"
+                className={
+                  message?.kind === "error" ? "font-bold text-warm" : "font-bold"
+                }
+              >
+                {message?.text ?? ""}
+              </p>
+            </div>
+          </>
+        )}
+      </div>
+    </>
+  );
+}

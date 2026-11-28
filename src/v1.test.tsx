@@ -93,3 +93,47 @@ describe("Syllabus board", () => {
     expect(screen.getByRole("button", { name: "Approve arc" })).toBeTruthy();
   });
 });
+
+describe("Rubric builder", () => {
+  it("keeps 3 to 5 criteria and unlocks Approve once saved", async () => {
+    const view = renderAt("/mentor/units/u2/rubric");
+    await screen.findByRole("heading", { level: 1, name: "Rubric: Her own VPS" });
+    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(4);
+    fireEvent.click(screen.getByRole("button", { name: /Add criterion/ }));
+    expect(
+      (screen.getByRole("button", { name: /Add criterion/ }) as HTMLButtonElement)
+        .disabled,
+    ).toBe(true);
+    // The new criterion is blank, so saving is refused.
+    fireEvent.click(screen.getByRole("button", { name: "Save rubric" }));
+    expect(screen.getByText(/needs wording a child can read/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Remove criterion 5" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save rubric" }));
+    expect(screen.getByText(/Rubric saved/)).toBeTruthy();
+    view.unmount();
+
+    renderAt("/mentor/units/u2");
+    const approve = await screen.findByRole("button", { name: "Approve and print" });
+    expect((approve as HTMLButtonElement).disabled).toBe(false);
+  });
+});
+
+describe("Review", () => {
+  it("confirms levels, awards stamps, and handles not-enough-evidence", async () => {
+    renderAt("/mentor/review/rv-u2-s1");
+    await screen.findByRole("heading", { level: 1, name: "Review Session 1" });
+    const confirm = screen.getByRole("button", { name: "Confirm review" });
+    expect((confirm as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Use the Tutor-bot draft for all" }),
+    );
+    expect(screen.getAllByText(/Not enough evidence yet/)).toHaveLength(2);
+    fireEvent.click(screen.getByLabelText("Flag this for a celebration"));
+    expect((confirm as HTMLButtonElement).disabled).toBe(false);
+    fireEvent.click(confirm);
+    const result = screen.getByRole("status", { name: "Review result" });
+    expect(result.textContent).toMatch(/I can log in to my own server/);
+    expect(result.textContent).toMatch(/2 criteria need more evidence/);
+    expect(result.textContent).toMatch(/Flagged for a celebration/);
+  });
+});
